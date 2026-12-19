@@ -1,0 +1,5 @@
+stage,tag,optimizer,lr,momentum,steps_per_round,rounds,total_gradient_steps,n_seeds,accuracy_mean,accuracy_std,macro_f1_mean,macro_f1_std,weighted_f1_mean,weighted_f1_std,diverged,wallclock_s_mean
+A2,A2_adam_lr0.003,adam,0.003,0.0,20,50,1000,3,0.770343,0.002711,0.713530,0.003464,0.770763,0.002919,False,85.4
+A2,A2_adam_lr0.03,adam,0.03,0.0,20,50,1000,3,0.755558,0.016938,0.691078,0.019888,0.750473,0.018272,False,63.2
+A2,A2_adam_lr0.1,adam,0.1,0.0,20,50,1000,3,0.655398,0.012502,0.485719,0.012391,0.635533,0.015323,False,71.5
+A2,A2_sgd_lr1.0_m0.9,sgd,1.0,0.9,20,50,1000,3,0.744553,0.007984,0.684532,0.002428,0.738355,0.003846,False,67.4

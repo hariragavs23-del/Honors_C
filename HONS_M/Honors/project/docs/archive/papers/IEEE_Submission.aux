@@ -1,0 +1,122 @@
+\relax 
+\providecommand\hyper@newdestlabel[2]{}
+\providecommand\HyField@AuxAddToFields[1]{}
+\providecommand\HyField@AuxAddToCoFields[2]{}
+\citation{sisinni2018industrial}
+\citation{mcmahan2017communication}
+\citation{nasr2019comprehensive}
+\citation{dwork2014algorithmic}
+\citation{dwork2010boosting}
+\@writefile{toc}{\contentsline {section}{\numberline {I}Introduction}{1}{section.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {I-A}}The Static Privacy Budget Problem}{1}{subsection.1.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {I-B}}Our Contribution}{1}{subsection.1.2}\protected@file@percent }
+\citation{mcmahan2017communication}
+\citation{nguyen2021federated}
+\citation{abadi2016deep}
+\citation{geyer2017differentially}
+\citation{wei2020federated}
+\citation{xu2021adaptive}
+\citation{zhou2021adaptive}
+\citation{wang2020optimizing}
+\citation{nishio2019client}
+\citation{chen2020asynchronous}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {I-C}}Paper Organization}{2}{subsection.1.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {II}Related Work}{2}{section.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-A}}Federated Learning for IoT Security}{2}{subsection.2.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-B}}Differential Privacy in Federated Learning}{2}{subsection.2.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-C}}Reinforcement Learning for FL Optimization}{2}{subsection.2.3}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Adaptive privacy-preserving FL architecture with DQN agent. The agent observes state (accuracy, privacy budget, threat level) and selects optimal $\epsilon $ for each training round.}}{2}{figure.1}\protected@file@percent }
+\newlabel{fig:architecture}{{1}{2}{Adaptive privacy-preserving FL architecture with DQN agent. The agent observes state (accuracy, privacy budget, threat level) and selects optimal $\epsilon $ for each training round}{figure.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-D}}Research Gap}{2}{subsection.2.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {III}Proposed Methodology}{2}{section.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-A}}System Architecture}{2}{subsection.3.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-B}}State Space Design}{2}{subsection.3.2}\protected@file@percent }
+\citation{ferrag2022edge}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-C}}Action Space}{3}{subsection.3.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-D}}Reward Function}{3}{subsection.3.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-E}}DQN Training Algorithm}{3}{subsection.3.5}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {I}{\ignorespaces Edge-IIoTset Attack Distribution}}{3}{table.1}\protected@file@percent }
+\newlabel{tab:dataset}{{I}{3}{Edge-IIoTset Attack Distribution}{table.1}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {IV}Experimental Setup}{3}{section.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-A}}Dataset and Preprocessing}{3}{subsection.4.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-B}}Baseline Configurations}{3}{subsection.4.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-C}}Evaluation Metrics}{3}{subsection.4.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-D}}Implementation Details}{4}{subsection.4.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {V}Results and Analysis}{4}{section.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-A}}Primary Performance Metrics}{4}{subsection.5.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-B}}Training Curves with Confidence Intervals}{4}{subsection.5.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-C}}Privacy-Utility Pareto Frontier}{4}{subsection.5.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-D}}Adaptive Epsilon Selection Patterns}{4}{subsection.5.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-E}}Convergence Speed Analysis}{4}{subsection.5.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-F}}Statistical Validation Summary}{4}{subsection.5.6}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {II}{\ignorespaces RL-Adaptive Main Results (Edge-IIoTset, N=5 runs)}}{5}{table.2}\protected@file@percent }
+\newlabel{tab:main_results}{{II}{5}{RL-Adaptive Main Results (Edge-IIoTset, N=5 runs)}{table.2}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Training performance across 5 independent runs. Top-left: Reward progression with tight confidence bands (CV~0.6\%). Top-right: Accuracy converges to the reported mean with modest variance. Bottom-left: Privacy usage decreases as the agent learns to be more efficient. Bottom-right: Episode length stabilizes across runs. Gray lines show individual runs; blue line shows mean; shaded region shows $\pm 1\sigma $.}}{5}{figure.2}\protected@file@percent }
+\newlabel{fig:training_curves}{{2}{5}{Training performance across 5 independent runs. Top-left: Reward progression with tight confidence bands (CV~0.6\%). Top-right: Accuracy converges to the reported mean with modest variance. Bottom-left: Privacy usage decreases as the agent learns to be more efficient. Bottom-right: Episode length stabilizes across runs. Gray lines show individual runs; blue line shows mean; shaded region shows $\pm 1\sigma $}{figure.2}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {III}{\ignorespaces Statistical Validation: Descriptive Statistics (N=5)}}{5}{table.3}\protected@file@percent }
+\newlabel{tab:statistics}{{III}{5}{Statistical Validation: Descriptive Statistics (N=5)}{table.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-G}}Ablation Studies}{5}{subsection.5.7}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {IV}{\ignorespaces Ablation Study Results}}{5}{table.4}\protected@file@percent }
+\newlabel{tab:ablation}{{IV}{5}{Ablation Study Results}{table.4}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {VI}Discussion}{5}{section.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VI-A}}Practical Implications}{5}{subsection.6.1}\protected@file@percent }
+\citation{moustafa2020new}
+\citation{parmisano2020iot23}
+\citation{moustafa2015unsw}
+\citation{mironov2017renyi}
+\citation{xu2021adaptive}
+\citation{bun2016concentrated}
+\citation{jorgensen2015personalized}
+\citation{andrew2021differentially}
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Privacy-utility tradeoff analysis. Blue circle with error bars: RL-Adaptive mean $\pm $ std (N=5). Red triangles: Static epsilon baselines. RL-Adaptive achieves superior Pareto position (high accuracy, low privacy usage). Yellow box highlights Static-1.0 baseline for comparison.}}{6}{figure.3}\protected@file@percent }
+\newlabel{fig:pareto}{{3}{6}{Privacy-utility tradeoff analysis. Blue circle with error bars: RL-Adaptive mean $\pm $ std (N=5). Red triangles: Static epsilon baselines. RL-Adaptive achieves superior Pareto position (high accuracy, low privacy usage). Yellow box highlights Static-1.0 baseline for comparison}{figure.3}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Epsilon selection frequency heatmap. Rows: episode ranges. Columns: $\epsilon $ values. Color intensity: selection percentage. Early training (rows 1-4): higher $\epsilon $ for fast initial learning. Later training (rows 7-10): lower $\epsilon $ for privacy-preserving fine-tuning. Demonstrates learned adaptive policy.}}{6}{figure.4}\protected@file@percent }
+\newlabel{fig:heatmap}{{4}{6}{Epsilon selection frequency heatmap. Rows: episode ranges. Columns: $\epsilon $ values. Color intensity: selection percentage. Early training (rows 1-4): higher $\epsilon $ for fast initial learning. Later training (rows 7-10): lower $\epsilon $ for privacy-preserving fine-tuning. Demonstrates learned adaptive policy}{figure.4}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces Left: Episodes to the reported target accuracy for each run. Right: Reward learning trajectories with 20-episode moving average. All curves show consistent upward trend.}}{6}{figure.5}\protected@file@percent }
+\newlabel{fig:convergence}{{5}{6}{Left: Episodes to the reported target accuracy for each run. Right: Reward learning trajectories with 20-episode moving average. All curves show consistent upward trend}{figure.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VI-B}}Key Advantages Over Static Approaches}{6}{subsection.6.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VI-C}}Research Gaps \& Future Work}{6}{subsection.6.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {\mbox  {VI-C}1}Multi-Dataset Validation}{6}{subsubsection.6.3.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {\mbox  {VI-C}2}Extended Baseline Comparisons}{6}{subsubsection.6.3.2}\protected@file@percent }
+\citation{yang2019provably}
+\citation{wang2016dueling}
+\citation{hessel2018rainbow}
+\citation{schaul2015prioritized}
+\citation{hayes2022practical}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {\mbox  {VI-C}3}Real-World Hardware Deployment}{7}{subsubsection.6.3.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {\mbox  {VI-C}4}Scalability Validation}{7}{subsubsection.6.3.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {\mbox  {VI-C}5}Theoretical Convergence Guarantees}{7}{subsubsection.6.3.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {\mbox  {VI-C}6}Advanced Threat Modeling}{7}{subsubsection.6.3.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {\mbox  {VI-C}7}Loss Divergence Mitigation}{7}{subsubsection.6.3.7}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {\mbox  {VI-C}8}Multi-Objective Optimization}{7}{subsubsection.6.3.8}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VI-D}}Broader Impact}{7}{subsection.6.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {VII}Conclusion}{7}{section.7}\protected@file@percent }
+\bibcite{sisinni2018industrial}{1}
+\bibcite{mcmahan2017communication}{2}
+\bibcite{nasr2019comprehensive}{3}
+\bibcite{dwork2014algorithmic}{4}
+\bibcite{dwork2010boosting}{5}
+\bibcite{nguyen2021federated}{6}
+\bibcite{abadi2016deep}{7}
+\bibcite{geyer2017differentially}{8}
+\bibcite{wei2020federated}{9}
+\bibcite{xu2021adaptive}{10}
+\bibcite{zhou2021adaptive}{11}
+\bibcite{wang2020optimizing}{12}
+\bibcite{nishio2019client}{13}
+\bibcite{chen2020asynchronous}{14}
+\bibcite{ferrag2022edge}{15}
+\bibcite{moustafa2020new}{16}
+\bibcite{parmisano2020iot23}{17}
+\bibcite{moustafa2015unsw}{18}
+\bibcite{mironov2017renyi}{19}
+\bibcite{bun2016concentrated}{20}
+\bibcite{jorgensen2015personalized}{21}
+\bibcite{andrew2021differentially}{22}
+\bibcite{yang2019provably}{23}
+\bibcite{wang2016dueling}{24}
+\bibcite{hessel2018rainbow}{25}
+\bibcite{schaul2015prioritized}{26}
+\bibcite{hayes2022practical}{27}
+\@writefile{toc}{\contentsline {section}{References}{8}{section*.2}\protected@file@percent }
+\gdef \@abspage@last{8}

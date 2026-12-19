@@ -1,0 +1,77 @@
+2025-12-05 22:40:42,386 - __main__ - INFO - ============================================================
+2025-12-05 22:40:42,387 - __main__ - INFO - Starting RL Agent Training
+2025-12-05 22:40:42,387 - __main__ - INFO - ============================================================
+2025-12-05 22:40:42,387 - __main__ - INFO - Configuration:
+2025-12-05 22:40:42,388 - __main__ - INFO -   Episodes: 200
+2025-12-05 22:40:42,388 - __main__ - INFO -   Max rounds per episode: 50
+2025-12-05 22:40:42,388 - __main__ - INFO -   Learning rate: 0.001
+2025-12-05 22:40:42,389 - __main__ - INFO -   Gamma: 0.95
+2025-12-05 22:40:42,391 - __main__ - INFO -   Batch size: 64
+2025-12-05 22:40:42,391 - __main__ - INFO -   Save directory: C:\Users\Manoranjan\OneDrive\Desktop\Honors\project\results\models\rl_agent
+2025-12-05 22:40:42,391 - __main__ - INFO -   Log directory: C:\Users\Manoranjan\OneDrive\Desktop\Honors\project\logs\rl_training
+2025-12-05 22:40:43,634 - __main__ - INFO - Environment and agent initialized
+2025-12-05 22:40:43,634 - __main__ - INFO - Agent backend: PyTorch
+2025-12-05 22:40:43,634 - __main__ - INFO - New best model saved (avg reward: 70.45)
+2025-12-05 22:40:43,654 - __main__ - INFO - New best model saved (avg reward: 71.62)
+2025-12-05 22:40:43,841 - __main__ - INFO - Episode 10/200 | Reward: 72.62 (avg: 70.66) | Length: 26 (avg: 22.0) | Accuracy: 0.990 | Privacy: 8.82 | Epsilon: 0.951 | Loss: 9.3269
+2025-12-05 22:40:44,131 - __main__ - INFO - Episode 20/200 | Reward: 70.32 (avg: 69.98) | Length: 18 (avg: 22.7) | Accuracy: 0.990 | Privacy: 6.26 | Epsilon: 0.905 | Loss: 2.3633
+2025-12-05 22:40:44,139 - __main__ - INFO - Checkpoint saved: C:\Users\Manoranjan\OneDrive\Desktop\Honors\project\results\models\rl_agent\checkpoint_episode_20.pth
+2025-12-05 22:40:44,386 - __main__ - INFO - Episode 30/200 | Reward: 64.26 (avg: 69.09) | Length: 20 (avg: 20.7) | Accuracy: 0.990 | Privacy: 6.84 | Epsilon: 0.860 | Loss: 3.5086
+2025-12-05 22:40:44,635 - __main__ - INFO - Episode 40/200 | Reward: 66.67 (avg: 68.87) | Length: 24 (avg: 21.7) | Accuracy: 0.990 | Privacy: 10.04 | Epsilon: 0.818 | Loss: 4.1884
+2025-12-05 22:40:44,643 - __main__ - INFO - Checkpoint saved: C:\Users\Manoranjan\OneDrive\Desktop\Honors\project\results\models\rl_agent\checkpoint_episode_40.pth
+2025-12-05 22:40:44,924 - __main__ - INFO - Episode 50/200 | Reward: 76.47 (avg: 68.91) | Length: 22 (avg: 19.9) | Accuracy: 0.990 | Privacy: 7.66 | Epsilon: 0.778 | Loss: 6.9898
+2025-12-05 22:40:45,191 - __main__ - INFO - Episode 60/200 | Reward: 67.86 (avg: 66.75) | Length: 20 (avg: 21.2) | Accuracy: 0.990 | Privacy: 8.16 | Epsilon: 0.740 | Loss: 6.4778
+2025-12-05 22:40:45,198 - __main__ - INFO - Checkpoint saved: C:\Users\Manoranjan\OneDrive\Desktop\Honors\project\results\models\rl_agent\checkpoint_episode_60.pth
+2025-12-05 22:40:45,469 - __main__ - INFO - Episode 70/200 | Reward: 65.30 (avg: 66.72) | Length: 21 (avg: 21.8) | Accuracy: 0.990 | Privacy: 4.72 | Epsilon: 0.704 | Loss: 8.4245
+2025-12-05 22:40:45,754 - __main__ - INFO - Episode 80/200 | Reward: 65.15 (avg: 69.42) | Length: 21 (avg: 22.4) | Accuracy: 0.990 | Privacy: 6.22 | Epsilon: 0.670 | Loss: 5.3836
+2025-12-05 22:40:45,760 - __main__ - INFO - Checkpoint saved: C:\Users\Manoranjan\OneDrive\Desktop\Honors\project\results\models\rl_agent\checkpoint_episode_80.pth
+2025-12-05 22:40:46,040 - __main__ - INFO - Episode 90/200 | Reward: 63.36 (avg: 69.16) | Length: 21 (avg: 22.8) | Accuracy: 0.990 | Privacy: 8.76 | Epsilon: 0.637 | Loss: 6.5617
+2025-12-05 22:40:46,368 - __main__ - INFO - Episode 100/200 | Reward: 64.37 (avg: 68.40) | Length: 20 (avg: 23.1) | Accuracy: 0.990 | Privacy: 4.12 | Epsilon: 0.606 | Loss: 6.6408
+2025-12-05 22:40:46,376 - __main__ - INFO - Checkpoint saved: C:\Users\Manoranjan\OneDrive\Desktop\Honors\project\results\models\rl_agent\checkpoint_episode_100.pth
+2025-12-05 22:40:46,765 - __main__ - INFO - Episode 110/200 | Reward: 64.62 (avg: 69.48) | Length: 21 (avg: 24.4) | Accuracy: 0.990 | Privacy: 5.68 | Epsilon: 0.576 | Loss: 6.4465
+2025-12-05 22:40:47,089 - __main__ - INFO - Episode 120/200 | Reward: 73.53 (avg: 69.77) | Length: 25 (avg: 24.1) | Accuracy: 0.990 | Privacy: 5.56 | Epsilon: 0.548 | Loss: 6.1612
+2025-12-05 22:40:47,095 - __main__ - INFO - Checkpoint saved: C:\Users\Manoranjan\OneDrive\Desktop\Honors\project\results\models\rl_agent\checkpoint_episode_120.pth
+2025-12-05 22:40:47,387 - __main__ - INFO - Episode 130/200 | Reward: 70.01 (avg: 67.97) | Length: 23 (avg: 22.8) | Accuracy: 0.990 | Privacy: 4.26 | Epsilon: 0.521 | Loss: 5.1570
+2025-12-05 22:40:47,677 - __main__ - INFO - Episode 140/200 | Reward: 67.63 (avg: 69.65) | Length: 28 (avg: 22.7) | Accuracy: 0.990 | Privacy: 3.70 | Epsilon: 0.496 | Loss: 6.6218
+2025-12-05 22:40:47,685 - __main__ - INFO - Checkpoint saved: C:\Users\Manoranjan\OneDrive\Desktop\Honors\project\results\models\rl_agent\checkpoint_episode_140.pth
+2025-12-05 22:40:47,997 - __main__ - INFO - Episode 150/200 | Reward: 78.12 (avg: 70.37) | Length: 27 (avg: 23.2) | Accuracy: 0.990 | Privacy: 5.68 | Epsilon: 0.471 | Loss: 4.0453
+2025-12-05 22:40:48,322 - __main__ - INFO - Episode 160/200 | Reward: 69.99 (avg: 69.19) | Length: 27 (avg: 24.4) | Accuracy: 0.990 | Privacy: 7.16 | Epsilon: 0.448 | Loss: 5.6769
+2025-12-05 22:40:48,327 - __main__ - INFO - Checkpoint saved: C:\Users\Manoranjan\OneDrive\Desktop\Honors\project\results\models\rl_agent\checkpoint_episode_160.pth
+2025-12-05 22:40:48,724 - __main__ - INFO - Episode 170/200 | Reward: 68.33 (avg: 70.20) | Length: 29 (avg: 25.9) | Accuracy: 0.990 | Privacy: 4.24 | Epsilon: 0.427 | Loss: 5.9602
+2025-12-05 22:40:49,060 - __main__ - INFO - Episode 180/200 | Reward: 67.95 (avg: 67.67) | Length: 23 (avg: 24.5) | Accuracy: 0.990 | Privacy: 2.46 | Epsilon: 0.406 | Loss: 3.3677
+2025-12-05 22:40:49,067 - __main__ - INFO - Checkpoint saved: C:\Users\Manoranjan\OneDrive\Desktop\Honors\project\results\models\rl_agent\checkpoint_episode_180.pth
+2025-12-05 22:40:49,413 - __main__ - INFO - Episode 190/200 | Reward: 71.67 (avg: 69.90) | Length: 29 (avg: 25.2) | Accuracy: 0.990 | Privacy: 1.46 | Epsilon: 0.386 | Loss: 4.0448
+2025-12-05 22:40:49,852 - __main__ - INFO - Episode 200/200 | Reward: 75.21 (avg: 70.34) | Length: 25 (avg: 24.1) | Accuracy: 0.990 | Privacy: 6.52 | Epsilon: 0.367 | Loss: 10.4882
+2025-12-05 22:40:49,862 - __main__ - INFO - Checkpoint saved: C:\Users\Manoranjan\OneDrive\Desktop\Honors\project\results\models\rl_agent\checkpoint_episode_200.pth
+2025-12-05 22:40:49,872 - __main__ - INFO - Final model saved: C:\Users\Manoranjan\OneDrive\Desktop\Honors\project\results\models\rl_agent\final_model.pth
+2025-12-05 22:40:49,879 - __main__ - INFO - Training history saved: C:\Users\Manoranjan\OneDrive\Desktop\Honors\project\results\models\rl_agent\training_history.json
+2025-12-05 22:40:49,882 - __main__ - INFO - Generating training curves...
+2025-12-05 22:40:52,418 - __main__ - INFO - Training curves saved: C:\Users\Manoranjan\OneDrive\Desktop\Honors\project\results\figures\training_curves_20251205_224050.png
+2025-12-05 22:40:53,800 - __main__ - INFO - Training curves saved (PDF): C:\Users\Manoranjan\OneDrive\Desktop\Honors\project\results\figures\training_curves_20251205_224050.pdf
+2025-12-05 22:40:53,800 - __main__ - INFO - ============================================================
+2025-12-05 22:40:53,800 - __main__ - INFO - Training completed successfully!
+2025-12-05 22:40:53,800 - __main__ - INFO - Best average reward: 71.62
+2025-12-05 22:40:53,800 - __main__ - INFO - Final epsilon: 0.367
+2025-12-05 22:40:53,800 - __main__ - INFO - Total training steps: 1208
+2025-12-05 22:40:53,800 - __main__ - INFO - ============================================================
+2025-12-05 22:40:53,800 - __main__ - INFO - ============================================================
+2025-12-05 22:40:53,800 - __main__ - INFO - Starting RL Policy Evaluation
+2025-12-05 22:40:53,800 - __main__ - INFO - ============================================================
+2025-12-05 22:40:53,800 - __main__ - INFO - Configuration loaded from C:\Users\Manoranjan\OneDrive\Desktop\Honors\project\config\config.yaml
+2025-12-05 22:40:53,811 - __main__ - INFO - Evaluation Episode 1/10 | Reward: 64.65 | Length: 28 | Accuracy: 0.990 | Privacy: 0.56
+2025-12-05 22:40:53,813 - __main__ - INFO - Evaluation Episode 2/10 | Reward: 73.78 | Length: 24 | Accuracy: 0.990 | Privacy: 0.48
+2025-12-05 22:40:53,817 - __main__ - INFO - Evaluation Episode 3/10 | Reward: 79.89 | Length: 26 | Accuracy: 0.990 | Privacy: 0.52
+2025-12-05 22:40:53,822 - __main__ - INFO - Evaluation Episode 4/10 | Reward: 75.52 | Length: 31 | Accuracy: 0.990 | Privacy: 0.62
+2025-12-05 22:40:53,825 - __main__ - INFO - Evaluation Episode 5/10 | Reward: 70.78 | Length: 26 | Accuracy: 0.990 | Privacy: 0.52
+2025-12-05 22:40:53,827 - __main__ - INFO - Evaluation Episode 6/10 | Reward: 78.51 | Length: 34 | Accuracy: 0.990 | Privacy: 0.68
+2025-12-05 22:40:53,829 - __main__ - INFO - Evaluation Episode 7/10 | Reward: 74.98 | Length: 26 | Accuracy: 0.990 | Privacy: 0.52
+2025-12-05 22:40:53,837 - __main__ - INFO - Evaluation Episode 8/10 | Reward: 75.03 | Length: 28 | Accuracy: 0.990 | Privacy: 0.56
+2025-12-05 22:40:53,841 - __main__ - INFO - Evaluation Episode 9/10 | Reward: 72.51 | Length: 26 | Accuracy: 0.990 | Privacy: 0.52
+2025-12-05 22:40:53,843 - __main__ - INFO - Evaluation Episode 10/10 | Reward: 72.28 | Length: 29 | Accuracy: 0.990 | Privacy: 0.58
+2025-12-05 22:40:53,843 - __main__ - INFO - ============================================================
+2025-12-05 22:40:53,843 - __main__ - INFO - Evaluation Results:
+2025-12-05 22:40:53,843 - __main__ - INFO -   Mean Reward: 73.79 ± 4.02
+2025-12-05 22:40:53,843 - __main__ - INFO -   Mean Length: 27.8 ± 2.8
+2025-12-05 22:40:53,843 - __main__ - INFO -   Mean Accuracy: 0.990 ± 0.000
+2025-12-05 22:40:53,847 - __main__ - INFO -   Mean Privacy Used: 0.56 ± 0.06
+2025-12-05 22:40:53,847 - __main__ - INFO - ============================================================

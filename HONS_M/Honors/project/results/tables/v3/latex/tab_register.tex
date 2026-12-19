@@ -1,0 +1,57 @@
+\begin{table*}[t]
+\caption{Constant register: every fixed constant in the pipeline, marked
+\textbf{DECIDED} (swept or justified by evidence in this work, artifact named),
+\textbf{INHERITED} (carried from an earlier version, never questioned), or
+\textbf{EXTERNAL} (fixed by the dataset or convention). The INHERITED rows are
+marked as inherited rather than retroactively justified. Risk = plausibility that
+the value is materially wrong $\times$ how much of the paper changes if it is,
+each on 1--5, assigned by judgement. Two inherited values have already proved
+consequential: the clipping norm, carried at $1.0$ through four rebuilds, and the
+seed count.}
+\label{app:register}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{p{0.17\textwidth}p{0.20\textwidth}cp{0.50\textwidth}}
+\toprule
+constant & value & risk & basis, or what changes if it is wrong \\
+\midrule \multicolumn{4}{l}{\textbf{DECIDED}} \\ \midrule
+\texttt{Accounting method} & exact subsampled-Gaussian RDP, max over disjoint clients & --- & Verified against 6 calibration round-trips and shown tighter than the q\textasciicircum{}2 alpha/(2 sigma\textasciicircum{}2) approximation (2.5x) and than summing over clients (1.8x). 48-check suite. \\
+\texttt{Aggregation rule} & dataset-size-weighted FedAvg & --- & Verified equal to Eq. 2 and shown to differ from the unweighted mean on this partition (client sizes 1,500-22,200). \\
+\texttt{Clipping norm C} & unresolved in [2,8]; was 1.0, then 8.0 & --- & Swept P2.5 (C in 0.5..32, 3 seeds) and P3 A2 (extended to 128, validation-scored). P3 A3 found C=4 and $C{=}8$ not separable and no non-private optimum. Item B resolves it at 10 seeds. \\
+\texttt{Dead-class threshold} & per-class F1 $<$ 0.01 & --- & Introduced in P2 after the NaN divergence detector failed to flag SGD lr=2.0 at $\epsilon_t$=0.1 (macro-F1 0.1646 with three classes at exactly 0). Any small threshold works; the observed values are 0.0000. \\
+\texttt{Dropout} & disabled (p=0.3/0.2 in the module, zeroed) & --- & Disabled for bitwise reproducibility and to keep the noise the single controlled variable between NoDP and DP rows. Verified bitwise reproduction under a fixed seed. \\
+\texttt{Leakage-probe threshold} & balanced accuracy $>$= 0.99 & --- & Balanced accuracy rather than accuracy: the first version thresholded raw accuracy at 0.99 and produced 23 false positives, all MITM one-vs-rest at 0.50 balanced accuracy. The artifact being screened for produces 1.0000. \\
+\texttt{Local steps/round x rounds} & 20 x 50 (1,000 steps) & --- & Swept P2 stage B over 4 budgets (1k/5k/5k/10k) with the round/local-step split separated. 1,000 chosen on the privacy-regime argument (cumulative eps 5.97 vs 12.53); the earlier hypothesis-preservation argument was withdrawn in [\dots] \\
+\texttt{Multiple-comparison correction} & Holm-Bonferroni & --- & Chosen over Bonferroni (uniformly more powerful at the same familywise rate) and over Benjamini-Hochberg (we want familywise control on a small set of headline claims). \\
+\texttt{Optimizer / learning rate} & Adam, lr=1e-2, momentum 0 & --- & Swept P2 stage A (8 configs), grids closed in P2b/P2c (Adam 1e-3..1e-1, SGD 0.01..8.0), re-ranked on the validation shard in P3 A2, which agreed. Interior optimum in both families. \\
+\texttt{Per-example clipping backend} & ghost (closed form) & --- & Verified equal to the vmap reference to 4e-8 across four (B,C) settings while \textasciitilde{}13x faster; chunk-size invariant. \\
+\texttt{Probe set size} & 800 per class (3,970 total) & --- & Stratified so MITM (970 in the pool) is represented; large enough that a 10\% decile has \textasciitilde{}400 members. \\
+\texttt{RDP order grid} & 1.01..1.09, 1.1..1.9, 2..63, 64..4096 & --- & Truncating at alpha$<$=64 produced a spurious eps$>$=0.18 floor (P2 validation item 3); widened and verified. \\
+\texttt{RandomForest size} & 100 trees, no depth cap & --- & P1 compared 20 trees/depth 20 (the retired pipeline's setting) against 100/uncapped on full data; 100 won (0.9347 vs 0.9302). \\
+\texttt{SGD momentum} & 0.9 (secondary arm) & --- & Swept in P2 stage A at m in {0.0, 0.9} crossed with 4 learning rates; 0.9 won at every lr. \\
+\texttt{Validation shard fraction} & 0.15, per-client stratified & --- & 15\% rather than 10\% because MITM is 0.77\% of the pool: 10\% leaves \textasciitilde{}97 MITM validation rows. Partition preserved exactly. \\
+\midrule \multicolumn{4}{l}{\textbf{INHERITED}} \\ \midrule
+\texttt{Adam beta1, beta2, eps} & 0.9, 0.999, 1e-8 (PyTorch defaults) & 12 & Never examined. RISK: this is the most under-examined axis in the study. Under DP the second-moment estimate is computed from NOISED gradients, and beta2 is exactly the knob controlling how much noise enters it. The [\dots] \\
+\texttt{Client count N} & 10 & 6 & Never varied. RISK: the client-level DP negative result is explicitly N-dependent (needs N $>$\textasciitilde{} z\textasciicircum{}2 d), and the 'federation costs \textasciitilde{}0' result is conditional on N=10 with these shard [\dots] \\
+\texttt{Clipping stabiliser} & 1e-6 in C/(||g||+1e-6) & 1 & Standard guard against division by zero. RISK: negligible at the norms observed (median 0.077, so the term shifts the factor by \textasciitilde{}1e-5 relative). \\
+\texttt{Dirichlet concentration alpha} & 0.5 & 9 & Never varied. RISK: the federation-cost-approximately-zero finding is the most alpha-sensitive claim in the paper; a more extreme alpha would plausibly reintroduce a federation cost. Already listed as a paper limitation. \\
+\texttt{Divergence detector} & non-finite global update L2 & 5 & RISK: realised. It does not catch functional destruction with finite norms; that is why the dead-class count was added. Kept as a necessary-but-insufficient check. \\
+\texttt{Feature set} & 42 features, StandardScaler & 15 & Carried from the retired pipeline; never re-derived. RISK: the 3.18\% feature-vector collision rate comes from coarse standardisation of flow features and puts an irreducible floor under the error rate, so it caps every number in [\dots] \\
+\texttt{Model architecture} & 42-256-128-64-5 MLP (52,485 params) & 12 & Never swept. RISK: the largest single term in the attribution ladder is 'model class' (-0.069 accuracy, RF vs this MLP). Part of that gap may be this particular MLP rather than the model class, which would shrink the headline [\dots] \\
+\texttt{Parameter initialisation} & PyTorch Linear default (Kaiming uniform) & 1 & Never examined. RISK: low. Seeds vary the draw, so across-seed variance already samples this; the scheme itself is standard. \\
+\texttt{Persistence lift thresholds} & 1.5x (elevated), 1.2x (clipping-specific) & 3 & Chosen by judgement, not derived. RISK: they gate a verdict, so the reported lift values matter more than the pass/fail flag; item D reports the raw lifts alongside any verdict. \\
+\texttt{Poisson sampling rate q} & 0.05 & 16 & Held FIXED by design so that expected batch size and the DP accounting stay comparable across budgets -- but never swept. RISK: q sets both the expected batch size (q|D\_c| = 75..1110 here) and the subsampling amplification, so it [\dots] \\
+\texttt{Privacy parameter delta} & 1e-5 & 8 & Conventional, but never checked against the dataset size. 1/n = 7.92e-6 for n=126,237, so delta=1e-5 EXCEEDS 1/n, whereas the usual guidance is delta $<$$<$ 1/n. Checked analytically below at no compute cost; see the delta table. \\
+\texttt{Seed count} & 3 (rising to 10 in item B) & 25 & Carried unexamined. RISK: realised, not hypothetical -- only 2 of 21 paper claims survive Holm correction at 3 seeds, and the exact two-sided Wilcoxon cannot reach p$<$0.05 below n=6. \\
+\texttt{Seed values} & 42, 123, 456 (+7 more in item B) & 1 & Arbitrary but harmless: seeds are exchangeable, and the paired design uses them only as matched blocks. \\
+\texttt{Train/test split} & 80/20, stratified, random\_state=42 & 4 & Carried from the retired pipeline. RISK: moderate but bounded. The split is stratified and the test set is never used for training; P3 confirmed selection was not optimistic. The 3.18\% train/test feature-collision rate is a [\dots] \\
+\texttt{Weight decay} & 1e-4 & 4 & Never swept. RISK: weight decay and per-example clipping both shrink the update, so they interact; the measured clipping bias is conditional on this value. \\
+\texttt{vmap chunk size} & 1024 (RunConfig) / 256 (default) & 1 & Unused on the ghost path, which is what all runs use. Verified not to change results (chunk 256 vs 64 bitwise identical). \\
+\midrule \multicolumn{4}{l}{\textbf{EXTERNAL}} \\ \midrule
+\texttt{Class count and prevalences} & 5 classes; DDoS 31.3\%, Malware 32.8\%, Recon 19.7\%, Normal 15.4\%, MITM 0.77\% & --- & Fixed by the dataset (Ferrag et al., IEEE Access 2022). \\
+\texttt{Significance level} & alpha = 0.05 & --- & Convention. \\
+\texttt{Target venue page budget} & ACM sigconf, 8-20 pp one-column equivalent & --- & Venue requirement. \\
+\texttt{Test set size} & 31,563 rows & --- & Consequence of the 80/20 split over the 157,800-row curated subset. \\
+\bottomrule
+\end{tabular}
+\end{table*}

@@ -1,0 +1,25 @@
+\begin{table*}
+  \caption{Macro-F1 against the clipping norm $C$ at four privacy levels.
+  Edge-IIoTset, Adam $lr{=}10^{-2}$ ($\beta_2{=}0.999$), 1{,}000 gradient steps,
+  12 seeds, mean\,$\pm$\,sample standard deviation, 85\%-data
+  regime scored on the held-out test set. $\dagger$ marks the conventional value; $\ddagger$
+  marks the value declared for the private runs, chosen inside a statistically
+  unresolved range rather than as an optimum. No level yields an optimum
+  separable from its neighbours (Section~\ref{sec:sweep}).}
+  \label{tab:sweep}
+  \begin{tabular}{lcccc}
+    \toprule
+    $C$ & NoDP & $\epsilon_t{=}0.1$ & $\epsilon_t{=}0.5$ & $\epsilon_t{=}1.0$ \\
+    \midrule
+0.5 & 0.6726\,$\pm$\,0.0165 & 0.5358\,$\pm$\,0.0255 & 0.6413\,$\pm$\,0.0065 & 0.6544\,$\pm$\,0.0083 \\
+1 $\dagger$ & 0.7084\,$\pm$\,0.0094 & 0.5429\,$\pm$\,0.0298 & 0.6501\,$\pm$\,0.0060 & 0.6700\,$\pm$\,0.0125 \\
+2 & 0.7112\,$\pm$\,0.0111 & 0.5506\,$\pm$\,0.0315 & 0.6544\,$\pm$\,0.0090 & 0.6786\,$\pm$\,0.0121 \\
+4 & 0.7160\,$\pm$\,0.0056 & 0.5607\,$\pm$\,0.0328 & 0.6608\,$\pm$\,0.0142 & 0.6841\,$\pm$\,0.0047 \\
+8 $\ddagger$ & 0.7346\,$\pm$\,0.0142 & 0.5643\,$\pm$\,0.0345 & 0.6627\,$\pm$\,0.0154 & 0.6877\,$\pm$\,0.0049 \\
+16 & 0.7464\,$\pm$\,0.0132 & 0.5611\,$\pm$\,0.0320 & 0.6539\,$\pm$\,0.0086 & 0.6807\,$\pm$\,0.0099 \\
+32 & 0.7514\,$\pm$\,0.0117 & 0.5456\,$\pm$\,0.0261 & 0.6297\,$\pm$\,0.0074 & 0.6442\,$\pm$\,0.0064 \\
+64 & 0.7640\,$\pm$\,0.0077 & 0.5201\,$\pm$\,0.0315 & 0.6062\,$\pm$\,0.0084 & 0.6187\,$\pm$\,0.0074 \\
+128 & 0.7593\,$\pm$\,0.0140 & 0.4732\,$\pm$\,0.0183 & 0.5870\,$\pm$\,0.0129 & 0.6013\,$\pm$\,0.0096 \\
+    \bottomrule
+  \end{tabular}
+\end{table*}

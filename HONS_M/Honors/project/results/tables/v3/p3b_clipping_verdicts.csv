@@ -1,0 +1,5 @@
+level,argmax_C,verdict,detail,bound_tested,val_mf1_at_argmax,test_mf1_at_argmax,unresolved_C
+NoDP,64.000000,UNRESOLVED,"argmax C=64 is not separated from neighbour(s) C=32, C=128; the set of C not separable from the argmax is {32, 128}",128.000000,0.754998,0.764041,"32 128"
+eps_t=0.1,16.000000,UNRESOLVED,"argmax C=16 is not separated from neighbour(s) C=8, C=32; the set of C not separable from the argmax is {0.5, 1, 2, 4, 8, 32}",128.000000,0.566514,0.561143,"0.5 1 2 4 8 32"
+eps_t=0.5,8.000000,UNRESOLVED,"argmax C=8 is not separated from neighbour(s) C=4, C=16; the set of C not separable from the argmax is {2, 4, 16}",128.000000,0.658221,0.662675,"2 4 16"
+eps_t=1.0,8.000000,UNRESOLVED,"argmax C=8 is not separated from neighbour(s) C=4, C=16; the set of C not separable from the argmax is {2, 4, 16}",128.000000,0.682774,0.687737,"2 4 16"

@@ -1,0 +1,216 @@
+C:\Users\raven\AppData\Local\Programs\Python\Python311\Lib\site-packages\sklearn\base.py:525: InconsistentVersionWarning: Trying to unpickle estimator LabelEncoder from version 1.8.0 when using version 1.9.0. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:
+https://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations
+  warnings.warn(
+==============================================================================
+LR CONFIRMATION at 50 rounds  (q=0.05, E=1, SGD mom=0.9, C=1.0)
+==============================================================================
+per-client sizes: [13573, 12879, 16845, 22200, 3968, 12086, 11969, 1500, 14817, 16400]
+
+------------------------------------------------------------------------------
+RUN sgd0.3|NoDP
+------------------------------------------------------------------------------
+2026-08-31 04:23:20,365 run: sgd0.3|NoDP seed=42 rounds=50 q=0.0500 steps/round=20 local_epochs=1.00 opt=sgd lr=0.3 C=1.00 delta=1e-05 dp=False
+2026-08-31 04:23:25,401 [sgd0.3|NoDP seed=42] r05/50 eps_t=inf z=0.0000 acc=0.6635 mF1=0.5996 cumEps=0.000 clip%=0.00 n/s=0.00 dL2=0.9074 loss=0.6031
+2026-08-31 04:23:30,130 [sgd0.3|NoDP seed=42] r10/50 eps_t=inf z=0.0000 acc=0.6804 mF1=0.6242 cumEps=0.000 clip%=0.00 n/s=0.00 dL2=0.7024 loss=0.5421
+2026-08-31 04:23:34,964 [sgd0.3|NoDP seed=42] r15/50 eps_t=inf z=0.0000 acc=0.6992 mF1=0.6327 cumEps=0.000 clip%=0.00 n/s=0.00 dL2=0.7210 loss=0.5122
+2026-08-31 04:23:39,746 [sgd0.3|NoDP seed=42] r20/50 eps_t=inf z=0.0000 acc=0.7422 mF1=0.6919 cumEps=0.000 clip%=0.00 n/s=0.00 dL2=0.7188 loss=0.4750
+2026-08-31 04:23:44,473 [sgd0.3|NoDP seed=42] r25/50 eps_t=inf z=0.0000 acc=0.7623 mF1=0.7013 cumEps=0.000 clip%=0.00 n/s=0.00 dL2=0.6570 loss=0.4515
+2026-08-31 04:23:49,318 [sgd0.3|NoDP seed=42] r30/50 eps_t=inf z=0.0000 acc=0.7432 mF1=0.6990 cumEps=0.000 clip%=0.00 n/s=0.00 dL2=0.6198 loss=0.4375
+2026-08-31 04:23:54,169 [sgd0.3|NoDP seed=42] r35/50 eps_t=inf z=0.0000 acc=0.7590 mF1=0.7045 cumEps=0.000 clip%=0.00 n/s=0.00 dL2=0.5991 loss=0.4048
+2026-08-31 04:23:59,063 [sgd0.3|NoDP seed=42] r40/50 eps_t=inf z=0.0000 acc=0.7693 mF1=0.7124 cumEps=0.000 clip%=0.00 n/s=0.00 dL2=0.7361 loss=0.3911
+2026-08-31 04:24:04,152 [sgd0.3|NoDP seed=42] r45/50 eps_t=inf z=0.0000 acc=0.7687 mF1=0.7120 cumEps=0.000 clip%=0.00 n/s=0.00 dL2=0.8869 loss=0.4122
+2026-08-31 04:24:08,982 [sgd0.3|NoDP seed=42] r50/50 eps_t=inf z=0.0000 acc=0.7814 mF1=0.7120 cumEps=0.000 clip%=0.00 n/s=0.00 dL2=0.5849 loss=0.3990
+
+------------------------------------------------------------------------------
+RUN sgd0.3|Static-1.0
+------------------------------------------------------------------------------
+2026-08-31 04:24:08,987 run: sgd0.3|Static-1.0 seed=42 rounds=50 q=0.0500 steps/round=20 local_epochs=1.00 opt=sgd lr=0.3 C=1.00 delta=1e-05 dp=True
+2026-08-31 04:25:25,428 [sgd0.3|Static-1.0 seed=42] r05/50 eps_t=1 z=1.5202 acc=0.6258 mF1=0.4465 cumEps=1.841 clip%=0.47 n/s=12.21 dL2=1.8906 loss=1.0079
+2026-08-31 04:26:42,074 [sgd0.3|Static-1.0 seed=42] r10/50 eps_t=1 z=1.5202 acc=0.6593 mF1=0.4979 cumEps=2.557 clip%=0.42 n/s=12.89 dL2=1.5749 loss=0.9362
+2026-08-31 04:27:58,316 [sgd0.3|Static-1.0 seed=42] r15/50 eps_t=1 z=1.5202 acc=0.6746 mF1=0.5110 cumEps=3.128 clip%=0.42 n/s=14.18 dL2=1.5708 loss=0.8981
+2026-08-31 04:29:21,811 [sgd0.3|Static-1.0 seed=42] r20/50 eps_t=1 z=1.5202 acc=0.6880 mF1=0.5239 cumEps=3.615 clip%=0.40 n/s=14.74 dL2=1.5355 loss=0.9001
+2026-08-31 04:30:41,379 [sgd0.3|Static-1.0 seed=42] r25/50 eps_t=1 z=1.5202 acc=0.6885 mF1=0.5246 cumEps=4.078 clip%=0.40 n/s=14.78 dL2=1.5326 loss=0.8439
+2026-08-31 04:31:57,546 [sgd0.3|Static-1.0 seed=42] r30/50 eps_t=1 z=1.5202 acc=0.6956 mF1=0.5660 cumEps=4.486 clip%=0.39 n/s=14.95 dL2=1.5255 loss=0.8464
+2026-08-31 04:33:13,500 [sgd0.3|Static-1.0 seed=42] r35/50 eps_t=1 z=1.5202 acc=0.7006 mF1=0.6174 cumEps=4.858 clip%=0.39 n/s=15.20 dL2=1.5208 loss=0.8188
+2026-08-31 04:34:29,665 [sgd0.3|Static-1.0 seed=42] r40/50 eps_t=1 z=1.5202 acc=0.7066 mF1=0.6304 cumEps=5.230 clip%=0.38 n/s=16.27 dL2=1.5137 loss=0.7714
+2026-08-31 04:35:45,568 [sgd0.3|Static-1.0 seed=42] r45/50 eps_t=1 z=1.5202 acc=0.7104 mF1=0.6317 cumEps=5.603 clip%=0.37 n/s=16.35 dL2=1.5215 loss=0.8365
+2026-08-31 04:37:01,441 [sgd0.3|Static-1.0 seed=42] r50/50 eps_t=1 z=1.5202 acc=0.7114 mF1=0.6434 cumEps=5.966 clip%=0.37 n/s=16.91 dL2=1.5196 loss=0.7895
+
+------------------------------------------------------------------------------
+RUN sgd0.5|NoDP
+------------------------------------------------------------------------------
+2026-08-31 04:37:01,445 run: sgd0.5|NoDP seed=42 rounds=50 q=0.0500 steps/round=20 local_epochs=1.00 opt=sgd lr=0.5 C=1.00 delta=1e-05 dp=False
+2026-08-31 04:37:06,312 [sgd0.5|NoDP seed=42] r05/50 eps_t=inf z=0.0000 acc=0.6704 mF1=0.6138 cumEps=0.000 clip%=0.00 n/s=0.00 dL2=1.3308 loss=0.5994
+2026-08-31 04:37:11,067 [sgd0.5|NoDP seed=42] r10/50 eps_t=inf z=0.0000 acc=0.6865 mF1=0.6239 cumEps=0.000 clip%=0.00 n/s=0.00 dL2=1.5766 loss=0.5625
+2026-08-31 04:37:16,063 [sgd0.5|NoDP seed=42] r15/50 eps_t=inf z=0.0000 acc=0.7255 mF1=0.6804 cumEps=0.000 clip%=0.00 n/s=0.00 dL2=1.1199 loss=0.5068
+2026-08-31 04:37:20,869 [sgd0.5|NoDP seed=42] r20/50 eps_t=inf z=0.0000 acc=0.6866 mF1=0.6279 cumEps=0.000 clip%=0.00 n/s=0.00 dL2=1.1620 loss=0.4759
+2026-08-31 04:37:25,613 [sgd0.5|NoDP seed=42] r25/50 eps_t=inf z=0.0000 acc=0.7267 mF1=0.6768 cumEps=0.000 clip%=0.00 n/s=0.00 dL2=1.0421 loss=0.4451
+2026-08-31 04:37:30,417 [sgd0.5|NoDP seed=42] r30/50 eps_t=inf z=0.0000 acc=0.7452 mF1=0.6848 cumEps=0.000 clip%=0.00 n/s=0.00 dL2=1.2317 loss=0.4373
+2026-08-31 04:37:35,200 [sgd0.5|NoDP seed=42] r35/50 eps_t=inf z=0.0000 acc=0.7595 mF1=0.7043 cumEps=0.000 clip%=0.00 n/s=0.00 dL2=1.4553 loss=0.4352
+2026-08-31 04:37:40,021 [sgd0.5|NoDP seed=42] r40/50 eps_t=inf z=0.0000 acc=0.7618 mF1=0.6962 cumEps=0.000 clip%=0.00 n/s=0.00 dL2=0.9488 loss=0.4106
+2026-08-31 04:37:44,807 [sgd0.5|NoDP seed=42] r45/50 eps_t=inf z=0.0000 acc=0.7644 mF1=0.7104 cumEps=0.000 clip%=0.00 n/s=0.00 dL2=1.4392 loss=0.4200
+2026-08-31 04:37:49,598 [sgd0.5|NoDP seed=42] r50/50 eps_t=inf z=0.0000 acc=0.7768 mF1=0.7190 cumEps=0.000 clip%=0.00 n/s=0.00 dL2=1.0680 loss=0.3804
+
+------------------------------------------------------------------------------
+RUN sgd0.5|Static-1.0
+------------------------------------------------------------------------------
+2026-08-31 04:37:49,603 run: sgd0.5|Static-1.0 seed=42 rounds=50 q=0.0500 steps/round=20 local_epochs=1.00 opt=sgd lr=0.5 C=1.00 delta=1e-05 dp=True
+2026-08-31 04:39:06,890 [sgd0.5|Static-1.0 seed=42] r05/50 eps_t=1 z=1.5202 acc=0.6372 mF1=0.4729 cumEps=1.841 clip%=0.44 n/s=13.01 dL2=2.7804 loss=1.0680
+2026-08-31 04:40:23,121 [sgd0.5|Static-1.0 seed=42] r10/50 eps_t=1 z=1.5202 acc=0.6838 mF1=0.5214 cumEps=2.557 clip%=0.41 n/s=13.11 dL2=2.5776 loss=1.0044
+2026-08-31 04:41:39,682 [sgd0.5|Static-1.0 seed=42] r15/50 eps_t=1 z=1.5202 acc=0.6802 mF1=0.5217 cumEps=3.128 clip%=0.41 n/s=13.76 dL2=2.5860 loss=0.9494
+2026-08-31 04:42:55,854 [sgd0.5|Static-1.0 seed=42] r20/50 eps_t=1 z=1.5202 acc=0.7049 mF1=0.6212 cumEps=3.615 clip%=0.39 n/s=14.99 dL2=2.5440 loss=0.9969
+2026-08-31 04:44:18,558 [sgd0.5|Static-1.0 seed=42] r25/50 eps_t=1 z=1.5202 acc=0.6921 mF1=0.6228 cumEps=4.078 clip%=0.38 n/s=15.00 dL2=2.5467 loss=0.9551
+2026-08-31 04:45:38,245 [sgd0.5|Static-1.0 seed=42] r30/50 eps_t=1 z=1.5202 acc=0.7116 mF1=0.6413 cumEps=4.486 clip%=0.38 n/s=15.00 dL2=2.5392 loss=0.9428
+2026-08-31 04:46:53,991 [sgd0.5|Static-1.0 seed=42] r35/50 eps_t=1 z=1.5202 acc=0.7022 mF1=0.6483 cumEps=4.858 clip%=0.37 n/s=15.12 dL2=2.5360 loss=0.9401
+2026-08-31 04:48:10,052 [sgd0.5|Static-1.0 seed=42] r40/50 eps_t=1 z=1.5202 acc=0.7400 mF1=0.6793 cumEps=5.230 clip%=0.36 n/s=15.82 dL2=2.5229 loss=0.9023
+2026-08-31 04:49:26,381 [sgd0.5|Static-1.0 seed=42] r45/50 eps_t=1 z=1.5202 acc=0.7496 mF1=0.6914 cumEps=5.603 clip%=0.36 n/s=16.76 dL2=2.5358 loss=1.1045
+2026-08-31 04:50:42,430 [sgd0.5|Static-1.0 seed=42] r50/50 eps_t=1 z=1.5202 acc=0.7471 mF1=0.6834 cumEps=5.966 clip%=0.36 n/s=17.08 dL2=2.5326 loss=0.8822
+
+------------------------------------------------------------------------------
+RUN sgd1.0|NoDP
+------------------------------------------------------------------------------
+2026-08-31 04:50:42,436 run: sgd1.0|NoDP seed=42 rounds=50 q=0.0500 steps/round=20 local_epochs=1.00 opt=sgd lr=1 C=1.00 delta=1e-05 dp=False
+D:\HONORS_MANO\HONS_M\Honors\project\experiments\fed_runner_v2.py:358: RuntimeWarning: Mean of empty slice
+  np.nanmean([r.avg_loss for r in client_results])
+D:\HONORS_MANO\HONS_M\Honors\project\experiments\fed_runner_v2.py:358: RuntimeWarning: Mean of empty slice
+  np.nanmean([r.avg_loss for r in client_results])
+D:\HONORS_MANO\HONS_M\Honors\project\experiments\fed_runner_v2.py:358: RuntimeWarning: Mean of empty slice
+  np.nanmean([r.avg_loss for r in client_results])
+2026-08-31 04:50:47,285 [sgd1.0|NoDP seed=42] r05/50 eps_t=inf z=0.0000 acc=0.3135 mF1=0.0955 cumEps=0.000 clip%=0.00 n/s=0.00 dL2=nan loss=nan
+D:\HONORS_MANO\HONS_M\Honors\project\experiments\fed_runner_v2.py:358: RuntimeWarning: Mean of empty slice
+  np.nanmean([r.avg_loss for r in client_results])
+D:\HONORS_MANO\HONS_M\Honors\project\experiments\fed_runner_v2.py:358: RuntimeWarning: Mean of empty slice
+  np.nanmean([r.avg_loss for r in client_results])
+D:\HONORS_MANO\HONS_M\Honors\project\experiments\fed_runner_v2.py:358: RuntimeWarning: Mean of empty slice
+  np.nanmean([r.avg_loss for r in client_results])
+D:\HONORS_MANO\HONS_M\Honors\project\experiments\fed_runner_v2.py:358: RuntimeWarning: Mean of empty slice
+  np.nanmean([r.avg_loss for r in client_results])
+D:\HONORS_MANO\HONS_M\Honors\project\experiments\fed_runner_v2.py:358: RuntimeWarning: Mean of empty slice
+  np.nanmean([r.avg_loss for r in client_results])
+2026-08-31 04:50:52,138 [sgd1.0|NoDP seed=42] r10/50 eps_t=inf z=0.0000 acc=0.3135 mF1=0.0955 cumEps=0.000 clip%=0.00 n/s=0.00 dL2=nan loss=nan
+D:\HONORS_MANO\HONS_M\Honors\project\experiments\fed_runner_v2.py:358: RuntimeWarning: Mean of empty slice
+  np.nanmean([r.avg_loss for r in client_results])
+D:\HONORS_MANO\HONS_M\Honors\project\experiments\fed_runner_v2.py:358: RuntimeWarning: Mean of empty slice
+  np.nanmean([r.avg_loss for r in client_results])
+D:\HONORS_MANO\HONS_M\Honors\project\experiments\fed_runner_v2.py:358: RuntimeWarning: Mean of empty slice
+  np.nanmean([r.avg_loss for r in client_results])
+D:\HONORS_MANO\HONS_M\Honors\project\experiments\fed_runner_v2.py:358: RuntimeWarning: Mean of empty slice
+  np.nanmean([r.avg_loss for r in client_results])
+D:\HONORS_MANO\HONS_M\Honors\project\experiments\fed_runner_v2.py:358: RuntimeWarning: Mean of empty slice
+  np.nanmean([r.avg_loss for r in client_results])
+2026-08-31 04:50:56,933 [sgd1.0|NoDP seed=42] r15/50 eps_t=inf z=0.0000 acc=0.3135 mF1=0.0955 cumEps=0.000 clip%=0.00 n/s=0.00 dL2=nan loss=nan
+D:\HONORS_MANO\HONS_M\Honors\project\experiments\fed_runner_v2.py:358: RuntimeWarning: Mean of empty slice
+  np.nanmean([r.avg_loss for r in client_results])
+D:\HONORS_MANO\HONS_M\Honors\project\experiments\fed_runner_v2.py:358: RuntimeWarning: Mean of empty slice
+  np.nanmean([r.avg_loss for r in client_results])
+D:\HONORS_MANO\HONS_M\Honors\project\experiments\fed_runner_v2.py:358: RuntimeWarning: Mean of empty slice
+  np.nanmean([r.avg_loss for r in client_results])
+D:\HONORS_MANO\HONS_M\Honors\project\experiments\fed_runner_v2.py:358: RuntimeWarning: Mean of empty slice
+  np.nanmean([r.avg_loss for r in client_results])
+D:\HONORS_MANO\HONS_M\Honors\project\experiments\fed_runner_v2.py:358: RuntimeWarning: Mean of empty slice
+  np.nanmean([r.avg_loss for r in client_results])
+2026-08-31 04:51:01,644 [sgd1.0|NoDP seed=42] r20/50 eps_t=inf z=0.0000 acc=0.3135 mF1=0.0955 cumEps=0.000 clip%=0.00 n/s=0.00 dL2=nan loss=nan
+D:\HONORS_MANO\HONS_M\Honors\project\experiments\fed_runner_v2.py:358: RuntimeWarning: Mean of empty slice
+  np.nanmean([r.avg_loss for r in client_results])
+D:\HONORS_MANO\HONS_M\Honors\project\experiments\fed_runner_v2.py:358: RuntimeWarning: Mean of empty slice
+  np.nanmean([r.avg_loss for r in client_results])
+D:\HONORS_MANO\HONS_M\Honors\project\experiments\fed_runner_v2.py:358: RuntimeWarning: Mean of empty slice
+  np.nanmean([r.avg_loss for r in client_results])
+D:\HONORS_MANO\HONS_M\Honors\project\experiments\fed_runner_v2.py:358: RuntimeWarning: Mean of empty slice
+  np.nanmean([r.avg_loss for r in client_results])
+D:\HONORS_MANO\HONS_M\Honors\project\experiments\fed_runner_v2.py:358: RuntimeWarning: Mean of empty slice
+  np.nanmean([r.avg_loss for r in client_results])
+2026-08-31 04:51:06,355 [sgd1.0|NoDP seed=42] r25/50 eps_t=inf z=0.0000 acc=0.3135 mF1=0.0955 cumEps=0.000 clip%=0.00 n/s=0.00 dL2=nan loss=nan
+D:\HONORS_MANO\HONS_M\Honors\project\experiments\fed_runner_v2.py:358: RuntimeWarning: Mean of empty slice
+  np.nanmean([r.avg_loss for r in client_results])
+D:\HONORS_MANO\HONS_M\Honors\project\experiments\fed_runner_v2.py:358: RuntimeWarning: Mean of empty slice
+  np.nanmean([r.avg_loss for r in client_results])
+D:\HONORS_MANO\HONS_M\Honors\project\experiments\fed_runner_v2.py:358: RuntimeWarning: Mean of empty slice
+  np.nanmean([r.avg_loss for r in client_results])
+D:\HONORS_MANO\HONS_M\Honors\project\experiments\fed_runner_v2.py:358: RuntimeWarning: Mean of empty slice
+  np.nanmean([r.avg_loss for r in client_results])
+D:\HONORS_MANO\HONS_M\Honors\project\experiments\fed_runner_v2.py:358: RuntimeWarning: Mean of empty slice
+  np.nanmean([r.avg_loss for r in client_results])
+2026-08-31 04:51:11,062 [sgd1.0|NoDP seed=42] r30/50 eps_t=inf z=0.0000 acc=0.3135 mF1=0.0955 cumEps=0.000 clip%=0.00 n/s=0.00 dL2=nan loss=nan
+D:\HONORS_MANO\HONS_M\Honors\project\experiments\fed_runner_v2.py:358: RuntimeWarning: Mean of empty slice
+  np.nanmean([r.avg_loss for r in client_results])
+D:\HONORS_MANO\HONS_M\Honors\project\experiments\fed_runner_v2.py:358: RuntimeWarning: Mean of empty slice
+  np.nanmean([r.avg_loss for r in client_results])
+D:\HONORS_MANO\HONS_M\Honors\project\experiments\fed_runner_v2.py:358: RuntimeWarning: Mean of empty slice
+  np.nanmean([r.avg_loss for r in client_results])
+D:\HONORS_MANO\HONS_M\Honors\project\experiments\fed_runner_v2.py:358: RuntimeWarning: Mean of empty slice
+  np.nanmean([r.avg_loss for r in client_results])
+D:\HONORS_MANO\HONS_M\Honors\project\experiments\fed_runner_v2.py:358: RuntimeWarning: Mean of empty slice
+  np.nanmean([r.avg_loss for r in client_results])
+2026-08-31 04:51:16,017 [sgd1.0|NoDP seed=42] r35/50 eps_t=inf z=0.0000 acc=0.3135 mF1=0.0955 cumEps=0.000 clip%=0.00 n/s=0.00 dL2=nan loss=nan
+D:\HONORS_MANO\HONS_M\Honors\project\experiments\fed_runner_v2.py:358: RuntimeWarning: Mean of empty slice
+  np.nanmean([r.avg_loss for r in client_results])
+D:\HONORS_MANO\HONS_M\Honors\project\experiments\fed_runner_v2.py:358: RuntimeWarning: Mean of empty slice
+  np.nanmean([r.avg_loss for r in client_results])
+D:\HONORS_MANO\HONS_M\Honors\project\experiments\fed_runner_v2.py:358: RuntimeWarning: Mean of empty slice
+  np.nanmean([r.avg_loss for r in client_results])
+D:\HONORS_MANO\HONS_M\Honors\project\experiments\fed_runner_v2.py:358: RuntimeWarning: Mean of empty slice
+  np.nanmean([r.avg_loss for r in client_results])
+D:\HONORS_MANO\HONS_M\Honors\project\experiments\fed_runner_v2.py:358: RuntimeWarning: Mean of empty slice
+  np.nanmean([r.avg_loss for r in client_results])
+2026-08-31 04:51:20,708 [sgd1.0|NoDP seed=42] r40/50 eps_t=inf z=0.0000 acc=0.3135 mF1=0.0955 cumEps=0.000 clip%=0.00 n/s=0.00 dL2=nan loss=nan
+D:\HONORS_MANO\HONS_M\Honors\project\experiments\fed_runner_v2.py:358: RuntimeWarning: Mean of empty slice
+  np.nanmean([r.avg_loss for r in client_results])
+D:\HONORS_MANO\HONS_M\Honors\project\experiments\fed_runner_v2.py:358: RuntimeWarning: Mean of empty slice
+  np.nanmean([r.avg_loss for r in client_results])
+D:\HONORS_MANO\HONS_M\Honors\project\experiments\fed_runner_v2.py:358: RuntimeWarning: Mean of empty slice
+  np.nanmean([r.avg_loss for r in client_results])
+D:\HONORS_MANO\HONS_M\Honors\project\experiments\fed_runner_v2.py:358: RuntimeWarning: Mean of empty slice
+  np.nanmean([r.avg_loss for r in client_results])
+D:\HONORS_MANO\HONS_M\Honors\project\experiments\fed_runner_v2.py:358: RuntimeWarning: Mean of empty slice
+  np.nanmean([r.avg_loss for r in client_results])
+2026-08-31 04:51:25,445 [sgd1.0|NoDP seed=42] r45/50 eps_t=inf z=0.0000 acc=0.3135 mF1=0.0955 cumEps=0.000 clip%=0.00 n/s=0.00 dL2=nan loss=nan
+D:\HONORS_MANO\HONS_M\Honors\project\experiments\fed_runner_v2.py:358: RuntimeWarning: Mean of empty slice
+  np.nanmean([r.avg_loss for r in client_results])
+D:\HONORS_MANO\HONS_M\Honors\project\experiments\fed_runner_v2.py:358: RuntimeWarning: Mean of empty slice
+  np.nanmean([r.avg_loss for r in client_results])
+D:\HONORS_MANO\HONS_M\Honors\project\experiments\fed_runner_v2.py:358: RuntimeWarning: Mean of empty slice
+  np.nanmean([r.avg_loss for r in client_results])
+D:\HONORS_MANO\HONS_M\Honors\project\experiments\fed_runner_v2.py:358: RuntimeWarning: Mean of empty slice
+  np.nanmean([r.avg_loss for r in client_results])
+D:\HONORS_MANO\HONS_M\Honors\project\experiments\fed_runner_v2.py:358: RuntimeWarning: Mean of empty slice
+  np.nanmean([r.avg_loss for r in client_results])
+2026-08-31 04:51:30,131 [sgd1.0|NoDP seed=42] r50/50 eps_t=inf z=0.0000 acc=0.3135 mF1=0.0955 cumEps=0.000 clip%=0.00 n/s=0.00 dL2=nan loss=nan
+
+------------------------------------------------------------------------------
+RUN sgd1.0|Static-1.0
+------------------------------------------------------------------------------
+2026-08-31 04:51:30,136 run: sgd1.0|Static-1.0 seed=42 rounds=50 q=0.0500 steps/round=20 local_epochs=1.00 opt=sgd lr=1 C=1.00 delta=1e-05 dp=True
+2026-08-31 04:52:46,821 [sgd1.0|Static-1.0 seed=42] r05/50 eps_t=1 z=1.5202 acc=0.6592 mF1=0.5096 cumEps=1.841 clip%=0.42 n/s=13.34 dL2=5.2039 loss=2.3988
+2026-08-31 04:54:02,551 [sgd1.0|Static-1.0 seed=42] r10/50 eps_t=1 z=1.5202 acc=0.6831 mF1=0.5622 cumEps=2.557 clip%=0.40 n/s=13.89 dL2=5.2288 loss=2.1543
+2026-08-31 04:55:18,716 [sgd1.0|Static-1.0 seed=42] r15/50 eps_t=1 z=1.5202 acc=0.6837 mF1=0.6137 cumEps=3.128 clip%=0.38 n/s=14.63 dL2=5.1293 loss=2.1524
+2026-08-31 04:56:34,555 [sgd1.0|Static-1.0 seed=42] r20/50 eps_t=1 z=1.5202 acc=0.7335 mF1=0.6615 cumEps=3.615 clip%=0.38 n/s=14.29 dL2=5.0927 loss=2.5078
+2026-08-31 04:57:50,217 [sgd1.0|Static-1.0 seed=42] r25/50 eps_t=1 z=1.5202 acc=0.7055 mF1=0.6551 cumEps=4.078 clip%=0.37 n/s=15.34 dL2=5.0733 loss=2.0847
+2026-08-31 04:59:12,114 [sgd1.0|Static-1.0 seed=42] r30/50 eps_t=1 z=1.5202 acc=0.7497 mF1=0.6806 cumEps=4.486 clip%=0.37 n/s=15.04 dL2=5.0828 loss=2.4707
+2026-08-31 05:00:32,059 [sgd1.0|Static-1.0 seed=42] r35/50 eps_t=1 z=1.5202 acc=0.7225 mF1=0.6736 cumEps=4.858 clip%=0.36 n/s=16.75 dL2=5.0707 loss=1.7880
+2026-08-31 05:01:47,782 [sgd1.0|Static-1.0 seed=42] r40/50 eps_t=1 z=1.5202 acc=0.7521 mF1=0.6882 cumEps=5.230 clip%=0.36 n/s=15.59 dL2=5.0497 loss=2.3168
+2026-08-31 05:03:03,360 [sgd1.0|Static-1.0 seed=42] r45/50 eps_t=1 z=1.5202 acc=0.7134 mF1=0.6582 cumEps=5.603 clip%=0.35 n/s=16.70 dL2=5.0764 loss=3.0275
+2026-08-31 05:04:19,140 [sgd1.0|Static-1.0 seed=42] r50/50 eps_t=1 z=1.5202 acc=0.7500 mF1=0.6871 cumEps=5.966 clip%=0.35 n/s=16.32 dL2=5.0617 loss=1.9598
+
+==============================================================================
+SUMMARY
+==============================================================================
+   lr row              acc  macroF1    best  bestRd   cumEps  last10sp    sec
+  0.3 NoDP          0.7814   0.7120  0.7862      42    0.000    0.0266     49
+  0.3 Static-1.0    0.7114   0.6434  0.7174      48    5.966    0.0085    772
+  0.5 NoDP          0.7768   0.7190  0.7802      47    0.000    0.0725     48
+  0.5 Static-1.0    0.7471   0.6834  0.7496      45    5.966    0.0209    773
+  1.0 NoDP          0.3135   0.0955  0.3274       1    0.000    0.0000     48
+  1.0 Static-1.0    0.7500   0.6871  0.7538      26    5.966    0.0455    769
+
+Ranked by macro-F1 at eps_t=1.0:
+  1. lr=1.0: macroF1=0.6871 acc=0.7500 stability=0.0455
+  2. lr=0.5: macroF1=0.6834 acc=0.7471 stability=0.0209
+  3. lr=0.3: macroF1=0.6434 acc=0.7114 stability=0.0085
+
+NoDP ceiling:
+  lr=0.5: acc=0.7768 macroF1=0.7190
+  lr=0.3: acc=0.7814 macroF1=0.7120
+  lr=1.0: acc=0.3135 macroF1=0.0955
+
+saved: D:\HONORS_MANO\HONS_M\Honors\project\results\tables\confirm_lr_v2_results.json

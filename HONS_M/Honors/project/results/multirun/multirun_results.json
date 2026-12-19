@@ -1,0 +1,32 @@
+{
+  "num_runs": 5,
+  "seeds_used": [
+    42,
+    123,
+    456,
+    789,
+    2024
+  ],
+  "n_clients": 10,
+  "final_reward_mean": 60.73453744105539,
+  "final_reward_std": 16.31714643521065,
+  "final_accuracy_mean": 0.9078962200527046,
+  "final_accuracy_std": 0.020592316408335982,
+  "final_privacy_mean": 10.142,
+  "final_privacy_std": 0.10628264204469161,
+  "rdp_epsilon_mean": 28.71406519339294,
+  "rdp_epsilon_std": 0.2822030378385005,
+  "statistical_tests": {
+    "reward_vs_zero": {
+      "t_statistic": 7.444259654371524,
+      "p_value": 0.0017391840810302961,
+      "significant": true
+    },
+    "accuracy_vs_baseline": {
+      "t_statistic": -7.002979025526917,
+      "p_value": 0.002188637046858379,
+      "significant": true,
+      "exceeds_baseline": false
+    }
+  }
+}

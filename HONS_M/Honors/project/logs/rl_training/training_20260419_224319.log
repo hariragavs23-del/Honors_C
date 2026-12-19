@@ -1,0 +1,152 @@
+2026-04-19 22:43:19,510 - reinforcement.train_rl - INFO - ============================================================
+2026-04-19 22:43:19,510 - reinforcement.train_rl - INFO - Starting RL Agent Training
+2026-04-19 22:43:19,510 - reinforcement.train_rl - INFO - ============================================================
+2026-04-19 22:43:19,511 - reinforcement.train_rl - INFO - Configuration:
+2026-04-19 22:43:19,513 - reinforcement.train_rl - INFO -   Episodes: 200
+2026-04-19 22:43:19,513 - reinforcement.train_rl - INFO -   Max rounds per episode: 50
+2026-04-19 22:43:19,513 - reinforcement.train_rl - INFO -   Learning rate: 0.003
+2026-04-19 22:43:19,514 - reinforcement.train_rl - INFO -   Gamma: 0.95
+2026-04-19 22:43:19,515 - reinforcement.train_rl - INFO -   Batch size: 32
+2026-04-19 22:43:19,515 - reinforcement.train_rl - INFO -   Save directory: results\models\rl_agent_run2
+2026-04-19 22:43:19,516 - reinforcement.train_rl - INFO -   Log directory: D:\Honors\project\logs\rl_training
+2026-04-19 22:43:19,520 - reinforcement.train_rl - INFO - Environment and agent initialized
+2026-04-19 22:43:19,520 - reinforcement.train_rl - INFO - Agent backend: pytorch
+2026-04-19 22:43:19,521 - reinforcement.train_rl - ERROR - Error during training: cannot access local variable 'threat_gain' where it is not associated with a value
+2026-04-19 22:43:19,525 - reinforcement.train_rl - INFO - Global seed set to 456
+2026-04-19 22:43:19,530 - reinforcement.train_rl - INFO - Configuration loaded from D:\Honors\project\config\config.yaml
+2026-04-19 22:43:19,531 - reinforcement.train_rl - INFO - ============================================================
+2026-04-19 22:43:19,531 - reinforcement.train_rl - INFO - ============================================================
+2026-04-19 22:43:19,533 - reinforcement.train_rl - INFO - Starting RL Agent Training
+2026-04-19 22:43:19,533 - reinforcement.train_rl - INFO - Starting RL Agent Training
+2026-04-19 22:43:19,533 - reinforcement.train_rl - INFO - ============================================================
+2026-04-19 22:43:19,533 - reinforcement.train_rl - INFO - ============================================================
+2026-04-19 22:43:19,533 - reinforcement.train_rl - INFO - Configuration:
+2026-04-19 22:43:19,533 - reinforcement.train_rl - INFO - Configuration:
+2026-04-19 22:43:19,534 - reinforcement.train_rl - INFO -   Episodes: 200
+2026-04-19 22:43:19,534 - reinforcement.train_rl - INFO -   Episodes: 200
+2026-04-19 22:43:19,534 - reinforcement.train_rl - INFO -   Max rounds per episode: 50
+2026-04-19 22:43:19,534 - reinforcement.train_rl - INFO -   Max rounds per episode: 50
+2026-04-19 22:43:19,535 - reinforcement.train_rl - INFO -   Learning rate: 0.003
+2026-04-19 22:43:19,535 - reinforcement.train_rl - INFO -   Learning rate: 0.003
+2026-04-19 22:43:19,535 - reinforcement.train_rl - INFO -   Gamma: 0.95
+2026-04-19 22:43:19,535 - reinforcement.train_rl - INFO -   Gamma: 0.95
+2026-04-19 22:43:19,535 - reinforcement.train_rl - INFO -   Batch size: 32
+2026-04-19 22:43:19,535 - reinforcement.train_rl - INFO -   Batch size: 32
+2026-04-19 22:43:19,535 - reinforcement.train_rl - INFO -   Save directory: results\models\rl_agent_run3
+2026-04-19 22:43:19,535 - reinforcement.train_rl - INFO -   Save directory: results\models\rl_agent_run3
+2026-04-19 22:43:19,535 - reinforcement.train_rl - INFO -   Log directory: D:\Honors\project\logs\rl_training
+2026-04-19 22:43:19,535 - reinforcement.train_rl - INFO -   Log directory: D:\Honors\project\logs\rl_training
+2026-04-19 22:43:19,538 - reinforcement.train_rl - INFO - Environment and agent initialized
+2026-04-19 22:43:19,538 - reinforcement.train_rl - INFO - Environment and agent initialized
+2026-04-19 22:43:19,539 - reinforcement.train_rl - INFO - Agent backend: pytorch
+2026-04-19 22:43:19,539 - reinforcement.train_rl - INFO - Agent backend: pytorch
+2026-04-19 22:43:19,539 - reinforcement.train_rl - ERROR - Error during training: cannot access local variable 'threat_gain' where it is not associated with a value
+2026-04-19 22:43:19,539 - reinforcement.train_rl - ERROR - Error during training: cannot access local variable 'threat_gain' where it is not associated with a value
+2026-04-19 22:43:19,544 - reinforcement.train_rl - INFO - Global seed set to 789
+2026-04-19 22:43:19,544 - reinforcement.train_rl - INFO - Global seed set to 789
+2026-04-19 22:43:19,548 - reinforcement.train_rl - INFO - Configuration loaded from D:\Honors\project\config\config.yaml
+2026-04-19 22:43:19,548 - reinforcement.train_rl - INFO - Configuration loaded from D:\Honors\project\config\config.yaml
+2026-04-19 22:43:19,550 - reinforcement.train_rl - INFO - ============================================================
+2026-04-19 22:43:19,550 - reinforcement.train_rl - INFO - ============================================================
+2026-04-19 22:43:19,550 - reinforcement.train_rl - INFO - ============================================================
+2026-04-19 22:43:19,551 - reinforcement.train_rl - INFO - Starting RL Agent Training
+2026-04-19 22:43:19,551 - reinforcement.train_rl - INFO - Starting RL Agent Training
+2026-04-19 22:43:19,551 - reinforcement.train_rl - INFO - Starting RL Agent Training
+2026-04-19 22:43:19,551 - reinforcement.train_rl - INFO - ============================================================
+2026-04-19 22:43:19,551 - reinforcement.train_rl - INFO - ============================================================
+2026-04-19 22:43:19,551 - reinforcement.train_rl - INFO - ============================================================
+2026-04-19 22:43:19,552 - reinforcement.train_rl - INFO - Configuration:
+2026-04-19 22:43:19,552 - reinforcement.train_rl - INFO - Configuration:
+2026-04-19 22:43:19,552 - reinforcement.train_rl - INFO - Configuration:
+2026-04-19 22:43:19,552 - reinforcement.train_rl - INFO -   Episodes: 200
+2026-04-19 22:43:19,552 - reinforcement.train_rl - INFO -   Episodes: 200
+2026-04-19 22:43:19,552 - reinforcement.train_rl - INFO -   Episodes: 200
+2026-04-19 22:43:19,553 - reinforcement.train_rl - INFO -   Max rounds per episode: 50
+2026-04-19 22:43:19,553 - reinforcement.train_rl - INFO -   Max rounds per episode: 50
+2026-04-19 22:43:19,553 - reinforcement.train_rl - INFO -   Max rounds per episode: 50
+2026-04-19 22:43:19,553 - reinforcement.train_rl - INFO -   Learning rate: 0.003
+2026-04-19 22:43:19,553 - reinforcement.train_rl - INFO -   Learning rate: 0.003
+2026-04-19 22:43:19,553 - reinforcement.train_rl - INFO -   Learning rate: 0.003
+2026-04-19 22:43:19,553 - reinforcement.train_rl - INFO -   Gamma: 0.95
+2026-04-19 22:43:19,553 - reinforcement.train_rl - INFO -   Gamma: 0.95
+2026-04-19 22:43:19,553 - reinforcement.train_rl - INFO -   Gamma: 0.95
+2026-04-19 22:43:19,554 - reinforcement.train_rl - INFO -   Batch size: 32
+2026-04-19 22:43:19,554 - reinforcement.train_rl - INFO -   Batch size: 32
+2026-04-19 22:43:19,554 - reinforcement.train_rl - INFO -   Batch size: 32
+2026-04-19 22:43:19,554 - reinforcement.train_rl - INFO -   Save directory: results\models\rl_agent_run4
+2026-04-19 22:43:19,554 - reinforcement.train_rl - INFO -   Save directory: results\models\rl_agent_run4
+2026-04-19 22:43:19,554 - reinforcement.train_rl - INFO -   Save directory: results\models\rl_agent_run4
+2026-04-19 22:43:19,554 - reinforcement.train_rl - INFO -   Log directory: D:\Honors\project\logs\rl_training
+2026-04-19 22:43:19,554 - reinforcement.train_rl - INFO -   Log directory: D:\Honors\project\logs\rl_training
+2026-04-19 22:43:19,554 - reinforcement.train_rl - INFO -   Log directory: D:\Honors\project\logs\rl_training
+2026-04-19 22:43:19,558 - reinforcement.train_rl - INFO - Environment and agent initialized
+2026-04-19 22:43:19,558 - reinforcement.train_rl - INFO - Environment and agent initialized
+2026-04-19 22:43:19,558 - reinforcement.train_rl - INFO - Environment and agent initialized
+2026-04-19 22:43:19,558 - reinforcement.train_rl - INFO - Agent backend: pytorch
+2026-04-19 22:43:19,558 - reinforcement.train_rl - INFO - Agent backend: pytorch
+2026-04-19 22:43:19,558 - reinforcement.train_rl - INFO - Agent backend: pytorch
+2026-04-19 22:43:19,559 - reinforcement.train_rl - ERROR - Error during training: cannot access local variable 'threat_gain' where it is not associated with a value
+2026-04-19 22:43:19,559 - reinforcement.train_rl - ERROR - Error during training: cannot access local variable 'threat_gain' where it is not associated with a value
+2026-04-19 22:43:19,559 - reinforcement.train_rl - ERROR - Error during training: cannot access local variable 'threat_gain' where it is not associated with a value
+2026-04-19 22:43:19,564 - reinforcement.train_rl - INFO - Global seed set to 2024
+2026-04-19 22:43:19,564 - reinforcement.train_rl - INFO - Global seed set to 2024
+2026-04-19 22:43:19,564 - reinforcement.train_rl - INFO - Global seed set to 2024
+2026-04-19 22:43:19,572 - reinforcement.train_rl - INFO - Configuration loaded from D:\Honors\project\config\config.yaml
+2026-04-19 22:43:19,572 - reinforcement.train_rl - INFO - Configuration loaded from D:\Honors\project\config\config.yaml
+2026-04-19 22:43:19,572 - reinforcement.train_rl - INFO - Configuration loaded from D:\Honors\project\config\config.yaml
+2026-04-19 22:43:19,573 - reinforcement.train_rl - INFO - ============================================================
+2026-04-19 22:43:19,573 - reinforcement.train_rl - INFO - ============================================================
+2026-04-19 22:43:19,573 - reinforcement.train_rl - INFO - ============================================================
+2026-04-19 22:43:19,573 - reinforcement.train_rl - INFO - ============================================================
+2026-04-19 22:43:19,573 - reinforcement.train_rl - INFO - Starting RL Agent Training
+2026-04-19 22:43:19,573 - reinforcement.train_rl - INFO - Starting RL Agent Training
+2026-04-19 22:43:19,573 - reinforcement.train_rl - INFO - Starting RL Agent Training
+2026-04-19 22:43:19,573 - reinforcement.train_rl - INFO - Starting RL Agent Training
+2026-04-19 22:43:19,574 - reinforcement.train_rl - INFO - ============================================================
+2026-04-19 22:43:19,574 - reinforcement.train_rl - INFO - ============================================================
+2026-04-19 22:43:19,574 - reinforcement.train_rl - INFO - ============================================================
+2026-04-19 22:43:19,574 - reinforcement.train_rl - INFO - ============================================================
+2026-04-19 22:43:19,574 - reinforcement.train_rl - INFO - Configuration:
+2026-04-19 22:43:19,574 - reinforcement.train_rl - INFO - Configuration:
+2026-04-19 22:43:19,574 - reinforcement.train_rl - INFO - Configuration:
+2026-04-19 22:43:19,574 - reinforcement.train_rl - INFO - Configuration:
+2026-04-19 22:43:19,575 - reinforcement.train_rl - INFO -   Episodes: 200
+2026-04-19 22:43:19,575 - reinforcement.train_rl - INFO -   Episodes: 200
+2026-04-19 22:43:19,575 - reinforcement.train_rl - INFO -   Episodes: 200
+2026-04-19 22:43:19,575 - reinforcement.train_rl - INFO -   Episodes: 200
+2026-04-19 22:43:19,575 - reinforcement.train_rl - INFO -   Max rounds per episode: 50
+2026-04-19 22:43:19,575 - reinforcement.train_rl - INFO -   Max rounds per episode: 50
+2026-04-19 22:43:19,575 - reinforcement.train_rl - INFO -   Max rounds per episode: 50
+2026-04-19 22:43:19,575 - reinforcement.train_rl - INFO -   Max rounds per episode: 50
+2026-04-19 22:43:19,575 - reinforcement.train_rl - INFO -   Learning rate: 0.003
+2026-04-19 22:43:19,575 - reinforcement.train_rl - INFO -   Learning rate: 0.003
+2026-04-19 22:43:19,575 - reinforcement.train_rl - INFO -   Learning rate: 0.003
+2026-04-19 22:43:19,575 - reinforcement.train_rl - INFO -   Learning rate: 0.003
+2026-04-19 22:43:19,576 - reinforcement.train_rl - INFO -   Gamma: 0.95
+2026-04-19 22:43:19,576 - reinforcement.train_rl - INFO -   Gamma: 0.95
+2026-04-19 22:43:19,576 - reinforcement.train_rl - INFO -   Gamma: 0.95
+2026-04-19 22:43:19,576 - reinforcement.train_rl - INFO -   Gamma: 0.95
+2026-04-19 22:43:19,576 - reinforcement.train_rl - INFO -   Batch size: 32
+2026-04-19 22:43:19,576 - reinforcement.train_rl - INFO -   Batch size: 32
+2026-04-19 22:43:19,576 - reinforcement.train_rl - INFO -   Batch size: 32
+2026-04-19 22:43:19,576 - reinforcement.train_rl - INFO -   Batch size: 32
+2026-04-19 22:43:19,576 - reinforcement.train_rl - INFO -   Save directory: results\models\rl_agent_run5
+2026-04-19 22:43:19,576 - reinforcement.train_rl - INFO -   Save directory: results\models\rl_agent_run5
+2026-04-19 22:43:19,576 - reinforcement.train_rl - INFO -   Save directory: results\models\rl_agent_run5
+2026-04-19 22:43:19,576 - reinforcement.train_rl - INFO -   Save directory: results\models\rl_agent_run5
+2026-04-19 22:43:19,576 - reinforcement.train_rl - INFO -   Log directory: D:\Honors\project\logs\rl_training
+2026-04-19 22:43:19,576 - reinforcement.train_rl - INFO -   Log directory: D:\Honors\project\logs\rl_training
+2026-04-19 22:43:19,576 - reinforcement.train_rl - INFO -   Log directory: D:\Honors\project\logs\rl_training
+2026-04-19 22:43:19,576 - reinforcement.train_rl - INFO -   Log directory: D:\Honors\project\logs\rl_training
+2026-04-19 22:43:19,578 - reinforcement.train_rl - INFO - Environment and agent initialized
+2026-04-19 22:43:19,578 - reinforcement.train_rl - INFO - Environment and agent initialized
+2026-04-19 22:43:19,578 - reinforcement.train_rl - INFO - Environment and agent initialized
+2026-04-19 22:43:19,578 - reinforcement.train_rl - INFO - Environment and agent initialized
+2026-04-19 22:43:19,579 - reinforcement.train_rl - INFO - Agent backend: pytorch
+2026-04-19 22:43:19,579 - reinforcement.train_rl - INFO - Agent backend: pytorch
+2026-04-19 22:43:19,579 - reinforcement.train_rl - INFO - Agent backend: pytorch
+2026-04-19 22:43:19,579 - reinforcement.train_rl - INFO - Agent backend: pytorch
+2026-04-19 22:43:19,580 - reinforcement.train_rl - ERROR - Error during training: cannot access local variable 'threat_gain' where it is not associated with a value
+2026-04-19 22:43:19,580 - reinforcement.train_rl - ERROR - Error during training: cannot access local variable 'threat_gain' where it is not associated with a value
+2026-04-19 22:43:19,580 - reinforcement.train_rl - ERROR - Error during training: cannot access local variable 'threat_gain' where it is not associated with a value
+2026-04-19 22:43:19,580 - reinforcement.train_rl - ERROR - Error during training: cannot access local variable 'threat_gain' where it is not associated with a value

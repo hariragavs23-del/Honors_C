@@ -1,0 +1,55 @@
+2026-04-19 19:18:55,722 - reinforcement.train_rl - INFO - ============================================================
+2026-04-19 19:18:55,722 - reinforcement.train_rl - INFO - Starting RL Agent Training
+2026-04-19 19:18:55,722 - reinforcement.train_rl - INFO - ============================================================
+2026-04-19 19:18:55,723 - reinforcement.train_rl - INFO - Configuration:
+2026-04-19 19:18:55,723 - reinforcement.train_rl - INFO -   Episodes: 200
+2026-04-19 19:18:55,723 - reinforcement.train_rl - INFO -   Max rounds per episode: 50
+2026-04-19 19:18:55,723 - reinforcement.train_rl - INFO -   Learning rate: 0.003
+2026-04-19 19:18:55,723 - reinforcement.train_rl - INFO -   Gamma: 0.95
+2026-04-19 19:18:55,723 - reinforcement.train_rl - INFO -   Batch size: 32
+2026-04-19 19:18:55,723 - reinforcement.train_rl - INFO -   Save directory: results\models\rl_agent_run3
+2026-04-19 19:18:55,723 - reinforcement.train_rl - INFO -   Log directory: D:\Honors\project\logs\rl_training
+2026-04-19 19:18:55,730 - reinforcement.train_rl - INFO - Environment and agent initialized
+2026-04-19 19:18:55,730 - reinforcement.train_rl - INFO - Agent backend: PyTorch
+2026-04-19 19:18:55,733 - reinforcement.train_rl - INFO - New best model saved (avg reward: 187.82)
+2026-04-19 19:18:55,957 - reinforcement.train_rl - INFO - Episode 10/200 | Reward: 177.09 (avg: 167.70) | Length: 21 (avg: 22.4) | Accuracy: 0.990 | Privacy: 7.92 | Epsilon: 0.932 | Loss: 14.3691
+2026-04-19 19:18:56,157 - reinforcement.train_rl - INFO - Episode 20/200 | Reward: 187.81 (avg: 172.90) | Length: 20 (avg: 21.6) | Accuracy: 0.990 | Privacy: 7.74 | Epsilon: 0.869 | Loss: 7.8932
+2026-04-19 19:18:56,183 - reinforcement.train_rl - INFO - Checkpoint saved: results\models\rl_agent_run3\checkpoint_episode_20.pth
+2026-04-19 19:18:56,390 - reinforcement.train_rl - INFO - Episode 30/200 | Reward: 179.07 (avg: 169.75) | Length: 23 (avg: 20.3) | Accuracy: 0.990 | Privacy: 7.70 | Epsilon: 0.810 | Loss: 10.3514
+2026-04-19 19:18:56,603 - reinforcement.train_rl - INFO - Episode 40/200 | Reward: 158.62 (avg: 155.12) | Length: 16 (avg: 20.2) | Accuracy: 0.990 | Privacy: 7.34 | Epsilon: 0.755 | Loss: 10.2256
+2026-04-19 19:18:56,611 - reinforcement.train_rl - INFO - Checkpoint saved: results\models\rl_agent_run3\checkpoint_episode_40.pth
+2026-04-19 19:18:56,815 - reinforcement.train_rl - INFO - Episode 50/200 | Reward: 181.28 (avg: 159.60) | Length: 22 (avg: 18.9) | Accuracy: 0.990 | Privacy: 7.84 | Epsilon: 0.704 | Loss: 13.9705
+2026-04-19 19:18:57,043 - reinforcement.train_rl - INFO - Episode 60/200 | Reward: 134.39 (avg: 152.00) | Length: 21 (avg: 19.4) | Accuracy: 0.961 | Privacy: 10.06 | Epsilon: 0.656 | Loss: 13.2181
+2026-04-19 19:18:57,048 - reinforcement.train_rl - INFO - Checkpoint saved: results\models\rl_agent_run3\checkpoint_episode_60.pth
+2026-04-19 19:18:57,253 - reinforcement.train_rl - INFO - Episode 70/200 | Reward: 154.45 (avg: 158.68) | Length: 19 (avg: 19.6) | Accuracy: 0.928 | Privacy: 10.12 | Epsilon: 0.612 | Loss: 12.6633
+2026-04-19 19:18:57,449 - reinforcement.train_rl - INFO - Episode 80/200 | Reward: 144.90 (avg: 145.39) | Length: 16 (avg: 18.5) | Accuracy: 0.940 | Privacy: 10.12 | Epsilon: 0.570 | Loss: 10.9353
+2026-04-19 19:18:57,455 - reinforcement.train_rl - INFO - Checkpoint saved: results\models\rl_agent_run3\checkpoint_episode_80.pth
+2026-04-19 19:18:57,647 - reinforcement.train_rl - INFO - Episode 90/200 | Reward: 173.83 (avg: 146.29) | Length: 25 (avg: 16.7) | Accuracy: 0.990 | Privacy: 7.04 | Epsilon: 0.531 | Loss: 15.1595
+2026-04-19 19:18:57,872 - reinforcement.train_rl - INFO - Episode 100/200 | Reward: 162.31 (avg: 159.26) | Length: 19 (avg: 20.1) | Accuracy: 0.990 | Privacy: 5.82 | Epsilon: 0.495 | Loss: 14.1765
+2026-04-19 19:18:57,878 - reinforcement.train_rl - INFO - Checkpoint saved: results\models\rl_agent_run3\checkpoint_episode_100.pth
+2026-04-19 19:18:58,120 - reinforcement.train_rl - INFO - Episode 110/200 | Reward: 164.35 (avg: 164.96) | Length: 22 (avg: 22.2) | Accuracy: 0.990 | Privacy: 8.64 | Epsilon: 0.462 | Loss: 10.6619
+2026-04-19 19:18:58,357 - reinforcement.train_rl - INFO - Episode 120/200 | Reward: 146.32 (avg: 170.80) | Length: 19 (avg: 21.7) | Accuracy: 0.990 | Privacy: 10.22 | Epsilon: 0.430 | Loss: 13.8414
+2026-04-19 19:18:58,383 - reinforcement.train_rl - INFO - Checkpoint saved: results\models\rl_agent_run3\checkpoint_episode_120.pth
+2026-04-19 19:18:58,597 - reinforcement.train_rl - INFO - Episode 130/200 | Reward: 151.13 (avg: 157.02) | Length: 18 (avg: 19.4) | Accuracy: 0.990 | Privacy: 8.90 | Epsilon: 0.401 | Loss: 18.1889
+2026-04-19 19:18:58,853 - reinforcement.train_rl - INFO - Episode 140/200 | Reward: 153.27 (avg: 171.58) | Length: 24 (avg: 23.5) | Accuracy: 0.990 | Privacy: 1.96 | Epsilon: 0.374 | Loss: 14.5452
+2026-04-19 19:18:58,859 - reinforcement.train_rl - INFO - Checkpoint saved: results\models\rl_agent_run3\checkpoint_episode_140.pth
+2026-04-19 19:18:59,138 - reinforcement.train_rl - INFO - Episode 150/200 | Reward: 150.46 (avg: 170.63) | Length: 25 (avg: 22.6) | Accuracy: 0.990 | Privacy: 5.86 | Epsilon: 0.349 | Loss: 18.6256
+2026-04-19 19:18:59,407 - reinforcement.train_rl - INFO - Episode 160/200 | Reward: 153.38 (avg: 170.59) | Length: 19 (avg: 23.5) | Accuracy: 0.990 | Privacy: 9.32 | Epsilon: 0.325 | Loss: 22.6330
+2026-04-19 19:18:59,413 - reinforcement.train_rl - INFO - Checkpoint saved: results\models\rl_agent_run3\checkpoint_episode_160.pth
+2026-04-19 19:18:59,783 - reinforcement.train_rl - INFO - Episode 170/200 | Reward: 161.31 (avg: 166.17) | Length: 24 (avg: 24.6) | Accuracy: 0.990 | Privacy: 4.98 | Epsilon: 0.303 | Loss: 21.2203
+2026-04-19 19:19:00,089 - reinforcement.train_rl - INFO - Episode 180/200 | Reward: 171.94 (avg: 168.25) | Length: 25 (avg: 24.2) | Accuracy: 0.990 | Privacy: 8.52 | Epsilon: 0.282 | Loss: 9.8735
+2026-04-19 19:19:00,093 - reinforcement.train_rl - INFO - Checkpoint saved: results\models\rl_agent_run3\checkpoint_episode_180.pth
+2026-04-19 19:19:00,365 - reinforcement.train_rl - INFO - Episode 190/200 | Reward: 167.43 (avg: 169.42) | Length: 29 (avg: 26.2) | Accuracy: 0.990 | Privacy: 4.28 | Epsilon: 0.263 | Loss: 33.6278
+2026-04-19 19:19:00,636 - reinforcement.train_rl - INFO - Episode 200/200 | Reward: 169.28 (avg: 169.63) | Length: 27 (avg: 25.0) | Accuracy: 0.990 | Privacy: 6.22 | Epsilon: 0.245 | Loss: 23.8806
+2026-04-19 19:19:00,640 - reinforcement.train_rl - INFO - Checkpoint saved: results\models\rl_agent_run3\checkpoint_episode_200.pth
+2026-04-19 19:19:00,645 - reinforcement.train_rl - INFO - Final model saved: results\models\rl_agent_run3\final_model.pth
+2026-04-19 19:19:00,668 - reinforcement.train_rl - INFO - Training history saved: results\models\rl_agent_run3\training_history.json
+2026-04-19 19:19:00,668 - reinforcement.train_rl - INFO - Generating training curves...
+2026-04-19 19:19:01,775 - reinforcement.train_rl - INFO - Training curves saved: D:\Honors\project\results\figures\training_curves_20260419_191900.png
+2026-04-19 19:19:02,263 - reinforcement.train_rl - INFO - Training curves saved (PDF): D:\Honors\project\results\figures\training_curves_20260419_191900.pdf
+2026-04-19 19:19:02,263 - reinforcement.train_rl - INFO - ============================================================
+2026-04-19 19:19:02,263 - reinforcement.train_rl - INFO - Training completed successfully!
+2026-04-19 19:19:02,263 - reinforcement.train_rl - INFO - Best average reward: 187.82
+2026-04-19 19:19:02,263 - reinforcement.train_rl - INFO - Final epsilon: 0.245
+2026-04-19 19:19:02,268 - reinforcement.train_rl - INFO - Total training steps: 1140
+2026-04-19 19:19:02,268 - reinforcement.train_rl - INFO - ============================================================

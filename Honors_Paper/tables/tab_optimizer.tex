@@ -1,0 +1,31 @@
+\begin{table}
+  \caption{Optimizer comparison at two clipping norms and unclipped. Macro-F1,
+  held-out test set, 12 seeds, 85\%-data regime; Adam at $\beta_2{=}0.999$,
+  SGD at momentum $m{=}0.9$.
+  ``div.'' marks a cell whose every seed reached a non-finite update norm, so
+  it has no utility value; the degenerate majority-class predictor it settles
+  at scores macro-F1 0.0955 (Section~\ref{sec:clipopt}). SGD $2.0$ diverges
+  unclipped but trains at $C{=}8$. The unclipped arm is the non-private
+  reference and was run without privacy only.}
+  \label{tab:optimizer}
+  \small
+  \setlength{\tabcolsep}{3.6pt}
+  \begin{tabular}{llcccc}
+    \toprule
+    Optimizer & $C$ & NoDP & $\epsilon_t{=}1.0$ & $\epsilon_t{=}0.5$
+      & $\epsilon_t{=}0.1$ \\
+    \midrule
+Adam $lr{=}10^{-2}$ & $8$ & 0.7346 & 0.6877 & 0.6627 & 0.5643 \\
+SGD $lr{=}0.5$ & $8$ & 0.7139 & 0.4503 & 0.2630 & 0.1043 \\
+SGD $lr{=}2.0$ & $8$ & 0.3900 & 0.0984 & 0.0982 & 0.0917 \\
+\addlinespace
+Adam $lr{=}10^{-2}$ & $1$ & 0.7084 & 0.6700 & 0.6501 & 0.5429 \\
+SGD $lr{=}0.5$ & $1$ & 0.6772 & 0.6749 & 0.6663 & 0.5180 \\
+SGD $lr{=}2.0$ & $1$ & 0.6882 & 0.6640 & 0.5836 & 0.1079 \\
+\addlinespace
+Adam $lr{=}10^{-2}$ & none & 0.7621 & --- & --- & --- \\
+SGD $lr{=}0.5$ & none & 0.7090 & --- & --- & --- \\
+SGD $lr{=}2.0$ & none & div. & --- & --- & --- \\
+    \bottomrule
+  \end{tabular}
+\end{table}

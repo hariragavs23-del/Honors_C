@@ -1,0 +1,203 @@
+==============================================================================
+CONFIG SWEEP (corrected DP-SGD core)
+==============================================================================
+seed=42 rounds=15 alpha=0.5 n_clients=10
+selection criterion: accuracy / macro-F1 at eps_t=1.0 per round
+C:\Users\raven\AppData\Local\Programs\Python\Python311\Lib\site-packages\sklearn\base.py:525: InconsistentVersionWarning: Trying to unpickle estimator LabelEncoder from version 1.8.0 when using version 1.9.0. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:
+https://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations
+  warnings.warn(
+
+pool=(126237, 42) test=(31563, 42)
+per-client sizes: [13573, 12879, 16845, 22200, 3968, 12086, 11969, 1500, 14817, 16400]
+test class dist : {'DDoS': 9894, 'MITM': 244, 'Malware': 10333, 'Normal': 4860, 'Reconnaissance': 6232}
+row overlap     : 4015/126237 = 3.1805%  (test internal dups 917/31563)
+
+PRE-FLIGHT (analytic):
+label                     steps     z@1.0    z@9.68  n/s small   n/s big
+q05_E1_adam1e-3_C1           20    1.5202    0.5999       4.64      0.31
+q05_E1_adam3e-3_C1           20    1.5202    0.5999       4.64      0.31
+q10_E1_adam1e-3_C1           10    1.9226    0.6442       2.94      0.20
+q02_E1_adam1e-3_C1           50    1.2141    0.5467       9.27      0.63
+q05_E2_adam1e-3_C1           40    1.7340    0.6376       5.30      0.36
+q05_E1_adam1e-3_C05          20    1.5202    0.5999       4.64      0.31
+q05_E1_sgd05_C1              20    1.5202    0.5999       4.64      0.31
+
+------------------------------------------------------------------------------
+RUN q05_E1_adam1e-3_C1|NoDP  (steps/round=20)
+------------------------------------------------------------------------------
+2026-08-31 03:39:51,991 run: q05_E1_adam1e-3_C1|NoDP seed=42 rounds=15 q=0.0500 steps/round=20 local_epochs=1.00 opt=adam lr=0.001 C=1.00 delta=1e-05 dp=False
+2026-08-31 03:39:55,266 [q05_E1_adam1e-3_C1|NoDP seed=42] r03/15 eps_t=inf z=0.0000 acc=0.6379 mF1=0.4813 cumEps=0.000 clip%=0.00 n/s=0.00 dL2=1.5328 loss=0.7596
+2026-08-31 03:39:58,426 [q05_E1_adam1e-3_C1|NoDP seed=42] r06/15 eps_t=inf z=0.0000 acc=0.6423 mF1=0.5910 cumEps=0.000 clip%=0.00 n/s=0.00 dL2=0.8608 loss=0.6342
+2026-08-31 03:40:01,607 [q05_E1_adam1e-3_C1|NoDP seed=42] r09/15 eps_t=inf z=0.0000 acc=0.6650 mF1=0.6080 cumEps=0.000 clip%=0.00 n/s=0.00 dL2=0.5582 loss=0.5906
+2026-08-31 03:40:04,780 [q05_E1_adam1e-3_C1|NoDP seed=42] r12/15 eps_t=inf z=0.0000 acc=0.6791 mF1=0.6219 cumEps=0.000 clip%=0.00 n/s=0.00 dL2=0.4485 loss=0.5565
+2026-08-31 03:40:07,973 [q05_E1_adam1e-3_C1|NoDP seed=42] r15/15 eps_t=inf z=0.0000 acc=0.6883 mF1=0.6302 cumEps=0.000 clip%=0.00 n/s=0.00 dL2=0.4015 loss=0.5343
+
+------------------------------------------------------------------------------
+RUN q05_E1_adam1e-3_C1|Static-1.0  (steps/round=20)
+------------------------------------------------------------------------------
+2026-08-31 03:40:07,978 run: q05_E1_adam1e-3_C1|Static-1.0 seed=42 rounds=15 q=0.0500 steps/round=20 local_epochs=1.00 opt=adam lr=0.001 C=1.00 delta=1e-05 dp=True
+2026-08-31 03:40:55,162 [q05_E1_adam1e-3_C1|Static-1.0 seed=42] r03/15 eps_t=1 z=1.5202 acc=0.5232 mF1=0.2594 cumEps=1.478 clip%=0.83 n/s=4.25 dL2=0.7254 loss=1.1064
+2026-08-31 03:41:40,791 [q05_E1_adam1e-3_C1|Static-1.0 seed=42] r06/15 eps_t=1 z=1.5202 acc=0.5272 mF1=0.2657 cumEps=1.999 clip%=0.67 n/s=6.64 dL2=0.4565 loss=1.0884
+2026-08-31 03:42:26,477 [q05_E1_adam1e-3_C1|Static-1.0 seed=42] r09/15 eps_t=1 z=1.5202 acc=0.5701 mF1=0.3492 cumEps=2.423 clip%=0.65 n/s=7.42 dL2=0.4405 loss=1.0400
+2026-08-31 03:43:12,051 [q05_E1_adam1e-3_C1|Static-1.0 seed=42] r12/15 eps_t=1 z=1.5202 acc=0.6026 mF1=0.4224 cumEps=2.790 clip%=0.63 n/s=8.11 dL2=0.4344 loss=0.9996
+2026-08-31 03:44:02,720 [q05_E1_adam1e-3_C1|Static-1.0 seed=42] r15/15 eps_t=1 z=1.5202 acc=0.6168 mF1=0.4516 cumEps=3.128 clip%=0.60 n/s=8.48 dL2=0.4268 loss=0.9889
+
+------------------------------------------------------------------------------
+RUN q05_E1_adam3e-3_C1|NoDP  (steps/round=20)
+------------------------------------------------------------------------------
+2026-08-31 03:44:02,725 run: q05_E1_adam3e-3_C1|NoDP seed=42 rounds=15 q=0.0500 steps/round=20 local_epochs=1.00 opt=adam lr=0.003 C=1.00 delta=1e-05 dp=False
+2026-08-31 03:44:06,797 [q05_E1_adam3e-3_C1|NoDP seed=42] r03/15 eps_t=inf z=0.0000 acc=0.6417 mF1=0.5920 cumEps=0.000 clip%=0.00 n/s=0.00 dL2=2.2490 loss=0.6326
+2026-08-31 03:44:10,838 [q05_E1_adam3e-3_C1|NoDP seed=42] r06/15 eps_t=inf z=0.0000 acc=0.6876 mF1=0.6306 cumEps=0.000 clip%=0.00 n/s=0.00 dL2=1.4735 loss=0.5490
+2026-08-31 03:44:15,084 [q05_E1_adam3e-3_C1|NoDP seed=42] r09/15 eps_t=inf z=0.0000 acc=0.6830 mF1=0.6382 cumEps=0.000 clip%=0.00 n/s=0.00 dL2=1.1586 loss=0.5040
+2026-08-31 03:44:19,099 [q05_E1_adam3e-3_C1|NoDP seed=42] r12/15 eps_t=inf z=0.0000 acc=0.7044 mF1=0.6523 cumEps=0.000 clip%=0.00 n/s=0.00 dL2=1.0459 loss=0.4894
+2026-08-31 03:44:23,148 [q05_E1_adam3e-3_C1|NoDP seed=42] r15/15 eps_t=inf z=0.0000 acc=0.7167 mF1=0.6647 cumEps=0.000 clip%=0.00 n/s=0.00 dL2=0.9087 loss=0.4699
+
+------------------------------------------------------------------------------
+RUN q05_E1_adam3e-3_C1|Static-1.0  (steps/round=20)
+------------------------------------------------------------------------------
+2026-08-31 03:44:23,154 run: q05_E1_adam3e-3_C1|Static-1.0 seed=42 rounds=15 q=0.0500 steps/round=20 local_epochs=1.00 opt=adam lr=0.003 C=1.00 delta=1e-05 dp=True
+2026-08-31 03:45:15,306 [q05_E1_adam3e-3_C1|Static-1.0 seed=42] r03/15 eps_t=1 z=1.5202 acc=0.5502 mF1=0.3102 cumEps=1.478 clip%=0.60 n/s=8.84 dL2=1.3208 loss=1.1599
+2026-08-31 03:46:02,222 [q05_E1_adam3e-3_C1|Static-1.0 seed=42] r06/15 eps_t=1 z=1.5202 acc=0.6246 mF1=0.4618 cumEps=1.999 clip%=0.52 n/s=10.70 dL2=1.2796 loss=1.0339
+2026-08-31 03:46:48,345 [q05_E1_adam3e-3_C1|Static-1.0 seed=42] r09/15 eps_t=1 z=1.5202 acc=0.6388 mF1=0.4794 cumEps=2.423 clip%=0.49 n/s=12.78 dL2=1.2547 loss=0.9792
+2026-08-31 03:47:33,479 [q05_E1_adam3e-3_C1|Static-1.0 seed=42] r12/15 eps_t=1 z=1.5202 acc=0.6451 mF1=0.4857 cumEps=2.790 clip%=0.46 n/s=13.11 dL2=1.2491 loss=0.9655
+2026-08-31 03:48:19,217 [q05_E1_adam3e-3_C1|Static-1.0 seed=42] r15/15 eps_t=1 z=1.5202 acc=0.6481 mF1=0.4880 cumEps=3.128 clip%=0.46 n/s=13.30 dL2=1.2425 loss=0.9514
+
+------------------------------------------------------------------------------
+RUN q10_E1_adam1e-3_C1|NoDP  (steps/round=10)
+------------------------------------------------------------------------------
+2026-08-31 03:48:19,222 run: q10_E1_adam1e-3_C1|NoDP seed=42 rounds=15 q=0.1000 steps/round=10 local_epochs=1.00 opt=adam lr=0.001 C=1.00 delta=1e-05 dp=False
+2026-08-31 03:48:21,799 [q10_E1_adam1e-3_C1|NoDP seed=42] r03/15 eps_t=inf z=0.0000 acc=0.5721 mF1=0.3739 cumEps=0.000 clip%=0.00 n/s=0.00 dL2=1.1656 loss=1.0062
+2026-08-31 03:48:24,414 [q10_E1_adam1e-3_C1|NoDP seed=42] r06/15 eps_t=inf z=0.0000 acc=0.6369 mF1=0.4821 cumEps=0.000 clip%=0.00 n/s=0.00 dL2=0.6943 loss=0.7538
+2026-08-31 03:48:26,886 [q10_E1_adam1e-3_C1|NoDP seed=42] r09/15 eps_t=inf z=0.0000 acc=0.6461 mF1=0.5725 cumEps=0.000 clip%=0.00 n/s=0.00 dL2=0.5062 loss=0.6886
+2026-08-31 03:48:29,403 [q10_E1_adam1e-3_C1|NoDP seed=42] r12/15 eps_t=inf z=0.0000 acc=0.6494 mF1=0.5961 cumEps=0.000 clip%=0.00 n/s=0.00 dL2=0.4086 loss=0.6525
+2026-08-31 03:48:31,858 [q10_E1_adam1e-3_C1|NoDP seed=42] r15/15 eps_t=inf z=0.0000 acc=0.6583 mF1=0.5999 cumEps=0.000 clip%=0.00 n/s=0.00 dL2=0.3135 loss=0.6356
+
+------------------------------------------------------------------------------
+RUN q10_E1_adam1e-3_C1|Static-1.0  (steps/round=10)
+------------------------------------------------------------------------------
+2026-08-31 03:48:31,863 run: q10_E1_adam1e-3_C1|Static-1.0 seed=42 rounds=15 q=0.1000 steps/round=10 local_epochs=1.00 opt=adam lr=0.001 C=1.00 delta=1e-05 dp=True
+2026-08-31 03:49:17,817 [q10_E1_adam1e-3_C1|Static-1.0 seed=42] r03/15 eps_t=1 z=1.9226 acc=0.5095 mF1=0.2488 cumEps=1.552 clip%=0.98 n/s=1.80 dL2=0.5749 loss=1.2897
+2026-08-31 03:50:02,209 [q10_E1_adam1e-3_C1|Static-1.0 seed=42] r06/15 eps_t=1 z=1.9226 acc=0.5255 mF1=0.2607 cumEps=2.132 clip%=0.81 n/s=2.91 dL2=0.3881 loss=1.0660
+2026-08-31 03:50:46,726 [q10_E1_adam1e-3_C1|Static-1.0 seed=42] r09/15 eps_t=1 z=1.9226 acc=0.5384 mF1=0.2884 cumEps=2.597 clip%=0.76 n/s=3.12 dL2=0.3293 loss=1.0414
+2026-08-31 03:51:31,455 [q10_E1_adam1e-3_C1|Static-1.0 seed=42] r12/15 eps_t=1 z=1.9226 acc=0.5708 mF1=0.3494 cumEps=2.987 clip%=0.72 n/s=3.39 dL2=0.3153 loss=1.0254
+2026-08-31 03:52:15,996 [q10_E1_adam1e-3_C1|Static-1.0 seed=42] r15/15 eps_t=1 z=1.9226 acc=0.5844 mF1=0.3874 cumEps=3.356 clip%=0.70 n/s=3.72 dL2=0.3092 loss=1.0061
+
+------------------------------------------------------------------------------
+RUN q02_E1_adam1e-3_C1|NoDP  (steps/round=50)
+------------------------------------------------------------------------------
+2026-08-31 03:52:16,001 run: q02_E1_adam1e-3_C1|NoDP seed=42 rounds=15 q=0.0200 steps/round=50 local_epochs=1.00 opt=adam lr=0.001 C=1.00 delta=1e-05 dp=False
+2026-08-31 03:52:21,278 [q02_E1_adam1e-3_C1|NoDP seed=42] r03/15 eps_t=inf z=0.0000 acc=0.6555 mF1=0.5897 cumEps=0.000 clip%=0.00 n/s=0.00 dL2=1.8061 loss=0.6140
+2026-08-31 03:52:26,460 [q02_E1_adam1e-3_C1|NoDP seed=42] r06/15 eps_t=inf z=0.0000 acc=0.6854 mF1=0.6281 cumEps=0.000 clip%=0.00 n/s=0.00 dL2=0.9238 loss=0.5276
+2026-08-31 03:52:31,634 [q02_E1_adam1e-3_C1|NoDP seed=42] r09/15 eps_t=inf z=0.0000 acc=0.6995 mF1=0.6475 cumEps=0.000 clip%=0.00 n/s=0.00 dL2=0.6673 loss=0.4748
+2026-08-31 03:52:36,963 [q02_E1_adam1e-3_C1|NoDP seed=42] r12/15 eps_t=inf z=0.0000 acc=0.7245 mF1=0.6597 cumEps=0.000 clip%=0.00 n/s=0.00 dL2=0.5130 loss=0.4574
+2026-08-31 03:52:42,335 [q02_E1_adam1e-3_C1|NoDP seed=42] r15/15 eps_t=inf z=0.0000 acc=0.7230 mF1=0.6654 cumEps=0.000 clip%=0.00 n/s=0.00 dL2=0.4525 loss=0.4381
+
+------------------------------------------------------------------------------
+RUN q02_E1_adam1e-3_C1|Static-1.0  (steps/round=50)
+------------------------------------------------------------------------------
+2026-08-31 03:52:42,340 run: q02_E1_adam1e-3_C1|Static-1.0 seed=42 rounds=15 q=0.0200 steps/round=50 local_epochs=1.00 opt=adam lr=0.001 C=1.00 delta=1e-05 dp=True
+2026-08-31 03:53:32,750 [q02_E1_adam1e-3_C1|Static-1.0 seed=42] r03/15 eps_t=1 z=1.2141 acc=0.5248 mF1=0.2608 cumEps=1.312 clip%=0.66 n/s=14.60 dL2=0.7258 loss=1.1082
+2026-08-31 03:54:21,840 [q02_E1_adam1e-3_C1|Static-1.0 seed=42] r06/15 eps_t=1 z=1.2141 acc=0.5708 mF1=0.3498 cumEps=1.705 clip%=0.60 n/s=18.41 dL2=0.6572 loss=1.0266
+2026-08-31 03:55:11,030 [q02_E1_adam1e-3_C1|Static-1.0 seed=42] r09/15 eps_t=1 z=1.2141 acc=0.6075 mF1=0.4324 cumEps=2.035 clip%=0.57 n/s=19.50 dL2=0.6446 loss=0.9667
+2026-08-31 03:56:00,225 [q02_E1_adam1e-3_C1|Static-1.0 seed=42] r12/15 eps_t=1 z=1.2141 acc=0.6253 mF1=0.4635 cumEps=2.333 clip%=0.53 n/s=21.75 dL2=0.6330 loss=0.9385
+2026-08-31 03:56:49,553 [q02_E1_adam1e-3_C1|Static-1.0 seed=42] r15/15 eps_t=1 z=1.2141 acc=0.6356 mF1=0.4775 cumEps=2.612 clip%=0.51 n/s=23.14 dL2=0.6258 loss=0.9270
+
+------------------------------------------------------------------------------
+RUN q05_E2_adam1e-3_C1|NoDP  (steps/round=40)
+------------------------------------------------------------------------------
+2026-08-31 03:56:49,558 run: q05_E2_adam1e-3_C1|NoDP seed=42 rounds=15 q=0.0500 steps/round=40 local_epochs=2.00 opt=adam lr=0.001 C=1.00 delta=1e-05 dp=False
+2026-08-31 03:56:55,683 [q05_E2_adam1e-3_C1|NoDP seed=42] r03/15 eps_t=inf z=0.0000 acc=0.6553 mF1=0.5914 cumEps=0.000 clip%=0.00 n/s=0.00 dL2=1.8386 loss=0.6198
+2026-08-31 03:57:02,317 [q05_E2_adam1e-3_C1|NoDP seed=42] r06/15 eps_t=inf z=0.0000 acc=0.6803 mF1=0.6247 cumEps=0.000 clip%=0.00 n/s=0.00 dL2=0.8798 loss=0.5309
+2026-08-31 03:57:09,046 [q05_E2_adam1e-3_C1|NoDP seed=42] r09/15 eps_t=inf z=0.0000 acc=0.6978 mF1=0.6418 cumEps=0.000 clip%=0.00 n/s=0.00 dL2=0.6614 loss=0.4854
+2026-08-31 03:57:15,990 [q05_E2_adam1e-3_C1|NoDP seed=42] r12/15 eps_t=inf z=0.0000 acc=0.7162 mF1=0.6477 cumEps=0.000 clip%=0.00 n/s=0.00 dL2=0.4795 loss=0.4599
+2026-08-31 03:57:22,664 [q05_E2_adam1e-3_C1|NoDP seed=42] r15/15 eps_t=inf z=0.0000 acc=0.7373 mF1=0.6783 cumEps=0.000 clip%=0.00 n/s=0.00 dL2=0.4204 loss=0.4394
+
+------------------------------------------------------------------------------
+RUN q05_E2_adam1e-3_C1|Static-1.0  (steps/round=40)
+------------------------------------------------------------------------------
+2026-08-31 03:57:22,670 run: q05_E2_adam1e-3_C1|Static-1.0 seed=42 rounds=15 q=0.0500 steps/round=40 local_epochs=2.00 opt=adam lr=0.001 C=1.00 delta=1e-05 dp=True
+2026-08-31 03:59:03,947 [q05_E2_adam1e-3_C1|Static-1.0 seed=42] r03/15 eps_t=1 z=1.7340 acc=0.5249 mF1=0.2610 cumEps=1.636 clip%=0.65 n/s=9.54 dL2=0.6908 loss=1.1088
+2026-08-31 04:00:42,505 [q05_E2_adam1e-3_C1|Static-1.0 seed=42] r06/15 eps_t=1 z=1.7340 acc=0.5882 mF1=0.3902 cumEps=2.304 clip%=0.59 n/s=11.68 dL2=0.6209 loss=1.0114
+2026-08-31 04:02:12,905 [q05_E2_adam1e-3_C1|Static-1.0 seed=42] r09/15 eps_t=1 z=1.7340 acc=0.6226 mF1=0.4596 cumEps=2.834 clip%=0.54 n/s=13.72 dL2=0.5911 loss=0.9637
+2026-08-31 04:03:43,807 [q05_E2_adam1e-3_C1|Static-1.0 seed=42] r12/15 eps_t=1 z=1.7340 acc=0.6331 mF1=0.4734 cumEps=3.298 clip%=0.51 n/s=15.26 dL2=0.5769 loss=0.9466
+2026-08-31 04:05:14,465 [q05_E2_adam1e-3_C1|Static-1.0 seed=42] r15/15 eps_t=1 z=1.7340 acc=0.6419 mF1=0.4834 cumEps=3.703 clip%=0.49 n/s=15.75 dL2=0.5685 loss=0.9358
+
+------------------------------------------------------------------------------
+RUN q05_E1_adam1e-3_C05|NoDP  (steps/round=20)
+------------------------------------------------------------------------------
+2026-08-31 04:05:14,472 run: q05_E1_adam1e-3_C05|NoDP seed=42 rounds=15 q=0.0500 steps/round=20 local_epochs=1.00 opt=adam lr=0.001 C=0.50 delta=1e-05 dp=False
+2026-08-31 04:05:17,903 [q05_E1_adam1e-3_C05|NoDP seed=42] r03/15 eps_t=inf z=0.0000 acc=0.6379 mF1=0.4813 cumEps=0.000 clip%=0.00 n/s=0.00 dL2=1.5328 loss=0.7596
+2026-08-31 04:05:21,117 [q05_E1_adam1e-3_C05|NoDP seed=42] r06/15 eps_t=inf z=0.0000 acc=0.6423 mF1=0.5910 cumEps=0.000 clip%=0.00 n/s=0.00 dL2=0.8608 loss=0.6342
+2026-08-31 04:05:24,364 [q05_E1_adam1e-3_C05|NoDP seed=42] r09/15 eps_t=inf z=0.0000 acc=0.6650 mF1=0.6080 cumEps=0.000 clip%=0.00 n/s=0.00 dL2=0.5582 loss=0.5906
+2026-08-31 04:05:27,552 [q05_E1_adam1e-3_C05|NoDP seed=42] r12/15 eps_t=inf z=0.0000 acc=0.6791 mF1=0.6219 cumEps=0.000 clip%=0.00 n/s=0.00 dL2=0.4485 loss=0.5565
+2026-08-31 04:05:30,722 [q05_E1_adam1e-3_C05|NoDP seed=42] r15/15 eps_t=inf z=0.0000 acc=0.6883 mF1=0.6302 cumEps=0.000 clip%=0.00 n/s=0.00 dL2=0.4015 loss=0.5343
+
+------------------------------------------------------------------------------
+RUN q05_E1_adam1e-3_C05|Static-1.0  (steps/round=20)
+------------------------------------------------------------------------------
+2026-08-31 04:05:30,728 run: q05_E1_adam1e-3_C05|Static-1.0 seed=42 rounds=15 q=0.0500 steps/round=20 local_epochs=1.00 opt=adam lr=0.001 C=0.50 delta=1e-05 dp=True
+2026-08-31 04:06:17,417 [q05_E1_adam1e-3_C05|Static-1.0 seed=42] r03/15 eps_t=1 z=1.5202 acc=0.5215 mF1=0.2580 cumEps=1.478 clip%=0.88 n/s=3.97 dL2=0.7443 loss=1.1203
+2026-08-31 04:07:02,929 [q05_E1_adam1e-3_C05|Static-1.0 seed=42] r06/15 eps_t=1 z=1.5202 acc=0.5250 mF1=0.2610 cumEps=1.999 clip%=0.70 n/s=6.29 dL2=0.4605 loss=1.1400
+2026-08-31 04:07:48,206 [q05_E1_adam1e-3_C05|Static-1.0 seed=42] r09/15 eps_t=1 z=1.5202 acc=0.5712 mF1=0.3492 cumEps=2.423 clip%=0.68 n/s=7.09 dL2=0.4407 loss=1.1028
+2026-08-31 04:08:34,292 [q05_E1_adam1e-3_C05|Static-1.0 seed=42] r12/15 eps_t=1 z=1.5202 acc=0.5983 mF1=0.4126 cumEps=2.790 clip%=0.65 n/s=7.73 dL2=0.4346 loss=1.0637
+2026-08-31 04:09:20,112 [q05_E1_adam1e-3_C05|Static-1.0 seed=42] r15/15 eps_t=1 z=1.5202 acc=0.6124 mF1=0.4423 cumEps=3.128 clip%=0.64 n/s=7.94 dL2=0.4278 loss=1.0510
+
+------------------------------------------------------------------------------
+RUN q05_E1_sgd05_C1|NoDP  (steps/round=20)
+------------------------------------------------------------------------------
+2026-08-31 04:09:20,118 run: q05_E1_sgd05_C1|NoDP seed=42 rounds=15 q=0.0500 steps/round=20 local_epochs=1.00 opt=sgd lr=0.5 C=1.00 delta=1e-05 dp=False
+2026-08-31 04:09:23,083 [q05_E1_sgd05_C1|NoDP seed=42] r03/15 eps_t=inf z=0.0000 acc=0.6520 mF1=0.5794 cumEps=0.000 clip%=0.00 n/s=0.00 dL2=1.7520 loss=0.6498
+2026-08-31 04:09:25,971 [q05_E1_sgd05_C1|NoDP seed=42] r06/15 eps_t=inf z=0.0000 acc=0.6841 mF1=0.6164 cumEps=0.000 clip%=0.00 n/s=0.00 dL2=1.2364 loss=0.5777
+2026-08-31 04:09:28,847 [q05_E1_sgd05_C1|NoDP seed=42] r09/15 eps_t=inf z=0.0000 acc=0.6633 mF1=0.5983 cumEps=0.000 clip%=0.00 n/s=0.00 dL2=1.3252 loss=0.5588
+2026-08-31 04:09:31,683 [q05_E1_sgd05_C1|NoDP seed=42] r12/15 eps_t=inf z=0.0000 acc=0.6634 mF1=0.6028 cumEps=0.000 clip%=0.00 n/s=0.00 dL2=1.1902 loss=0.5365
+2026-08-31 04:09:34,531 [q05_E1_sgd05_C1|NoDP seed=42] r15/15 eps_t=inf z=0.0000 acc=0.7255 mF1=0.6804 cumEps=0.000 clip%=0.00 n/s=0.00 dL2=1.1199 loss=0.5068
+
+------------------------------------------------------------------------------
+RUN q05_E1_sgd05_C1|Static-1.0  (steps/round=20)
+------------------------------------------------------------------------------
+2026-08-31 04:09:34,537 run: q05_E1_sgd05_C1|Static-1.0 seed=42 rounds=15 q=0.0500 steps/round=20 local_epochs=1.00 opt=sgd lr=0.5 C=1.00 delta=1e-05 dp=True
+2026-08-31 04:10:21,042 [q05_E1_sgd05_C1|Static-1.0 seed=42] r03/15 eps_t=1 z=1.5202 acc=0.6174 mF1=0.4356 cumEps=1.478 clip%=0.49 n/s=11.23 dL2=3.0939 loss=1.1566
+2026-08-31 04:11:06,210 [q05_E1_sgd05_C1|Static-1.0 seed=42] r06/15 eps_t=1 z=1.5202 acc=0.6587 mF1=0.4968 cumEps=1.999 clip%=0.42 n/s=12.42 dL2=2.6781 loss=1.0634
+2026-08-31 04:11:52,171 [q05_E1_sgd05_C1|Static-1.0 seed=42] r09/15 eps_t=1 z=1.5202 acc=0.6540 mF1=0.5010 cumEps=2.423 clip%=0.42 n/s=14.31 dL2=2.6064 loss=0.9243
+2026-08-31 04:12:37,731 [q05_E1_sgd05_C1|Static-1.0 seed=42] r12/15 eps_t=1 z=1.5202 acc=0.6886 mF1=0.5246 cumEps=2.790 clip%=0.40 n/s=13.80 dL2=2.5690 loss=1.0438
+2026-08-31 04:13:24,597 [q05_E1_sgd05_C1|Static-1.0 seed=42] r15/15 eps_t=1 z=1.5202 acc=0.6802 mF1=0.5217 cumEps=3.128 clip%=0.41 n/s=13.76 dL2=2.5860 loss=0.9494
+
+==============================================================================
+SWEEP SUMMARY (after 15 rounds)
+==============================================================================
+label                    row                acc  macroF1   wtdF1   cumEps     n/s  clip%     sec
+q05_E1_adam1e-3_C1       NoDP            0.6883   0.6302  0.6840    0.000    0.00    0.0      16
+q05_E1_adam1e-3_C1       Static-1.0      0.6168   0.4516  0.5955    3.128    8.48   60.2     235
+q05_E1_adam3e-3_C1       NoDP            0.7167   0.6647  0.7167    0.000    0.00    0.0      20
+q05_E1_adam3e-3_C1       Static-1.0      0.6481   0.4880  0.6320    3.128   13.30   45.8     236
+q10_E1_adam1e-3_C1       NoDP            0.6583   0.5999  0.6503    0.000    0.00    0.0      13
+q10_E1_adam1e-3_C1       Static-1.0      0.5844   0.3874  0.5391    3.356    3.72   70.0     224
+q02_E1_adam1e-3_C1       NoDP            0.7230   0.6654  0.7236    0.000    0.00    0.0      26
+q02_E1_adam1e-3_C1       Static-1.0      0.6356   0.4775  0.6196    2.612   23.14   50.9     247
+q05_E2_adam1e-3_C1       NoDP            0.7373   0.6783  0.7364    0.000    0.00    0.0      33
+q05_E2_adam1e-3_C1       Static-1.0      0.6419   0.4834  0.6258    3.703   15.75   49.2     472
+q05_E1_adam1e-3_C05      NoDP            0.6883   0.6302  0.6840    0.000    0.00    0.0      16
+q05_E1_adam1e-3_C05      Static-1.0      0.6124   0.4423  0.5879    3.128    7.94   63.8     229
+q05_E1_sgd05_C1          NoDP            0.7255   0.6804  0.7262    0.000    0.00    0.0      14
+q05_E1_sgd05_C1          Static-1.0      0.6802   0.5217  0.6714    3.128   13.76   40.7     230
+
+Ranked by macro-F1 at the hard setting (eps_t=1.0):
+  1. q05_E1_sgd05_C1          macroF1=0.5217 acc=0.6802 cumEps=3.128
+  2. q05_E1_adam3e-3_C1       macroF1=0.4880 acc=0.6481 cumEps=3.128
+  3. q05_E2_adam1e-3_C1       macroF1=0.4834 acc=0.6419 cumEps=3.703
+  4. q02_E1_adam1e-3_C1       macroF1=0.4775 acc=0.6356 cumEps=2.612
+  5. q05_E1_adam1e-3_C1       macroF1=0.4516 acc=0.6168 cumEps=3.128
+  6. q05_E1_adam1e-3_C05      macroF1=0.4423 acc=0.6124 cumEps=3.128
+  7. q10_E1_adam1e-3_C1       macroF1=0.3874 acc=0.5844 cumEps=3.356
+
+NoDP ceiling by config:
+  q05_E1_sgd05_C1          acc=0.7255 macroF1=0.6804
+  q05_E2_adam1e-3_C1       acc=0.7373 macroF1=0.6783
+  q02_E1_adam1e-3_C1       acc=0.7230 macroF1=0.6654
+  q05_E1_adam3e-3_C1       acc=0.7167 macroF1=0.6647
+  q05_E1_adam1e-3_C1       acc=0.6883 macroF1=0.6302
+  q05_E1_adam1e-3_C05      acc=0.6883 macroF1=0.6302
+  q10_E1_adam1e-3_C1       acc=0.6583 macroF1=0.5999
+
+total sweep wallclock: 2013s
+saved: D:\HONORS_MANO\HONS_M\Honors\project\results\tables\sweep_v2_results.json

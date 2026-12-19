@@ -1,0 +1,1028 @@
+%% =====================================================================
+%% ICSCA 2027 submission.
+%%
+%% Template compliance notes (see docs/audits/template_compliance.md):
+%%   * \documentclass[sigconf]{acmart}, unmodified.
+%%   * Libertine is supplied by acmart. lmodern and ltimes are NOT loaded.
+%%   * No margin, typeface-size, line-spacing, paragraph or list
+%%     redefinition. No \vspace is used anywhere to adjust spacing.
+%%   * Layout problems are solved with table*/figure* and appendices, never
+%%     by resizing the template.
+%%   * Table captions above tables; figure captions below figures.
+%%   * booktabs throughout; \midrule only between header and data rows.
+%%   * Every figure carries a \Description.
+%%   * Sectioning uses the standard numbered commands only.
+%%
+%% Author block: TODO-AFFIL placeholders with correct STRUCTURE. Only the
+%% strings need filling in. No affiliation has been invented.
+%% =====================================================================
+\documentclass[sigconf]{acmart}
+
+\AtBeginDocument{%
+  \providecommand\BibTeX{{%
+    Bib\TeX}}}
+
+\usepackage{tikz}
+\usetikzlibrary{fit}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+%% array: for >{\raggedright\arraybackslash}p{} columns in the two wide tables.
+%% Justified p{} columns stretched the interword space in narrow cells badly
+%% enough to read as a typesetting fault.
+\usepackage{array}
+
+\graphicspath{{figures/}}
+
+%% Counts quoted in the prose, generated from the result artifacts by
+%% experiments/emit_paper_assets.py. Defines \nsd \nsdw \Nsdw (seed count),
+%% \nfam \nfamw (asserted-claim family size), \nsignfam \nsignfamw,
+%% \pfloor \nfammax (Wilcoxon floor and the family size it supports),
+%% \nruns \ndpruns (run census). These are macros because an earlier draft
+%% carried a seed count and a run count in prose that the data did not support.
+\input{tables/generated_constants.tex}
+
+\algrenewcommand\algorithmicrequire{\textbf{Input:}}
+\algrenewcommand\algorithmicensure{\textbf{Output:}}
+
+%% Rights information. TODO: replace with the values from the ACM rights form.
+\setcopyright{acmcopyright}
+\copyrightyear{2027}
+\acmYear{2027}
+\acmDOI{XXXXXXX.XXXXXXX}
+\acmConference[ICSCA 2027]{The 16th International Conference on Software and
+  Computer Applications}{January 22--24, 2027}{Putrajaya, Malaysia}
+\acmPrice{15.00}
+\acmISBN{978-1-4503-XXXX-X/27/01}
+
+\begin{document}
+
+\title[Direction, Not Location]{Direction, Not Location: The Clipping Norm
+  Reverses Sign Under Differential Privacy in Federated Intrusion Detection}
+
+%% TODO-AFFIL: replace the four placeholder strings below. Structure is final.
+\author{Mano Ranjan}
+\email{TODO-AFFIL-EMAIL@example.edu}
+\affiliation{%
+  \institution{TODO-AFFIL-INSTITUTION}
+  \city{TODO-AFFIL-CITY}
+  \country{TODO-AFFIL-COUNTRY}
+}
+
+\renewcommand{\shortauthors}{Ranjan}
+
+\begin{abstract}
+  Differentially private federated learning is widely proposed for industrial
+  IoT intrusion detection, and its hyperparameters are almost always studied one
+  at a time. We show that this is unsafe, because the effect of one
+  hyperparameter can reverse direction depending on another. Our central result
+  concerns the gradient clipping norm $C$, which is unusual in that it sets two
+  things at once: the clipping bias, and the noise scale through $\sigma = zC$.
+  On Edge-IIoTset, across \nruns{} training runs at \nsdw{} seeds with paired
+  tests throughout, raising $C$ from $1$ to $64$ \emph{improves} macro-F1 by
+  $0.056$ without privacy, with all \nsdw{} seeds agreeing, and the same increase
+  \emph{harms} macro-F1 by $0.044$--$0.091$ under privacy, with \emph{no} seed
+  dissenting at any of three budgets and \nsignfamw{} of \nsignfamw{} comparisons
+  surviving a
+  Holm correction. The sign of the effect, not merely the location of an optimum,
+  depends on whether privacy is present. A second interaction points the same
+  way: the Adam-versus-SGD ranking is a property of the pair
+  $(\text{optimizer}, C)$ rather than of privacy, moving by $0.40$ macro-F1 at
+  $\epsilon_t{=}0.5$ between $C{=}1$ and $C{=}8$. We are equally explicit about
+  what does not hold: no privacy level yields a clipping norm separable from its
+  neighbours, so we report usable ranges rather than optima, and the conventional
+  $C{=}1$ is worse than the best value by only $0.012$--$0.017$ macro-F1 under
+  privacy and is not distinguishable from it at the tightest budget, so the
+  actionable error is choosing a norm too large, not keeping the conventional one.
+  We also report
+  a methodological result that constrains this whole literature: the exact
+  two-sided Wilcoxon test has a $p$-value floor of $2^{-(n-1)}$, so at the three
+  seeds common in this area no effect of any magnitude can be established, and at
+  ten seeds a familywise correction over more than $25$ comparisons cannot reject
+  anything regardless of effect size. All artifacts, a 48-check verification
+  suite, and a
+  register naming
+  every constant we did and did not justify are released.
+\end{abstract}
+
+\begin{CCSXML}
+<ccs2012>
+ <concept>
+  <concept_id>10002978.10003006.10003013</concept_id>
+  <concept_desc>Security and privacy~Distributed systems security</concept_desc>
+  <concept_significance>500</concept_significance>
+ </concept>
+ <concept>
+  <concept_id>10002978.10003014.10003017</concept_id>
+  <concept_desc>Security and privacy~Network security</concept_desc>
+  <concept_significance>300</concept_significance>
+ </concept>
+ <concept>
+  <concept_id>10010147.10010257</concept_id>
+  <concept_desc>Computing methodologies~Machine learning</concept_desc>
+  <concept_significance>300</concept_significance>
+ </concept>
+ <concept>
+  <concept_id>10002978.10003029.10011703</concept_id>
+  <concept_desc>Security and privacy~Privacy protections</concept_desc>
+  <concept_significance>300</concept_significance>
+ </concept>
+</ccs2012>
+\end{CCSXML}
+
+\ccsdesc[500]{Security and privacy~Distributed systems security}
+\ccsdesc[300]{Security and privacy~Network security}
+\ccsdesc[300]{Computing methodologies~Machine learning}
+\ccsdesc[300]{Security and privacy~Privacy protections}
+
+\keywords{differential privacy, federated learning, DP-SGD, gradient clipping,
+  interaction effects, R\'enyi differential privacy, industrial IoT, intrusion
+  detection, reproducibility}
+
+\maketitle
+
+%% =====================================================================
+\section{Introduction}
+%% =====================================================================
+Industrial IoT deployments attach controllers, sensors and SCADA equipment to
+enterprise and cloud networks, which exposes operational technology to the
+modern threat landscape~\cite{sisinni2018}. Intrusion detection benefits from
+models trained on traffic pooled across organisations, but regulation and
+commercial sensitivity prevent the pooling. Federated
+learning~\cite{mcmahan2017} keeps traffic local and shares only model updates;
+differential privacy~\cite{dwork2014} bounds what those updates
+leak~\cite{shokri2017,nasr2019} by clipping per-example gradients to a norm $C$
+and adding calibrated Gaussian noise~\cite{abadi2016}.
+
+Configuring such a system means choosing, among other things, a clipping norm, an
+optimizer, a learning rate, a sampling rate and a step budget. The near-universal
+practice --- ours included, until the experiments reported here --- is to study
+these one at a time: fix the others at plausible values, vary one, report a
+curve. This paper is about why that practice produces false findings in this
+particular setting.
+
+The clipping norm makes the point most sharply, because it is not an ordinary
+hyperparameter. It appears twice in DP-SGD. It bounds each example's
+contribution, which introduces bias, and it scales the injected noise through
+$\sigma = zC$. Raising it therefore relieves one source of error and amplifies
+the other. Whether the net effect is positive or negative cannot be settled
+without fixing the privacy budget, and we find that it changes sign across that
+boundary: without privacy a larger norm is better, and under privacy the same
+increase is strongly harmful. An experiment run at a single privacy level, or a
+single norm, will report one half of this and miss that the other half exists.
+
+We were not looking for this. An earlier phase of our own work concluded that the
+optimizer ranking inverts with privacy, on the basis of a comparison conducted
+entirely at $C{=}1$. When we repeated it at $C{=}8$ the inversion vanished. That
+episode is what the paper is really about, and Section~\ref{sec:ownerror} states
+it plainly.
+
+\subsection{Contributions}
+The unifying claim is that in DP-FL a conclusion about one hyperparameter is
+conditional on the others, and that drawing it at a single setting produces
+findings that do not survive.
+
+\begin{itemize}
+  \item \textbf{A sign reversal in the clipping norm}
+        (Section~\ref{sec:reversal}). Raising $C$ helps without privacy
+        ($+0.056$ macro-F1, $C{=}1{\to}64$, \nsdw{} of \nsdw{} seeds) and harms
+        under privacy ($-0.044$ to $-0.091$, $C{=}8{\to}64$ and $128$, zero of
+        \nsdw{} seeds dissenting at three budgets, \nsignfamw{} of \nsignfamw{}
+        comparisons Holm-separated).
+  \item \textbf{An optimizer-by-clipping interaction}
+        (Section~\ref{sec:optimizer}). At $C{=}8$ Adam wins at every privacy
+        level; at $C{=}1$ SGD wins at $\epsilon_t{=}0.5$. The same comparison
+        moves by $0.40$ macro-F1 between the two norms.
+  \item \textbf{An explicit account of what is \emph{not} resolved}
+        (Section~\ref{sec:sweep}). No privacy level yields a clipping norm
+        separable from its neighbours, so we report ranges rather than optima.
+        The conventional $C{=}1$ is separably below the range at
+        $\epsilon_t \ge 0.5$ but by only $0.012$--$0.017$ macro-F1, and is not
+        separable from the best value at $\epsilon_t{=}0.1$ --- a quarter of the
+        cost of choosing a norm too large.
+  \item \textbf{A statistical-power result for this literature}
+        (Section~\ref{sec:power}). The exact two-sided Wilcoxon test has a
+        $p$-value floor of $2^{-(n-1)}$: at $n{=}3$ that floor is $0.25$, so no
+        distribution-free claim is possible at all, and at $n{=}10$ a familywise
+        correction over more than 25 comparisons cannot reject anything
+        regardless of effect size.
+  \item \textbf{Reproducibility instruments} (Section~\ref{sec:setup},
+        Appendices~\ref{app:repro} and~\ref{app:register}): a 48-check numerical
+        verification suite run as a precondition of every experiment, a
+        bit-identity determination across code revisions, and a register marking
+        every constant in the pipeline as justified by evidence here, inherited
+        unexamined, or externally fixed.
+\end{itemize}
+
+%% =====================================================================
+\section{Background and Related Work}
+%% =====================================================================
+\textbf{DP-SGD and accounting.} DP-SGD~\cite{abadi2016} clips each per-example
+gradient to $\ell_2$ norm $C$ and adds $\mathcal{N}(0,\sigma^2 C^2 I)$ to the sum
+before the optimizer step. Composition under Poisson subsampling is tracked with
+R\'enyi DP~\cite{mironov2017}; we use the exact subsampled-Gaussian
+bound~\cite{mironov2019} as implemented in Opacus~\cite{yousefpour2021}. Naive
+per-example gradient computation is expensive, but for networks of linear layers
+the norms have a closed form~\cite{goodfellow2015}, extended to large models as
+ghost clipping~\cite{li2022}; we use it and verify it against a reference
+implementation.
+
+\textbf{Federated DP.} FedAvg~\cite{mcmahan2017} aggregates client models
+weighted by local dataset size. Geyer et al.~\cite{geyer2017} introduced
+client-level DP-FedAvg, in which the whole client update is clipped and noised
+once; Wei et al.~\cite{wei2020} analyse the trade-off. Recent surveys map the
+design space~\cite{fu2024}. Section~\ref{sec:clientlevel} explains
+quantitatively why the client-level variant is inapplicable at our scale.
+
+\textbf{Clipping thresholds.} That $C$ matters, and that no good a priori value
+exists, is established. Andrew et al.~\cite{andrew2021} state the problem
+directly and estimate a quantile of the client update-norm distribution online;
+Ranaweera et al.~\cite{ranaweera2025} note that large values cost privacy while
+small ones cost utility, which is the trade-off we quantify; Cui and
+Wu~\cite{cui2025} and Liu et al.~\cite{liu2026} set thresholds from norm
+statistics for the same reason. We make no claim that this is a neglected
+question.
+
+Our contribution is different in kind. Those methods adapt $C$ to the
+\emph{gradient distribution}. We report that the \emph{sign} of the $C$ effect
+depends on the privacy budget, which no rule driven by gradient statistics alone
+can capture, since $\sigma = zC$ makes the cost of a given $C$ a function of $z$.
+We also find that neither obvious static summary of the per-example norm
+distribution locates the measured optimum, and that the two fail in opposite
+directions (Section~\ref{sec:gradnorms}). We note that
+Andrew et al.\ operate on client update norms under \emph{client-level} DP, a
+different quantity from our per-example gradient norms and a mechanism
+Section~\ref{sec:clientlevel} shows is unusable at ten clients, so our
+measurements say nothing about how their method behaves.
+
+\textbf{Hyperparameters in private learning.} DP models are unusually sensitive
+to hyperparameters~\cite{de2022}. Papernot and Steinke~\cite{papernot2022}
+additionally show that choosing hyperparameters from training runs leaks privacy
+and give an RDP analysis of the search itself; we adopt their framing in
+Section~\ref{sec:searchpriv}.
+
+\textbf{Datasets and reported accuracy.} Edge-IIoTset~\cite{ferrag2022} is the
+reference IIoT intrusion-detection benchmark and
+CICIDS-2017~\cite{sharafaldin2018} a common companion. Published Edge-IIoTset
+accuracies cluster above $99\%$. Galal~\cite{galal2026} shows much of that is not
+intrusion detection: the distributed preprocessing recipe one-hot encodes seven
+categorical columns, four of which separate attack from normal traffic at
+accuracy $1.0000$ on their own, through the spelling of a placeholder for an
+absent protocol field. Under a corrected protocol the strongest model there
+reaches $0.9503$.
+
+We therefore tested our own features for that leak rather than assuming.
+Over all $157{,}800$ rows, the best single feature and threshold separates attack
+from normal at $0.8781$ accuracy against a majority-class base rate of $0.8460$,
+and the highest balanced accuracy reachable from any single feature on any
+one-versus-rest target is $0.8201$ --- far from the $1.0000$ the artifact
+produces. Our features do not encode the placeholder. Consistently, our tuned
+centralized random forest reaches $0.9347$, close to the leakage-free $0.9503$
+and well below the published cluster. Separately, our own audit found a $3.18\%$
+train/test \emph{feature-vector collision} rate from coarse standardisation of
+flow features --- a different artifact from the categorical leak. We therefore
+compare everything against our own measured ceiling.
+
+%% =====================================================================
+\section{Method}
+\label{sec:method}
+%% =====================================================================
+Figure~\ref{fig:arch} shows the measured pipeline.
+
+\begin{figure*}
+  \centering
+  \resizebox{0.95\textwidth}{!}{\input{figures/fig_architecture.tex}}
+  \caption{The measured pipeline. Ten clients hold disjoint non-IID shards; each
+  round every client Poisson-samples at rate $q$, computes exact per-example
+  gradient norms in closed form, clips to $C$, adds Gaussian noise scaled by
+  $zC$, and takes $T$ optimizer steps. The server aggregates with dataset-size
+  weighting and the R\'enyi accountant composes the cost as a maximum over
+  clients, since the shards are disjoint. Selection uses the validation shard
+  only; the test set is scored but never used to choose anything.}
+  \Description{A left-to-right block diagram in four stages. On the left, ten
+  client boxes labelled client 1 through client 10 with local dataset sizes,
+  annotated as a non-IID Dirichlet partition with concentration 0.5 and seed 42.
+  These feed a dashed box labelled local round containing five stacked steps in
+  order: Poisson sample at rate q equals 0.05; compute per-example gradient
+  norms in closed form; clip to the norm C, annotated as the quantity swept in
+  this paper; add Gaussian noise with standard deviation z times C; and take an
+  optimizer step, twenty steps per round. A highlighted callout above the local
+  round states that sigma equals z times C, so one constant sets both the
+  clipping bias and the noise scale. The local round feeds a server column
+  containing weighted FedAvg proportional to client dataset size, the resulting
+  global model, a noise-calibration block that solves for z so the composed cost
+  equals the per-round target, and a Renyi accountant that takes a maximum over
+  clients. The global model feeds two evaluation boxes on the right, a validation
+  shard of 18912 rows and a test set of 31563 rows, annotated that selection uses
+  validation only. A dashed feedback arrow returns the global model to the local
+  round, labelled broadcast over fifty rounds.}
+  \label{fig:arch}
+\end{figure*}
+
+\subsection{Federated setting}
+Ten clients hold disjoint shards of Edge-IIoTset under a non-IID label
+Dirichlet($\alpha{=}0.5$) partition, fixed across every method and seed. Each
+client trains the same four-layer perceptron
+($42\!\to\!256\!\to\!128\!\to\!64\!\to\!5$, $d = 52{,}485$ parameters). The
+server aggregates with dataset-size-weighted FedAvg,
+\begin{equation}
+  \theta^{t+1} = \sum_{i=1}^{N}
+    \frac{|\mathcal{D}_i|}{\sum_j |\mathcal{D}_j|}\, \theta_i^{t+1}.
+  \label{eq:fedavg}
+\end{equation}
+
+\subsection{Example-level DP-SGD with accountant-calibrated noise}
+Each round, every client runs $T$ steps. At each step it draws a Poisson sample
+at rate $q$, clips every per-example gradient to $C$, sums, noises the sum once,
+and divides by the \emph{expected} batch size:
+\begin{equation}
+  \tilde g = \frac{1}{q|\mathcal{D}_i|}\left(
+    \sum_{k} g_k \min\!\left(1, \frac{C}{\|g_k\|_2}\right)
+    + \mathcal{N}(0, z^2 C^2 I)\right).
+  \label{eq:dpsgd}
+\end{equation}
+
+The multiplier $z$ is \emph{solved} so that the round's exact R\'enyi composition
+over its $T$ steps equals the per-round target $\epsilon_t$
+(Algorithm~\ref{alg:bcfedavg}). This matters: the single-application Gaussian
+expression $\sigma = C\sqrt{2\ln(1.25/\delta)}/\epsilon_t$ calibrates
+\emph{one} release, and applying it at each of $T$ steps neither delivers
+$\epsilon_t$ for the round nor bears any stable relation to it. There is no
+closed form for $z$ under composition, so we binary-search it against the
+accountant.
+
+Because client shards are disjoint, an example's privacy loss accrues only
+through its own client's chain of releases. The dataset-level guarantee is
+therefore the \emph{maximum} over clients, not the sum; summing, as is sometimes
+done, overstates $\epsilon$ by about $1.8\times$ here.
+
+The non-private baseline is this same algorithm with $z{=}0$: identical sampling,
+clipping, optimizer and step count. Section~\ref{sec:clipopt} shows that this is
+a clean single-variable control only at learning rates where clipping is not
+load-bearing, and reports a case where it is not.
+
+\begin{algorithm}[t]
+\caption{Budget-calibrated DP-FedAvg}
+\label{alg:bcfedavg}
+\begin{algorithmic}[1]
+\Require clients $\{\mathcal{D}_i\}_{i=1}^{N}$, rounds $R$, steps/round $T$,
+  rate $q$, clip norm $C$, targets $\{\epsilon_t\}$, $\delta$
+\Ensure global model $\theta^{R}$ and cumulative $\epsilon$
+\State $\theta^{0} \gets$ init;\; $\mathcal{A} \gets$ RDP accountant($\delta$)
+\For{$t = 1$ \textbf{to} $R$}
+  \State $z_t \gets \textproc{Calibrate}(\epsilon_t, q, T, \delta)$
+  \For{each client $i$ \textbf{in parallel}}
+    \State $\theta \gets \theta^{t-1}$
+    \For{$s = 1$ \textbf{to} $T$}
+      \State $B \gets \textproc{PoissonSample}(\mathcal{D}_i, q)$
+      \State $\{\|g_k\|\} \gets \textproc{GhostNorms}(\theta, B)$
+      \State $G \gets \sum_{k \in B} g_k \min(1, C/\|g_k\|)$
+      \State $\tilde g \gets (G + \mathcal{N}(0, z_t^2 C^2 I)) /
+        (q|\mathcal{D}_i|)$
+      \State $\theta \gets \textproc{OptStep}(\theta, \tilde g)$
+    \EndFor
+    \State $\theta_i^{t} \gets \theta$
+  \EndFor
+  \State $\theta^{t} \gets \sum_i \frac{|\mathcal{D}_i|}{\sum_j |\mathcal{D}_j|}
+    \theta_i^{t}$ \Comment{Eq.~\eqref{eq:fedavg}}
+  \State $\mathcal{A}.\textproc{Add}(q, z_t, T)$
+    \Comment{once, not $N$ times: shards are disjoint}
+\EndFor
+\State \Return $\theta^{R}$, $\mathcal{A}.\epsilon()$
+\Statex
+\Function{Calibrate}{$\epsilon_t, q, T, \delta$}
+  \State \Return $z$ such that $\textproc{RDPCompose}(q, z, T) = \epsilon_t$
+    \Comment{binary search; no closed form}
+\EndFunction
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Why not client-level DP at ten clients}
+\label{sec:clientlevel-method}
+In client-level DP-FedAvg~\cite{geyer2017} local training is clean and the whole
+update $\Delta_i$ is clipped to $\|\Delta_i\|_2 \le C$ and noised once. After
+averaging over $N$ clients the aggregated noise has expected norm
+\begin{equation}
+  \mathbb{E}\|\text{noise}\|_2 \;\approx\; \frac{zC\sqrt{d}}{\sqrt{N}},
+  \label{eq:clientnoise}
+\end{equation}
+while the aggregated signal is at most $C$. Unit signal-to-noise therefore needs
+$N \gtrsim z^2 d$. With $d = 52{,}485$ that is $1.8\times10^{5}$ clients at
+$\epsilon{=}9.68$ and $1.3\times10^{7}$ at $\epsilon{=}1.0$.
+Section~\ref{sec:clientlevel} confirms Eq.~\eqref{eq:clientnoise} empirically.
+
+%% =====================================================================
+\section{Experimental Setup}
+\label{sec:setup}
+%% =====================================================================
+The held-out test set is fixed at $31{,}563$ samples over \{DDoS, MITM, Malware,
+Normal, Reconnaissance\}, with MITM rarest at $244$ samples ($0.77\%$). Unless
+stated: $q{=}0.05$ held fixed, $20$ local steps per round, $50$ rounds, weight
+decay $10^{-4}$, dropout disabled for bitwise reproducibility. Local steps vary
+through the local-epoch count so that $q$, and hence the accounting, stays
+comparable across budgets.
+
+\subsection{Two data regimes}
+\label{sec:regimes}
+Results come from two regimes and every table states which, because they differ
+by one to two utility points.
+
+In the \emph{85\% regime} each client trains on $85\%$ of its shard and the union
+of the held-out $15\%$ forms a validation shard of $18{,}912$ rows, used for all
+configuration selection so that no selection decision touches the test set. The
+holdout is drawn inside the unchanged partition, stratified by class within each
+client, so client membership is identical to the other regime. In the
+\emph{100\% regime} each client trains on its full shard, so no data is given up
+to a holdout.
+
+Everything in this paper that \emph{selects} a configuration is in the 85\%
+regime: the clipping sweep (Table~\ref{tab:sweep}), the sign-reversal tests
+(Table~\ref{tab:sign}), the optimizer comparison (Table~\ref{tab:optimizer}) and
+the per-class results. The two measurements that select nothing are in the 100\%
+regime and are marked as such wherever they appear: the gradient-norm distribution
+(Section~\ref{sec:gradnorms}), which characterises the data rather than choosing a
+value, and the client-level comparison (Section~\ref{sec:clientlevel}), whose
+conclusion rests on an analytic prediction rather than on a utility ranking.
+
+To keep the two connected, every run in the 85\% regime scores the \emph{same}
+global model on both the validation shard and the test set each round. Comparing
+those two scorings of one model isolates the scoring set from the data volume.
+
+\subsection{Was the selection optimistic? No}
+\label{sec:selection}
+Our earlier configuration decisions were ranked on the test set, which risks
+fitting the choice to the split. We audited that directly: 64 configuration cells
+re-ranked with each trained model scored on both sets. The two scorings rank the
+cells almost identically --- Spearman $\rho = 0.9968$
+($p = 9.9\times10^{-70}$), Kendall $\tau = 0.9653$, mean validation-minus-test
+gap $-0.0002$ --- and the arg max over $C$ agrees at all four privacy levels. The
+selection was not optimistic. We report this as a result because the audit is
+cheap, is almost never performed, and a negative outcome would have invalidated
+the study.
+
+\subsection{Privacy parameter}
+\label{sec:delta}
+The conventional requirement is $\delta \ll 1/n$, since at $\delta \ge 1/n$ a
+mechanism can satisfy $(\epsilon,\delta)$-DP while permitting a few records to
+leak outright. For $n = 126{,}237$ training examples $1/n = 7.92\times10^{-6}$,
+so the $\delta = 10^{-5}$ used in comparable work, and in our own earlier
+pipelines, \emph{exceeds} $1/n$. We report $\delta = 10^{-6}$ as primary.
+
+Two things must not be conflated. The multiplier $z$ was calibrated so that each
+round's composed cost equals $\epsilon_t$ at $\delta = 10^{-5}$, so the
+$\epsilon_t$ labels are nominal at that $\delta$ and are unchanged. The
+cumulative $\epsilon$ we report is recomputed at $\delta = 10^{-6}$, which is
+exact and needs no retraining because R\'enyi composition is $\delta$-independent
+and only the final conversion uses $\delta$. The inflation is
+$1.07$--$1.13\times$ across every budget (Table~\ref{tab:delta}) and changes no
+utility number and no ordering. We deliberately do not recalibrate $z$: it would
+require re-running every experiment to move a reported bound by a tenth.
+
+\subsection{Seeds, pairing and power}
+\label{sec:power}
+\Nsdw{} seeds. Every comparison is \emph{paired} at the seed level, since a seed
+fixes the initialisation and the sampling stream for every configuration, and
+seed variance is then common-mode and cancels.
+
+Seed count was chosen from the test's power rather than convention. For the exact
+two-sided Wilcoxon signed-rank test~\cite{wilcoxon1945} the smallest attainable
+$p$-value is $2^{-(n-1)}$. This has consequences that we believe are not widely
+appreciated in this literature:
+
+\begin{itemize}
+  \item At $n{=}3$ the floor is $0.25$. \textbf{No distribution-free claim of any
+        effect size can be established at three seeds}, which is nonetheless a
+        common setting.
+  \item At $n{=}10$ the floor is $0.00195$, so a Holm~\cite{holm1979} correction
+        at $\alpha{=}0.05$ can reject only while the family holds at most
+        $25$ tests, since $0.05/0.00195 = 25.6$. We encountered this directly:
+        correcting over 27 exploratory comparisons made all 27 fail, including
+        effects with $d_z > 11$ and unanimous sign agreement. That is
+        arithmetic, not evidence.
+  \item At $n{=}12$ the floor is $0.000488$, supporting a family of up to $102$
+        tests.
+\end{itemize}
+
+At our \nsd{} seeds the floor is $\pfloor$, which supports a Holm family of at
+most \nfammax{} tests. Our asserted family holds \nfam{}
+(Table~\ref{tab:audit}), so the correction has headroom, but not much: the
+ceiling is a hard constraint on how many claims a study at this seed count may
+assert at all, and it is the reason we separate asserted from exploratory
+comparisons rather than correcting over everything we looked at.
+
+The correction family is therefore the set of comparisons the paper
+\emph{asserts}. Comparisons we report as unresolved, and re-tests of claims we
+have withdrawn, are given with uncorrected $p$-values and excluded from the
+family, since correcting for tests one does not assert only costs power on the
+ones one does. The rule was fixed before the results were inspected.
+
+\subsection{Verification before results}
+Every DP primitive is checked numerically before any experiment: that the clipped
+sum respects the $CB$ bound, that reported clipping fractions match an
+independent recomputation, that injected noise has standard deviation $zC$, that
+calibration round-trips at six budgets, that exact composition is tighter than a
+naive sum, that Poisson sampling has the right mean and variance, that weighted
+FedAvg equals Eq.~\eqref{eq:fedavg}, and that the closed-form ghost norms match a
+reference implementation to $4\times10^{-8}$ while running about $13\times$
+faster. Runs reproduce bitwise under a fixed seed and are invariant to chunk
+size. The suite is 48 assertions and runs as a precondition of every experiment
+script.
+
+%% =====================================================================
+\section{Results}
+%% =====================================================================
+
+\subsection{The clipping-norm sweep, and what it does not resolve}
+\label{sec:sweep}
+Table~\ref{tab:sweep} sweeps $C$ over $[0.5, 128]$ at four privacy levels.
+Boundary closure was applied: every level's arg max is interior to the ladder, so
+no reported extremum sits at an untested edge.
+
+\input{tables/tab_sweep.tex}
+
+We state the negative result first, because it is the first thing the table shows
+and because an earlier version of this work claimed the opposite.
+
+\textbf{No level yields a locatable optimum.} At \nsdw{} seeds, with paired tests
+and a within-level Holm correction on the validation shard, no arg max is
+separable from both of its ladder neighbours at any privacy level. The sets of $C$
+not separable from the arg max are $\{32,128\}$ without privacy,
+$\{0.5,1,2,4,8,32\}$ at $\epsilon_t{=}0.1$, and $\{2,4,16\}$ at both
+$\epsilon_t{=}0.5$ and $\epsilon_t{=}1.0$. We therefore report usable
+\emph{ranges}: $C \in [2,16]$ at $\epsilon_t \ge 0.5$ and $C \in [0.5,32]$ at
+$\epsilon_t{=}0.1$. Where the private runs need a single value we use $C{=}8$,
+stated throughout as a choice inside an unresolved range selected for
+comparability across budgets, never as an optimum.
+
+\textbf{The conventional value is separably worse at two of three budgets, by a
+small margin.} We reported the opposite at ten seeds and the extra two seeds
+changed it, so we state both the finding and the reversal. At \nsdw{} seeds
+$C{=}1$ falls \emph{outside} the unresolved set at $\epsilon_t{=}0.5$
+($-0.0117$ macro-F1 against the arg max, within-level Holm $p = 0.0049$) and at
+$\epsilon_t{=}1.0$ ($-0.0173$, Holm $p = 0.0137$), and \emph{inside} it at
+$\epsilon_t{=}0.1$ ($-0.0184$, Holm $p = 0.2559$). Without privacy it is
+separably worse by much more ($-0.0561$, Holm $p = 0.0039$, \nsdw{} of \nsdw{}
+seeds).
+
+Two qualifications keep this in proportion. The margin is $0.012$ to $0.017$
+macro-F1, an order of magnitude below the $0.032$ an earlier draft of ours
+claimed for the same move and roughly a quarter of the $0.044$ to $0.091$ that
+over-large norms cost (Section~\ref{sec:reversal}). And it does not identify a
+value to move to, because the arg max itself remains unresolved: the supported
+statement is that $C{=}1$ sits below the usable range at $\epsilon_t \ge 0.5$,
+not that any particular larger norm is optimal. Our claim therefore stays
+directional --- a norm chosen \emph{without} privacy in mind is a bad choice under
+privacy --- with the added detail that the conventional norm is also slightly too
+small at the looser two budgets, and not distinguishable from the best at the
+tightest.
+
+\subsection{The sign reversal}
+\label{sec:reversal}
+Figure~\ref{fig:reversal} and Table~\ref{tab:sign} give the comparison that does
+survive.
+
+\begin{figure*}
+  \centering
+  \includegraphics[width=\textwidth]{fig_reversal_2col.pdf}
+  \caption{The clipping norm reverses direction across the privacy boundary.
+  (a) Macro-F1 against $C$ at four privacy levels; the non-private curve rises to
+  a plateau while the private curves turn down. (b) The measured effect of
+  raising $C$ from the declared $8$ to $64$ and to $128$: positive without
+  privacy, negative at every private budget. All nine comparisons survive a Holm
+  correction within this family.}
+  \Description{Two panels. The left panel plots macro-F1 on the vertical axis
+  against the clipping norm C on a logarithmic horizontal axis from 0.5 to 128,
+  with four curves and error bars. The non-private curve rises from about 0.67 at
+  C equals 0.5 to about 0.76 at C equals 64 and then flattens. The three private
+  curves, at per-round epsilon 1.0, 0.5 and 0.1, each rise gently to a shallow
+  maximum somewhere between C equals 4 and C equals 16 and then fall steeply, so
+  that by C equals 128 they have dropped to roughly 0.60, 0.59 and 0.47
+  respectively. A dotted vertical line marks the conventional value C equals 1.
+  The right panel is a grouped bar chart with four groups on the horizontal axis
+  labelled NoDP, epsilon 0.1, epsilon 0.5 and epsilon 1.0, and two bars per group
+  for raising C to 64 and to 128 relative to C equals 8. The NoDP bars are
+  positive, roughly plus 0.029 and plus 0.025. All six private bars are negative,
+  ranging from about minus 0.044 to about minus 0.091. A horizontal line marks
+  zero, and the NoDP group is annotated helps while the private groups are
+  annotated as harming at every private budget.}
+  \label{fig:reversal}
+\end{figure*}
+
+\input{tables/tab_sign.tex}
+
+Without privacy, raising $C$ from $1$ to $64$ gains $0.056$ macro-F1 and from $8$
+to $64$ gains $0.029$, with every seed agreeing in both cases. Under privacy the
+same move from $8$ to $64$ \emph{loses} $0.044$ to $0.069$, and to $128$ loses
+$0.076$ to $0.091$ --- with \emph{zero} of \nsdw{} seeds favouring the larger norm
+at any budget, six of six private comparisons separable, and paired effect sizes
+$|d_z|$ from $1.56$ to $8.67$. It is not that an optimum moves. The sign of the
+derivative changes at the privacy boundary.
+
+The mechanism is straightforward and we state it as interpretation rather than
+measurement: at fixed $z$, the absolute noise $\sigma = zC$ grows with $C$ while
+the bias relieved by raising $C$ saturates once most gradients are unclipped.
+Without noise only the bias term exists, so utility is monotone in $C$; with
+noise the second term eventually dominates.
+
+\subsection{The optimizer ranking depends on the clipping norm}
+\label{sec:optimizer}
+Table~\ref{tab:optimizer} and Figure~\ref{fig:optimizer} compare Adam against
+SGD at two clipping norms. Adam is at $\beta_2 = 0.999$ throughout, a point we
+return to in Section~\ref{sec:limits}.
+
+\input{tables/tab_optimizer.tex}
+
+\begin{figure}
+  \centering
+  \includegraphics[width=\columnwidth]{fig_optimizer_1col.pdf}
+  \caption{The Adam-versus-SGD ranking is a property of the pair
+  $(\text{optimizer}, C)$. Solid lines are $C{=}8$, dashed lines $C{=}1$. At
+  $C{=}1$ the two optimizers track each other closely and SGD is ahead at
+  $\epsilon_t{=}0.5$; at $C{=}8$ SGD degrades sharply under privacy while Adam
+  does not.}
+  \Description{A line plot with privacy level on the horizontal axis in four
+  positions labelled NoDP, 0.1, 0.5 and 1.0, and macro-F1 on the vertical axis
+  from 0 to 0.82. Four series are shown. The two dashed series, for clipping norm
+  1, stay close together across all four privacy levels, both between about 0.51
+  and 0.71, with the SGD series slightly above Adam at epsilon 0.5 and 1.0. The
+  two solid series, for clipping norm 8, separate widely: Adam remains between
+  about 0.56 and 0.73 across all levels, while SGD falls from about 0.71 without
+  privacy to about 0.10 at epsilon 0.1, 0.26 at epsilon 0.5 and 0.45 at epsilon
+  1.0. The visual result is that the ordering of the two optimizers depends on
+  which clipping norm is used.}
+  \label{fig:optimizer}
+\end{figure}
+
+At $C{=}8$ Adam wins at every privacy level, separated after correction, with
+margins of $+0.24$ to $+0.46$ macro-F1 under privacy and effect sizes to
+$d_z = 12.3$. At $C{=}1$ the picture is different: Adam wins without privacy
+($+0.031$, \nsdw{} of \nsdw{} seeds), the two are tied at
+$\epsilon_t \in \{0.1, 1.0\}$ (Holm $p = 0.23$ and $0.53$), and SGD $lr{=}0.5$
+separably wins at $\epsilon_t{=}0.5$ ($+0.017$, Holm $p = 0.0049$). The same
+comparison at $\epsilon_t{=}0.5$ moves by $0.40$ macro-F1 between the two norms
+($d_z = 11.7$, zero of \nsdw{} seeds dissenting).
+
+The supported claim is therefore that the optimizer ranking is a property of the
+pair, not of privacy. An optimizer chosen at one clipping norm does not transfer
+to another. As interpretation: since $\sigma = zC$, absolute noise at $C{=}8$ is
+eight times larger, and Adam divides by the running second moment of recent
+gradients, which the noise inflates, so its step shrinks automatically, whereas
+SGD applies the noisy gradient at a fixed rate. We have not isolated this, and
+$\beta_2$ --- the parameter that would control it --- is unswept.
+
+\subsection{Clipping does optimisation work, not only privacy work}
+\label{sec:clipopt}
+Running the non-private arms \emph{unclipped}, which is the correct non-private
+ceiling since Section~\ref{sec:sweep} locates no non-private optimum, shows that
+SGD $lr{=}2.0$, $m{=}0.9$ diverges to NaN in \emph{every} seed without clipping,
+settling at the degenerate majority-class predictor (accuracy $0.3130$, macro-F1
+$0.0954$). At $C{=}8$ the same configuration trains stably. Clipping is doing
+optimisation work at this learning rate, and that is measured, not inferred.
+
+Two consequences. Every non-private SGD number needs its $C$ attached: the
+macro-F1 of $0.6890$ that made $lr{=}2.0$ the best SGD configuration without
+privacy in our earlier three-seed sweep is a number \emph{at $C{=}1$}, and the
+same configuration is unusable unclipped. We label it with both its $C$ and its
+seed count wherever it appears, because neither was stated when it was first
+reported. And the common framing in which the non-private baseline is ``the
+identical algorithm with $\sigma{=}0$'' is a clean single-variable control only
+at learning rates where clipping is not load-bearing; where it is, that baseline
+silently depends on the privacy machinery it is meant to isolate.
+
+The two failures of SGD $lr{=}2.0$ in this paper are distinct and must not be
+conflated. The unclipped divergence above is an optimisation failure with
+non-finite update norms and no noise involved. The collapse at $\epsilon_t{=}0.1$
+is a \emph{noise-driven} failure with finite update norms throughout
+($0.3900 \to 0.0917$ at $C{=}8$, one of \nsdw{} seeds dissenting; $0.6882 \to
+0.1079$ at $C{=}1$, zero of \nsdw{}), which is exactly why a NaN-based divergence
+check does not catch it and why we report per-class F1.
+
+\subsection{The per-example gradient-norm distribution}
+\label{sec:gradnorms}
+Before sweeping $C$ we measured what it is compared against
+(Table~\ref{tab:gradnorm}, Figure~\ref{fig:gradnorms}).
+
+\input{tables/tab_gradnorm.tex}
+
+\begin{figure*}
+  \centering
+  \includegraphics[width=\textwidth]{fig_gradnorms_2col.pdf}
+  \caption{Per-example gradient norms over training, log scale, non-private,
+  three seeds, 100\%-data regime. Under clipping at $C{=}1$ the median falls by a
+  factor of $20$
+  while the mean does not follow it down, so the mean-to-median ratio grows from
+  $5.7$ to $93.6$. Unclipped the same ratio grows only from $1.4$ to $4.9$. The
+  separation is far larger under clipping; it is not absent without it.}
+  \Description{Two panels sharing a logarithmic vertical axis for the per-example
+  gradient L2 norm from about 0.0002 to 600, against federated round on the
+  horizontal axis from 1 to 50. Each panel shows a median curve, a mean curve, a
+  ninety-ninth percentile curve and a shaded interquartile band, plus two
+  horizontal reference lines at C equals 1 and C equals 8, and a printed
+  mean-to-median ratio at first and last round. In the left panel, clipped at C
+  equals 1, the median falls steeply from about 1.6 at round 1 to about 0.08 by
+  round 50, while the mean falls from about 8.9 to about 5.0 by round 5 and then
+  climbs back to about 7.2, so the two curves diverge and the interquartile band
+  spans four orders of magnitude, from about 0.0005 to about 4.5. Its printed
+  ratio reads 5.7 to 93.6. In the right panel, unclipped, the median declines
+  more gently from about 2.7 to about 0.8 and the mean stays between 3.2 and 4.0
+  throughout, so the curves stay much closer together and the band, while it
+  also widens, stays narrower. Its printed ratio reads 1.4 to 4.9.}
+  \label{fig:gradnorms}
+\end{figure*}
+
+The distribution is heavy-tailed. At round 50 the median is $0.0770$ and the mean
+is $7.2033$; the mean sits above the 75th percentile, dragged there by a tail
+reaching $4441$, and only $31.9\%$ of examples exceed $C{=}1$.
+
+This has a direct methodological consequence: the two obvious static heuristics
+for siting $C$ point in opposite directions and only one of them lands anywhere
+near. The mean suggests $C \approx 7$, the median suggests $C \approx 0.08$, and
+the usable range the sweep leaves is $[2,16]$ at $\epsilon_t \ge 0.5$
+(Section~\ref{sec:sweep}): the mean is inside it essentially by accident, and the
+median is two orders of magnitude below it. So $C$ cannot be read off a summary
+statistic of the
+gradient distribution on this task. We do not extend this to the online adaptive
+methods~\cite{andrew2021,cui2025,liu2026}, which track quantiles of the
+\emph{client update-norm} distribution --- a different quantity.
+
+The two panels also show a distributional effect worth recording, and we state it
+more carefully than we did in an earlier draft. Under clipping at $C{=}1$ the
+median falls by a factor of $20$ across training ($1.5550 \to 0.0770$) while the
+mean does not follow it down: it falls to $4.994$ by round 5 and then climbs back
+to $7.203$. The mean-to-median ratio therefore grows from $5.7$ to $93.6$.
+Unclipped, that ratio grows only from $1.4$ to $4.9$. So the population does
+separate into a converged bulk and a persistent large-gradient tail under
+clipping, and it ends about nineteen times more separated than the unclipped run
+--- but separation is not \emph{absent} without clipping, and our earlier
+statements that the median falls two orders of magnitude, that the mean rises
+across training, and that the unclipped run shows no such split are all
+withdrawn. A natural explanation of the larger separation is that clipping
+prevents the not-yet-fitted examples from being fitted, so they remain large and
+remain clipped. We offer that as a hypothesis and not as a finding: establishing
+it requires tracking individual examples across rounds, which we did not do, and
+the same marginal pattern could arise with clipping membership churning freely.
+
+\subsection{Rare classes}
+\label{sec:rare}
+Figure~\ref{fig:perclass} resolves the sweep by class at the tightest budget.
+
+\begin{figure}
+  \centering
+  \includegraphics[width=\columnwidth]{fig_perclass_1col.pdf}
+  \caption{Per-class F1 against $C$ at $\epsilon_t{=}0.1$, \nsdw{} seeds,
+  85\%-data regime, test-scored. The rare MITM class is the only one that moves
+  materially, rising from $0.102$ at $C{=}0.5$ to $0.260$ near $C{=}16$ and
+  falling to $0.045$ at $C{=}128$; the four common classes are comparatively
+  flat and decline only at the largest norms.}
+  \Description{A line plot with the clipping norm C on a logarithmic horizontal
+  axis from 0.5 to 128 and per-class F1 on the vertical axis from 0 to 1, with
+  five curves for DDoS, MITM, Malware, Normal and Reconnaissance at per-round
+  epsilon 0.1. The MITM curve starts lowest at about 0.10 at C equals 0.5, rises
+  steadily to a peak of about 0.26 near C equals 16, then falls steeply to about
+  0.04 at C equals 128. DDoS sits highest at roughly 0.74 to 0.79 across most of
+  the range before declining at the largest norms. Malware is around 0.64 to 0.70,
+  and Normal and Reconnaissance lie between about 0.42 and 0.59, all three
+  declining modestly at the largest norms. A dotted vertical line marks C equals
+  1, and a legend of five entries sits below the axes.}
+  \label{fig:perclass}
+\end{figure}
+
+The rare-class effect is confined to the tightest budget, and at \nsdw{} seeds it
+is suggestive rather than established. At $\epsilon_t{=}0.1$, raising $C$ from $1$
+to $8$ takes MITM F1 from $0.1223$ to $0.2244$, a gain of $+0.102$ (uncorrected
+paired $p = 0.014$, ten of \nsdw{} seeds), and the ladder peaks at $0.2596$ near
+$C{=}16$. We report this as unconfirmed: it is excluded from the asserted family
+and carries an uncorrected $p$. At $\epsilon_t \ge 0.5$ and without privacy MITM is
+flat in $C$ ($0.45$--$0.51$ across the whole ladder; without privacy the
+$C{=}1 \to 128$ move is $+0.002$ with signs split six--six). At $C{=}128$ and
+$\epsilon_t{=}0.1$ it is nearly extinguished ($0.0448$), consistent with
+Section~\ref{sec:reversal}.
+
+Two earlier claims of ours are withdrawn here. A three-seed version of this study
+reported that $C{=}1 \to 4$ nearly doubles MITM F1 at $\epsilon_t{=}0.1$; at
+\nsdw{} seeds that move gives $0.1223 \to 0.1854$, a gain of half rather than a
+doubling, and no norm on the ladder doubles it. And the general claim that $C$ is
+the single most valuable knob for rare classes is not supported: the effect exists
+at one budget out of four.
+
+MITM should also be read against its ceiling rather than against $1.0$: a tuned
+centralized random forest on the pooled data reaches MITM F1 of $0.5212$, so
+$0.52$, not $1.0$, is the achievable level for this class in these features.
+
+\subsection{Client-level DP at ten clients: a measured negative result}
+\label{sec:clientlevel}
+This subsection is the one place we report single-seed numbers, and we say so
+rather than letting the seed count be inferred: the comparison is at seed 42, 100\%
+regime, ten clients. That is adequate here only because the load-bearing claim is
+an \emph{analytic prediction checked against a measurement}, which needs no
+replication, and the utility gap it explains is two-thirds of the metric's range
+rather than a margin that seed variance could produce.
+
+At $\epsilon = 9.68$ the calibrated multiplier is $z = 1.8501$, giving a predicted
+per-client noise norm $zC\sqrt{d} = 423.85$ and, after averaging over ten
+clients, a predicted global update norm of $\mathbf{134.03}$. The measured
+per-client noise norm is $424.56$ and the measured global update norm is
+$\mathbf{134.01}$ --- agreement to four significant figures. At $\epsilon = 1.0$
+the prediction is $1155.80$ and the measurement $1155.56$. The signal is
+meanwhile bounded at $C{=}1.0$: a client's pre-clip update norm of $9.74$ is
+scaled by $0.103$ to reach it. Signal-to-noise per round is thus about $1/134$,
+and utility is destroyed accordingly: accuracy $0.2371$ and macro-F1 $0.1939$
+after fifty rounds at $\epsilon{=}9.68$, and $0.1042/0.0811$ at $\epsilon{=}1.0$,
+against $0.7536/0.6911$ for example-level DP-SGD at $\epsilon_t{=}1.0$.
+
+The requirement $N \gtrsim z^2 d$ makes the scaling explicit. Client-level
+DP-FedAvg is a mechanism for cross-device federations with $10^5$ to $10^6$
+participants, not for cross-silo industrial deployments with ten. We report it
+because the choice between mechanisms is often presented as a question of privacy
+semantics when at these scales Eq.~\eqref{eq:clientnoise} settles it first.
+
+\subsection{The privacy cost of the search itself}
+\label{sec:searchpriv}
+The $\epsilon$ we report covers a \emph{single training run}. It does not cover
+the search that chose that run's configuration.
+
+Across this study \nruns{} runs touched the training data, counted from the
+stored artifacts rather than remembered. Papernot and
+Steinke~\cite{papernot2022} give R\'enyi bounds for selection procedures whose
+\emph{number} of candidates is randomised, and that randomisation is what buys a
+bound growing sub-linearly in the candidate count. Our search fails that
+precondition twice: the grid was fixed rather than randomised, and a substantial
+fraction of runs were non-private ($z{=}0$), so a selection informed by them has
+no finite guarantee at all --- the failure mode~\cite{papernot2022} opens with.
+Had the whole search been private, naive sequential composition over the
+\ndpruns{} differentially private candidate runs gives $\epsilon = \epssearch$ at
+$\epsilon_t{=}1.0$ against $\epsonerun$ for one run --- both at the calibration
+$\delta{=}10^{-5}$ so that the two are directly comparable, and computed with the
+same accountant.
+
+This is not a defect peculiar to our pipeline: essentially all published
+differentially private hyperparameter selection has the same structure. The point
+of reporting it is that the end-to-end guarantee a deployment needs is not the
+per-run $\epsilon$ that papers quote.
+
+\subsection{Every asserted claim, with its test}
+Table~\ref{tab:audit} lists every claim this paper asserts together with its
+paired test, effect size, seed sign agreement and Holm-adjusted $p$-value.
+
+\input{tables/tab_audit.tex}
+
+Some claims in this paper are not statistical and no survival ratio should be
+applied to them: the closed-form agreement of
+Section~\ref{sec:clientlevel} to four significant figures, the ghost-norm
+equivalence to $4\times10^{-8}$, the accounting corrections, the
+$\delta$ conversion, the single-feature leakage screen over the full dataset, the
+bit-identity determination, and the rank-agreement result of
+Section~\ref{sec:selection}. These are exact identities, exhaustive measurements
+or correlations, with no sampling distribution for a test to address.
+
+%% =====================================================================
+\section{Discussion}
+%% =====================================================================
+
+\subsection{We made this error ourselves}
+\label{sec:ownerror}
+An earlier phase of this work concluded that the optimizer ranking inverts with
+privacy. That conclusion came from a comparison conducted entirely at $C{=}1$.
+When we repeated it at $C{=}8$, holding the clipping norm constant so that
+privacy was the only variable, the inversion disappeared: Adam wins at every
+privacy level. The earlier finding was an interaction misread as a main effect,
+which is precisely the failure this paper describes.
+
+It is worth being specific about the conditions under which we made it. The
+pipeline had a 48-assertion verification suite, per-seed artifacts for every run,
+exact privacy accounting, and a bit-identity check across code revisions. None of
+that helps, because the error is not an implementation defect. It is a design
+choice --- vary one thing, fix the others --- that looks like good practice and
+silently assumes the absence of interactions. We report it because a reader is
+more likely to check for the problem if they know it survived that much
+machinery.
+
+\subsection{What a practitioner should take from this}
+Three things. First, the clipping norm and the privacy budget must be chosen
+together; a norm tuned without privacy will be too large, and at the extreme end
+of our sweep that costs $0.091$ macro-F1 and nearly extinguishes the rarest
+class. Second, an optimizer comparison is only meaningful at a stated clipping
+norm. Third, the non-private baseline that most papers use as a reference is not
+a neutral control: it already pays the clipping bias, and at some learning rates
+it depends on clipping for stability.
+
+\subsection{Limitations}
+\label{sec:limits}
+\textbf{Every optimizer result is scoped to Adam at $\beta_2 = 0.999$, and
+$\beta_2$ was not swept.} This is the most consequential untested setting here,
+because $\beta_2$ controls how much of the \emph{noised} gradient accumulates
+into the second-moment estimate: under DP that estimate is built from gradients
+with $\mathcal{N}(0,z^2C^2I)$ added, and a smaller $\beta_2$ forgets the noise
+faster. The finding that SGD degrades faster than Adam as $C$ grows may therefore
+be a statement about $\beta_2 = 0.999$ rather than about the optimizer families.
+We report it as the former.
+
+\textbf{One dataset.} The sweep is on Edge-IIoTset. Whether the sign reversal
+transfers to other intrusion-detection corpora, with different features and class
+balance, is untested and is the most important open question left by this work.
+
+\textbf{The sampling rate $q$ was held fixed at $0.05$ and never swept.} This was
+deliberate --- it keeps the expected batch size and the accounting comparable
+across budgets --- but $q$ sets both the batch size and the subsampling
+amplification, so every reported $\epsilon$ is conditional on it.
+
+\textbf{The distributional mechanism in Section~\ref{sec:gradnorms} is a
+hypothesis.} We did not track individual examples across rounds, so we cannot
+distinguish persistent membership of the clipped set from churning membership
+with a shifting marginal.
+
+\textbf{No locatable optima.} We report ranges, not optima, and the practitioner
+guidance above is correspondingly directional rather than pointwise. The one
+place a specific value is ruled out is the conventional $C{=}1$ at
+$\epsilon_t \ge 0.5$, and that conclusion is two seeds old: it did not hold at ten
+seeds. We flag it as the least stable finding here.
+
+\textbf{The search is not privacy-accounted} (Section~\ref{sec:searchpriv}), and
+the selection audit of Section~\ref{sec:selection} establishes rank agreement
+rather than the significance of any individual comparison.
+
+Appendix~\ref{app:register} lists every constant in the pipeline and marks it as
+justified by evidence here or as inherited unexamined.
+
+%% =====================================================================
+\section{Conclusion}
+%% =====================================================================
+We set out to characterise the privacy-utility trade-off of a federated intrusion
+detector and found instead that the trade-off cannot be characterised one
+hyperparameter at a time. The gradient clipping norm improves utility without
+privacy and damages it under privacy, with no seed dissenting at any budget; the
+optimizer ranking belongs to the pair of optimizer and clipping norm rather than
+to privacy; and our own earlier conclusion to the contrary was an interaction
+misread as a main effect. Alongside these we report what the data does not
+support --- no locatable optimum at any privacy level, and a penalty for keeping
+the conventional clipping norm that is real at two of three budgets but about a
+quarter of the penalty for choosing one too large --- and a power result that
+constrains the whole literature: at three seeds the exact distribution-free test
+cannot establish an effect of any size. Configuration in DP-FL should be chosen
+jointly, at the budget one intends to deploy at, and reported with the boundary of
+each search closed.
+
+\begin{acks}
+TODO-AFFIL: funding and acknowledgements to be completed before submission.
+\end{acks}
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references}
+
+%% =====================================================================
+\appendix
+%% =====================================================================
+\section{Delta Conversion}
+\label{app:delta-sec}
+Table~\ref{tab:delta} converts every cumulative $\epsilon$ in this paper between
+four values of $\delta$ and states the multiplier at which each was calibrated.
+See Section~\ref{sec:delta} for why $\delta = 10^{-6}$ is primary and why $z$ is
+not recalibrated.
+
+\input{tables/tab_delta.tex}
+
+\section{Reproducibility and the Two Regimes}
+\label{app:repro}
+Three additive changes were made to the training core during this study: a
+read-out of the per-example norms the clipping routine already computes, a
+secondary evaluation set in the federated runner, and a probe hook. All three are
+expected to be inert when unused, because Poisson sampling and the Gaussian noise
+draw from a local generator seeded inside the client-round function, which also
+re-seeds the global generator at its own start.
+
+That is a four-link chain of assumptions about pseudorandom-number plumbing, so
+we measured it. Four stored runs were re-executed with their configuration
+reconstructed from the stored artifact, covering DP with clipping, non-private
+with clipping, the clipping-disabled branch and the secondary-evaluation path.
+All four reproduced \emph{bit-identically}: zero deviation across twelve
+per-round scalars over fifty rounds and on the final per-class F1, with reported
+accuracies matching to seventeen significant digits. This is what makes seeds run
+before and after the code changes composable.
+
+\section{Constant Register}
+\label{app:register}
+%% Both register floats are declared HERE, and deliberately not earlier.
+%%
+%% They are two full-width half-page tables, and a table* can only be set at the
+%% top of a page. Declared at the top of the appendix they flood the float queue:
+%% the single-column `table` holding tab_delta can then never be placed and LaTeX
+%% DROPS IT SILENTLY -- the document still compiles, and the only symptom is an
+%% undefined \ref to a table that is simply not in the PDF. That failure has
+%% happened twice in this project, so the ordering here is load-bearing: small
+%% single-column float first, big full-width floats last.
+%%
+%% The cost is that page 11 carries only appendix text while these two land on
+%% the pages after it. That is a cosmetic gap, and it is the right trade against
+%% losing a table without an error.
+\input{tables/tab_register.tex}
+\input{tables/tab_register2.tex}
+
+Tables~\ref{tab:register} and~\ref{tab:register2} mark every fixed constant in
+the pipeline decided, inherited or external --- a distinction no earlier artifact
+here made. Two inherited constants proved consequential: the clipping norm,
+carried at $1.0$ through four rebuilds before anyone asked whether it was a
+choice, and the seed count. The inherited rows are not retroactively justified;
+they are recorded as unexamined, which is the point of the table. Risk is scored
+only for the unexamined rows: where a constant was decided by evidence reported
+here, that evidence is the basis, and a subjective risk score would add nothing.
+
+\end{document}

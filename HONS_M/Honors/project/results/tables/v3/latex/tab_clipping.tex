@@ -1,0 +1,24 @@
+\begin{table*}[t]
+\caption{Macro-F1 versus clipping norm $C$ at four privacy levels (Adam
+$lr{=}10^{-2}$, 1{,}000 steps, 3 seeds, mean\,$\pm$\,sample sd). Bold marks the
+optimum in each column; every optimum is interior after boundary closure. The
+optimum \emph{shrinks} as the budget tightens, and $C{=}1$ is optimal nowhere.}
+\label{tab:clipping}
+\small
+\centering
+\begin{tabular}{lcccc}
+\toprule
+$C$ & NoDP & $\epsilon_t{=}0.1$ & $\epsilon_t{=}0.5$ & $\epsilon_t{=}1.0$ \\
+\midrule
+0.5 & 0.6805\,$\pm$\,0.0177 & 0.5393\,$\pm$\,0.0344 & 0.6322\,$\pm$\,0.0202 & 0.6507\,$\pm$\,0.0014 \\
+1 $\leftarrow$ prior work & 0.7134\,$\pm$\,0.0091 & 0.5461\,$\pm$\,0.0416 & 0.6328\,$\pm$\,0.0100 & 0.6596\,$\pm$\,0.0118 \\
+2 & 0.7090\,$\pm$\,0.0153 & 0.5460\,$\pm$\,0.0394 & 0.6363\,$\pm$\,0.0038 & 0.6723\,$\pm$\,0.0142 \\
+4 & 0.7172\,$\pm$\,0.0013 & \textbf{0.5724\,$\pm$\,0.0508} & 0.6498\,$\pm$\,0.0102 & 0.6860\,$\pm$\,0.0054 \\
+8 & 0.7320\,$\pm$\,0.0105 & 0.5689\,$\pm$\,0.0511 & \textbf{0.6629\,$\pm$\,0.0135} & \textbf{0.6911\,$\pm$\,0.0087} \\
+16 & \textbf{0.7581\,$\pm$\,0.0156} & 0.5551\,$\pm$\,0.0547 & 0.6538\,$\pm$\,0.0103 & 0.6842\,$\pm$\,0.0104 \\
+32 & 0.7521\,$\pm$\,0.0128 & --- & --- & --- \\
+\midrule
+unclipped & 0.7731\,$\pm$\,0.0040 & \multicolumn{3}{c}{\emph{no privacy guarantee}} \\
+\bottomrule
+\end{tabular}
+\end{table*}

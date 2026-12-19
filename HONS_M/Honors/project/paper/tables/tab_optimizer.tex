@@ -1,0 +1,32 @@
+\begin{table}
+  \caption{Optimizer comparison at two clipping norms and unclipped, macro-F1 on
+  the held-out test set, 12 seeds, Edge-IIoTset, 85\%-data regime.
+  Adam is at $\beta_2{=}0.999$ throughout. At $C{=}8$ Adam wins at every privacy
+  level; at $C{=}1$ SGD $lr{=}0.5$ wins at $\epsilon_t{=}0.5$, so the ranking is
+  a property of the pair rather than of privacy alone. ``div.'' marks a cell that
+  diverged to a non-finite update norm in every seed and therefore has no
+  utility value; note that SGD $2.0$ diverges unclipped but trains at $C{=}8$
+  (Section~\ref{sec:clipopt}). The unclipped arm was run without privacy only,
+  since it is the non-private reference.}
+  \label{tab:optimizer}
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{llcccc}
+    \toprule
+    Optimizer & $C$ & NoDP & $\epsilon_t{=}0.1$ & $\epsilon_t{=}0.5$
+      & $\epsilon_t{=}1.0$ \\
+    \midrule
+Adam $lr{=}10^{-2}$ & $8$ & 0.7346 & 0.5643 & 0.6627 & 0.6877 \\
+SGD $lr{=}0.5$ & $8$ & 0.7139 & 0.1043 & 0.2630 & 0.4503 \\
+SGD $lr{=}2.0$ & $8$ & 0.3900 & 0.0917 & 0.0982 & 0.0984 \\
+\addlinespace
+Adam $lr{=}10^{-2}$ & $1$ & 0.7084 & 0.5429 & 0.6501 & 0.6700 \\
+SGD $lr{=}0.5$ & $1$ & 0.6772 & 0.5180 & 0.6663 & 0.6749 \\
+SGD $lr{=}2.0$ & $1$ & 0.6882 & 0.1079 & 0.5836 & 0.6640 \\
+\addlinespace
+Adam $lr{=}10^{-2}$ & none & 0.7621 & --- & --- & --- \\
+SGD $lr{=}0.5$ & none & 0.7090 & --- & --- & --- \\
+SGD $lr{=}2.0$ & none & div. & --- & --- & --- \\
+    \bottomrule
+  \end{tabular}
+\end{table}

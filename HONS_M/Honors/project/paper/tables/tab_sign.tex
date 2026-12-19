@@ -1,0 +1,24 @@
+\begin{table}
+  \caption{The sign reversal. Effect of raising the clipping norm, paired over
+  12 seeds, 85\%-data regime, test-scored, Holm-corrected within
+  this family of 9 comparisons. Without privacy a larger norm
+  helps; under privacy it harms, with no seed dissenting at any budget.}
+  \label{tab:sign}
+  \small
+  \setlength{\tabcolsep}{3.2pt}
+  \begin{tabular}{llccccc}
+    \toprule
+    Level & Comparison & $\Delta$F1 & $d_z$ & signs & Holm $p$ & sep. \\
+    \midrule
+NoDP & $C{=}64$ vs.\ $C{=}1$ & +0.0556 & +4.21 & 12/12 & 0.0044 & \checkmark \\
+NoDP & $C{=}64$ vs.\ $C{=}8$ & +0.0295 & +1.86 & 12/12 & 0.0044 & \checkmark \\
+NoDP & $C{=}128$ vs.\ $C{=}8$ & +0.0247 & +1.10 & 10/12 & 0.0044 & \checkmark \\
+$\epsilon_t{=}0.1$ & $C{=}64$ vs.\ $C{=}8$ & -0.0442 & -1.56 & 0/12 & 0.0044 & \checkmark \\
+$\epsilon_t{=}0.1$ & $C{=}128$ vs.\ $C{=}8$ & -0.0912 & -2.53 & 0/12 & 0.0044 & \checkmark \\
+$\epsilon_t{=}0.5$ & $C{=}64$ vs.\ $C{=}8$ & -0.0565 & -2.66 & 0/12 & 0.0044 & \checkmark \\
+$\epsilon_t{=}0.5$ & $C{=}128$ vs.\ $C{=}8$ & -0.0757 & -3.80 & 0/12 & 0.0044 & \checkmark \\
+$\epsilon_t{=}1.0$ & $C{=}64$ vs.\ $C{=}8$ & -0.0690 & -7.82 & 0/12 & 0.0044 & \checkmark \\
+$\epsilon_t{=}1.0$ & $C{=}128$ vs.\ $C{=}8$ & -0.0864 & -8.67 & 0/12 & 0.0044 & \checkmark \\
+    \bottomrule
+  \end{tabular}
+\end{table}

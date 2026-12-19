@@ -1,0 +1,12 @@
+{
+  "seed": 42,
+  "episodes": 200,
+  "n_clients": 20,
+  "accuracy": 0.9222824192884073,
+  "macro_f1": 0.8461248561328386,
+  "weighted_f1": 0.9211651806932383,
+  "privacy_used": 9.499549999999997,
+  "rdp_epsilon": 28.11892915278884,
+  "avg_reward": 82.50482996903492,
+  "convergence_episode": 18
+}

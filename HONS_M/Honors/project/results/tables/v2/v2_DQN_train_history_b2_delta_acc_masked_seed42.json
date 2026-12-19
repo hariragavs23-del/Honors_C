@@ -1,0 +1,726 @@
+{
+  "history": [
+    {
+      "episode": 1,
+      "total_reward": -3456.9686024775847,
+      "epsilon_greedy": 0.9,
+      "mean_loss": 14053.824450041118,
+      "final_accuracy": 0.6507619681272376,
+      "final_macro_f1": 0.4954842838216095,
+      "final_cumulative_epsilon": 1.997747613529164,
+      "n_skipped_rounds": 29,
+      "action_histogram": {
+        "0.1": 43,
+        "0.5": 2,
+        "1.0": 5,
+        "2.0": 0,
+        "5.0": 0
+      },
+      "mean_epsilon_t": 0.20600000000000002
+    },
+    {
+      "episode": 2,
+      "total_reward": -4791.306276336216,
+      "epsilon_greedy": 0.81,
+      "mean_loss": 9640.289345703124,
+      "final_accuracy": 0.5303044704242309,
+      "final_macro_f1": 0.2670202032201089,
+      "final_cumulative_epsilon": 1.9999989422106388,
+      "n_skipped_rounds": 49,
+      "action_histogram": {
+        "0.1": 49,
+        "0.5": 0,
+        "1.0": 0,
+        "2.0": 1,
+        "5.0": 0
+      },
+      "mean_epsilon_t": 0.138
+    },
+    {
+      "episode": 3,
+      "total_reward": -4685.010930519913,
+      "epsilon_greedy": 0.7290000000000001,
+      "mean_loss": 3812.6570404052736,
+      "final_accuracy": 0.5311282197509742,
+      "final_macro_f1": 0.26743818456345225,
+      "final_cumulative_epsilon": 1.9999989422106388,
+      "n_skipped_rounds": 49,
+      "action_histogram": {
+        "0.1": 49,
+        "0.5": 0,
+        "1.0": 0,
+        "2.0": 1,
+        "5.0": 0
+      },
+      "mean_epsilon_t": 0.138
+    },
+    {
+      "episode": 4,
+      "total_reward": -4759.306783258879,
+      "epsilon_greedy": 0.6561000000000001,
+      "mean_loss": 1480.0974504089356,
+      "final_accuracy": 0.5266609637867123,
+      "final_macro_f1": 0.26518691680379325,
+      "final_cumulative_epsilon": 1.9999989422106388,
+      "n_skipped_rounds": 49,
+      "action_histogram": {
+        "0.1": 49,
+        "0.5": 0,
+        "1.0": 0,
+        "2.0": 1,
+        "5.0": 0
+      },
+      "mean_epsilon_t": 0.138
+    },
+    {
+      "episode": 5,
+      "total_reward": -4797.167569622659,
+      "epsilon_greedy": 0.5904900000000002,
+      "mean_loss": 941.7934664916992,
+      "final_accuracy": 0.5301143744257517,
+      "final_macro_f1": 0.26595832347916337,
+      "final_cumulative_epsilon": 1.9999989422106388,
+      "n_skipped_rounds": 49,
+      "action_histogram": {
+        "0.1": 49,
+        "0.5": 0,
+        "1.0": 0,
+        "2.0": 1,
+        "5.0": 0
+      },
+      "mean_epsilon_t": 0.138
+    },
+    {
+      "episode": 6,
+      "total_reward": -4476.03206285841,
+      "epsilon_greedy": 0.5314410000000002,
+      "mean_loss": 1432.4993564605713,
+      "final_accuracy": 0.5311915850838006,
+      "final_macro_f1": 0.26672027487334204,
+      "final_cumulative_epsilon": 1.9999989422106388,
+      "n_skipped_rounds": 49,
+      "action_histogram": {
+        "0.1": 49,
+        "0.5": 0,
+        "1.0": 0,
+        "2.0": 1,
+        "5.0": 0
+      },
+      "mean_epsilon_t": 0.138
+    },
+    {
+      "episode": 7,
+      "total_reward": -3385.0394449196847,
+      "epsilon_greedy": 0.47829690000000014,
+      "mean_loss": 1565.9778339481354,
+      "final_accuracy": 0.6624528720337104,
+      "final_macro_f1": 0.5150341471054508,
+      "final_cumulative_epsilon": 1.997747613529164,
+      "n_skipped_rounds": 29,
+      "action_histogram": {
+        "0.1": 43,
+        "0.5": 2,
+        "1.0": 5,
+        "2.0": 0,
+        "5.0": 0
+      },
+      "mean_epsilon_t": 0.20600000000000002
+    },
+    {
+      "episode": 8,
+      "total_reward": -3455.226055824858,
+      "epsilon_greedy": 0.43046721000000016,
+      "mean_loss": 1329.5399243927002,
+      "final_accuracy": 0.655609416088458,
+      "final_macro_f1": 0.4920188198766905,
+      "final_cumulative_epsilon": 1.997747613529164,
+      "n_skipped_rounds": 29,
+      "action_histogram": {
+        "0.1": 43,
+        "0.5": 2,
+        "1.0": 5,
+        "2.0": 0,
+        "5.0": 0
+      },
+      "mean_epsilon_t": 0.20600000000000002
+    },
+    {
+      "episode": 9,
+      "total_reward": -3599.8574280011408,
+      "epsilon_greedy": 0.38742048900000015,
+      "mean_loss": 1181.8871002197266,
+      "final_accuracy": 0.6541203307670374,
+      "final_macro_f1": 0.5054917562087695,
+      "final_cumulative_epsilon": 1.9969963464027496,
+      "n_skipped_rounds": 28,
+      "action_histogram": {
+        "0.1": 41,
+        "0.5": 5,
+        "1.0": 4,
+        "2.0": 0,
+        "5.0": 0
+      },
+      "mean_epsilon_t": 0.21200000000000002
+    },
+    {
+      "episode": 10,
+      "total_reward": -3450.0617811995057,
+      "epsilon_greedy": 0.34867844010000015,
+      "mean_loss": 1555.1460433769225,
+      "final_accuracy": 0.6576687894053164,
+      "final_macro_f1": 0.5081704142143343,
+      "final_cumulative_epsilon": 1.997747613529164,
+      "n_skipped_rounds": 29,
+      "action_histogram": {
+        "0.1": 43,
+        "0.5": 2,
+        "1.0": 5,
+        "2.0": 0,
+        "5.0": 0
+      },
+      "mean_epsilon_t": 0.20600000000000002
+    },
+    {
+      "episode": 11,
+      "total_reward": -3196.540252827678,
+      "epsilon_greedy": 0.31381059609000017,
+      "mean_loss": 10333.49140258789,
+      "final_accuracy": 0.6784843012387922,
+      "final_macro_f1": 0.5109647131815119,
+      "final_cumulative_epsilon": 1.997747613529164,
+      "n_skipped_rounds": 29,
+      "action_histogram": {
+        "0.1": 43,
+        "0.5": 2,
+        "1.0": 5,
+        "2.0": 0,
+        "5.0": 0
+      },
+      "mean_epsilon_t": 0.20600000000000002
+    },
+    {
+      "episode": 12,
+      "total_reward": -1429.8387352279565,
+      "epsilon_greedy": 0.28242953648100017,
+      "mean_loss": 2366.3452685546877,
+      "final_accuracy": 0.6581440294015144,
+      "final_macro_f1": 0.5090897501676521,
+      "final_cumulative_epsilon": 1.9910554590403555,
+      "n_skipped_rounds": 0,
+      "action_histogram": {
+        "0.1": 41,
+        "0.5": 6,
+        "1.0": 3,
+        "2.0": 0,
+        "5.0": 0
+      },
+      "mean_epsilon_t": 0.20200000000000004
+    },
+    {
+      "episode": 13,
+      "total_reward": -3344.371574311694,
+      "epsilon_greedy": 0.25418658283290013,
+      "mean_loss": 1923.053642578125,
+      "final_accuracy": 0.6379938535627159,
+      "final_macro_f1": 0.5313874831035559,
+      "final_cumulative_epsilon": 1.997747613529164,
+      "n_skipped_rounds": 29,
+      "action_histogram": {
+        "0.1": 43,
+        "0.5": 2,
+        "1.0": 5,
+        "2.0": 0,
+        "5.0": 0
+      },
+      "mean_epsilon_t": 0.20600000000000002
+    },
+    {
+      "episode": 14,
+      "total_reward": -4613.8199790894405,
+      "epsilon_greedy": 0.22876792454961012,
+      "mean_loss": 1713.4175219726562,
+      "final_accuracy": 0.526629281120299,
+      "final_macro_f1": 0.2655266202700168,
+      "final_cumulative_epsilon": 1.9999989422106388,
+      "n_skipped_rounds": 49,
+      "action_histogram": {
+        "0.1": 49,
+        "0.5": 0,
+        "1.0": 0,
+        "2.0": 1,
+        "5.0": 0
+      },
+      "mean_epsilon_t": 0.138
+    },
+    {
+      "episode": 15,
+      "total_reward": -3304.1029053005104,
+      "epsilon_greedy": 0.2058911320946491,
+      "mean_loss": 2082.344460449219,
+      "final_accuracy": 0.6389126508886988,
+      "final_macro_f1": 0.5104840179312752,
+      "final_cumulative_epsilon": 1.997747613529164,
+      "n_skipped_rounds": 29,
+      "action_histogram": {
+        "0.1": 43,
+        "0.5": 2,
+        "1.0": 5,
+        "2.0": 0,
+        "5.0": 0
+      },
+      "mean_epsilon_t": 0.20600000000000002
+    },
+    {
+      "episode": 16,
+      "total_reward": -3733.5234293318126,
+      "epsilon_greedy": 0.1853020188851842,
+      "mean_loss": 1557.6298959350586,
+      "final_accuracy": 0.6734784399455058,
+      "final_macro_f1": 0.5528851915944301,
+      "final_cumulative_epsilon": 1.997747613529164,
+      "n_skipped_rounds": 29,
+      "action_histogram": {
+        "0.1": 43,
+        "0.5": 2,
+        "1.0": 5,
+        "2.0": 0,
+        "5.0": 0
+      },
+      "mean_epsilon_t": 0.20600000000000002
+    },
+    {
+      "episode": 17,
+      "total_reward": -3549.39961347147,
+      "epsilon_greedy": 0.16677181699666577,
+      "mean_loss": 1699.3240661621094,
+      "final_accuracy": 0.6581123467351012,
+      "final_macro_f1": 0.5513199547947983,
+      "final_cumulative_epsilon": 1.997747613529164,
+      "n_skipped_rounds": 29,
+      "action_histogram": {
+        "0.1": 43,
+        "0.5": 2,
+        "1.0": 5,
+        "2.0": 0,
+        "5.0": 0
+      },
+      "mean_epsilon_t": 0.20600000000000002
+    },
+    {
+      "episode": 18,
+      "total_reward": -3251.500174254665,
+      "epsilon_greedy": 0.1500946352969992,
+      "mean_loss": 2118.5788494873045,
+      "final_accuracy": 0.6459778854988436,
+      "final_macro_f1": 0.47341817947397535,
+      "final_cumulative_epsilon": 1.997747613529164,
+      "n_skipped_rounds": 29,
+      "action_histogram": {
+        "0.1": 43,
+        "0.5": 2,
+        "1.0": 5,
+        "2.0": 0,
+        "5.0": 0
+      },
+      "mean_epsilon_t": 0.20600000000000002
+    },
+    {
+      "episode": 19,
+      "total_reward": -1779.064094034154,
+      "epsilon_greedy": 0.13508517176729928,
+      "mean_loss": 2055.3433386230467,
+      "final_accuracy": 0.6763932452555207,
+      "final_macro_f1": 0.5440317005080004,
+      "final_cumulative_epsilon": 1.9969203179524533,
+      "n_skipped_rounds": 15,
+      "action_histogram": {
+        "0.1": 44,
+        "0.5": 1,
+        "1.0": 5,
+        "2.0": 0,
+        "5.0": 0
+      },
+      "mean_epsilon_t": 0.198
+    },
+    {
+      "episode": 20,
+      "total_reward": -3680.635554288249,
+      "epsilon_greedy": 0.12157665459056936,
+      "mean_loss": 1918.4703387451173,
+      "final_accuracy": 0.6633399866932801,
+      "final_macro_f1": 0.5186029252503254,
+      "final_cumulative_epsilon": 1.997747613529164,
+      "n_skipped_rounds": 29,
+      "action_histogram": {
+        "0.1": 43,
+        "0.5": 2,
+        "1.0": 5,
+        "2.0": 0,
+        "5.0": 0
+      },
+      "mean_epsilon_t": 0.20600000000000002
+    },
+    {
+      "episode": 21,
+      "total_reward": -3891.778348065773,
+      "epsilon_greedy": 0.10941898913151243,
+      "mean_loss": 3855.974028930664,
+      "final_accuracy": 0.654056965434211,
+      "final_macro_f1": 0.5522032853679326,
+      "final_cumulative_epsilon": 1.997747613529164,
+      "n_skipped_rounds": 29,
+      "action_histogram": {
+        "0.1": 43,
+        "0.5": 2,
+        "1.0": 5,
+        "2.0": 0,
+        "5.0": 0
+      },
+      "mean_epsilon_t": 0.20600000000000002
+    },
+    {
+      "episode": 22,
+      "total_reward": -3260.897253112822,
+      "epsilon_greedy": 0.0984770902183612,
+      "mean_loss": 1504.5753315734864,
+      "final_accuracy": 0.6478154801508095,
+      "final_macro_f1": 0.5311526451082242,
+      "final_cumulative_epsilon": 1.997747613529164,
+      "n_skipped_rounds": 29,
+      "action_histogram": {
+        "0.1": 43,
+        "0.5": 2,
+        "1.0": 5,
+        "2.0": 0,
+        "5.0": 0
+      },
+      "mean_epsilon_t": 0.20600000000000002
+    },
+    {
+      "episode": 23,
+      "total_reward": -2785.0394449196842,
+      "epsilon_greedy": 0.08862938119652508,
+      "mean_loss": 2386.2857818603516,
+      "final_accuracy": 0.6401165922124006,
+      "final_macro_f1": 0.5473358040372855,
+      "final_cumulative_epsilon": 1.9977476135291645,
+      "n_skipped_rounds": 29,
+      "action_histogram": {
+        "0.1": 43,
+        "0.5": 2,
+        "1.0": 5,
+        "2.0": 0,
+        "5.0": 0
+      },
+      "mean_epsilon_t": 0.20600000000000002
+    },
+    {
+      "episode": 24,
+      "total_reward": -2367.3193295947785,
+      "epsilon_greedy": 0.07976644307687257,
+      "mean_loss": 2027.9801934814452,
+      "final_accuracy": 0.6506035547951715,
+      "final_macro_f1": 0.4889987751386872,
+      "final_cumulative_epsilon": 1.9997040799085959,
+      "n_skipped_rounds": 13,
+      "action_histogram": {
+        "0.1": 42,
+        "0.5": 4,
+        "1.0": 4,
+        "2.0": 0,
+        "5.0": 0
+      },
+      "mean_epsilon_t": 0.204
+    },
+    {
+      "episode": 25,
+      "total_reward": -3552.533029179736,
+      "epsilon_greedy": 0.07178979876918531,
+      "mean_loss": 2210.997811279297,
+      "final_accuracy": 0.6586192693977125,
+      "final_macro_f1": 0.5079778268843016,
+      "final_cumulative_epsilon": 1.997747613529164,
+      "n_skipped_rounds": 29,
+      "action_histogram": {
+        "0.1": 43,
+        "0.5": 2,
+        "1.0": 5,
+        "2.0": 0,
+        "5.0": 0
+      },
+      "mean_epsilon_t": 0.20600000000000004
+    },
+    {
+      "episode": 26,
+      "total_reward": -3040.252827677977,
+      "epsilon_greedy": 0.06461081889226679,
+      "mean_loss": 1690.9166592407228,
+      "final_accuracy": 0.6660646960048158,
+      "final_macro_f1": 0.5213406944150323,
+      "final_cumulative_epsilon": 1.997747613529164,
+      "n_skipped_rounds": 29,
+      "action_histogram": {
+        "0.1": 43,
+        "0.5": 2,
+        "1.0": 5,
+        "2.0": 0,
+        "5.0": 0
+      },
+      "mean_epsilon_t": 0.20600000000000002
+    },
+    {
+      "episode": 27,
+      "total_reward": -2700.1108893324463,
+      "epsilon_greedy": 0.05814973700304011,
+      "mean_loss": 1863.3694229125977,
+      "final_accuracy": 0.6968285650920382,
+      "final_macro_f1": 0.621103380629082,
+      "final_cumulative_epsilon": 1.9977476135291645,
+      "n_skipped_rounds": 29,
+      "action_histogram": {
+        "0.1": 43,
+        "0.5": 2,
+        "1.0": 5,
+        "2.0": 0,
+        "5.0": 0
+      },
+      "mean_epsilon_t": 0.20600000000000002
+    },
+    {
+      "episode": 28,
+      "total_reward": -2514.241358552736,
+      "epsilon_greedy": 0.0523347633027361,
+      "mean_loss": 1758.546180114746,
+      "final_accuracy": 0.6862782371764408,
+      "final_macro_f1": 0.576535128614881,
+      "final_cumulative_epsilon": 1.9969203179524533,
+      "n_skipped_rounds": 15,
+      "action_histogram": {
+        "0.1": 44,
+        "0.5": 1,
+        "1.0": 5,
+        "2.0": 0,
+        "5.0": 0
+      },
+      "mean_epsilon_t": 0.198
+    },
+    {
+      "episode": 29,
+      "total_reward": -3351.458986788328,
+      "epsilon_greedy": 0.05,
+      "mean_loss": 1785.26111907959,
+      "final_accuracy": 0.6624211893672971,
+      "final_macro_f1": 0.5830970517155368,
+      "final_cumulative_epsilon": 1.99699634640275,
+      "n_skipped_rounds": 28,
+      "action_histogram": {
+        "0.1": 41,
+        "0.5": 5,
+        "1.0": 4,
+        "2.0": 0,
+        "5.0": 0
+      },
+      "mean_epsilon_t": 0.21200000000000002
+    },
+    {
+      "episode": 30,
+      "total_reward": -3497.598453885879,
+      "epsilon_greedy": 0.05,
+      "mean_loss": 1631.3092642211914,
+      "final_accuracy": 0.6720844026233248,
+      "final_macro_f1": 0.5577458042374241,
+      "final_cumulative_epsilon": 1.997747613529164,
+      "n_skipped_rounds": 29,
+      "action_histogram": {
+        "0.1": 43,
+        "0.5": 2,
+        "1.0": 5,
+        "2.0": 0,
+        "5.0": 0
+      },
+      "mean_epsilon_t": 0.20600000000000002
+    },
+    {
+      "episode": 31,
+      "total_reward": -2246.2281785635078,
+      "epsilon_greedy": 0.05,
+      "mean_loss": 1407.6085382080078,
+      "final_accuracy": 0.6615023920413142,
+      "final_macro_f1": 0.5832588440341289,
+      "final_cumulative_epsilon": 1.9969203179524533,
+      "n_skipped_rounds": 15,
+      "action_histogram": {
+        "0.1": 44,
+        "0.5": 1,
+        "1.0": 5,
+        "2.0": 0,
+        "5.0": 0
+      },
+      "mean_epsilon_t": 0.19799999999999998
+    },
+    {
+      "episode": 32,
+      "total_reward": -2142.809618857523,
+      "epsilon_greedy": 0.05,
+      "mean_loss": 1876.227611694336,
+      "final_accuracy": 0.6706586826347305,
+      "final_macro_f1": 0.5870121142574952,
+      "final_cumulative_epsilon": 1.9997040799085963,
+      "n_skipped_rounds": 13,
+      "action_histogram": {
+        "0.1": 42,
+        "0.5": 4,
+        "1.0": 4,
+        "2.0": 0,
+        "5.0": 0
+      },
+      "mean_epsilon_t": 0.204
+    },
+    {
+      "episode": 33,
+      "total_reward": -3346.1648132306814,
+      "epsilon_greedy": 0.05,
+      "mean_loss": 1370.4626135253907,
+      "final_accuracy": 0.6601717200519596,
+      "final_macro_f1": 0.5155002088826388,
+      "final_cumulative_epsilon": 1.9969963464027496,
+      "n_skipped_rounds": 28,
+      "action_histogram": {
+        "0.1": 41,
+        "0.5": 5,
+        "1.0": 4,
+        "2.0": 0,
+        "5.0": 0
+      },
+      "mean_epsilon_t": 0.21200000000000002
+    },
+    {
+      "episode": 34,
+      "total_reward": -2275.252669264645,
+      "epsilon_greedy": 0.05,
+      "mean_loss": 1517.9379803466798,
+      "final_accuracy": 0.6506352374615848,
+      "final_macro_f1": 0.5632554674609411,
+      "final_cumulative_epsilon": 1.9969203179524533,
+      "n_skipped_rounds": 15,
+      "action_histogram": {
+        "0.1": 44,
+        "0.5": 1,
+        "1.0": 5,
+        "2.0": 0,
+        "5.0": 0
+      },
+      "mean_epsilon_t": 0.19799999999999998
+    },
+    {
+      "episode": 35,
+      "total_reward": -2724.877229667649,
+      "epsilon_greedy": 0.05,
+      "mean_loss": 1212.544398651123,
+      "final_accuracy": 0.679688242562494,
+      "final_macro_f1": 0.5829656559451417,
+      "final_cumulative_epsilon": 1.9977476135291645,
+      "n_skipped_rounds": 29,
+      "action_histogram": {
+        "0.1": 43,
+        "0.5": 2,
+        "1.0": 5,
+        "2.0": 0,
+        "5.0": 0
+      },
+      "mean_epsilon_t": 0.20600000000000002
+    },
+    {
+      "episode": 36,
+      "total_reward": -2365.7795520070968,
+      "epsilon_greedy": 0.05,
+      "mean_loss": 1403.619585876465,
+      "final_accuracy": 0.6743338719386623,
+      "final_macro_f1": 0.5808785710996269,
+      "final_cumulative_epsilon": 1.9997040799085963,
+      "n_skipped_rounds": 13,
+      "action_histogram": {
+        "0.1": 42,
+        "0.5": 4,
+        "1.0": 4,
+        "2.0": 0,
+        "5.0": 0
+      },
+      "mean_epsilon_t": 0.204
+    },
+    {
+      "episode": 37,
+      "total_reward": -4670.151759972119,
+      "epsilon_greedy": 0.05,
+      "mean_loss": 1250.1531198120117,
+      "final_accuracy": 0.5267876944523651,
+      "final_macro_f1": 0.2650796233025867,
+      "final_cumulative_epsilon": 1.9999989422106388,
+      "n_skipped_rounds": 49,
+      "action_histogram": {
+        "0.1": 49,
+        "0.5": 0,
+        "1.0": 0,
+        "2.0": 1,
+        "5.0": 0
+      },
+      "mean_epsilon_t": 0.138
+    },
+    {
+      "episode": 38,
+      "total_reward": -3866.4765706681874,
+      "epsilon_greedy": 0.05,
+      "mean_loss": 1506.6584729003907,
+      "final_accuracy": 0.6469917308240661,
+      "final_macro_f1": 0.48797475544736574,
+      "final_cumulative_epsilon": 1.9969963464027496,
+      "n_skipped_rounds": 28,
+      "action_histogram": {
+        "0.1": 41,
+        "0.5": 5,
+        "1.0": 4,
+        "2.0": 0,
+        "5.0": 0
+      },
+      "mean_epsilon_t": 0.21200000000000002
+    },
+    {
+      "episode": 39,
+      "total_reward": -2168.6816842505464,
+      "epsilon_greedy": 0.05,
+      "mean_loss": 1438.5819085693358,
+      "final_accuracy": 0.6811456452175015,
+      "final_macro_f1": 0.5644232729195418,
+      "final_cumulative_epsilon": 1.9969203179524533,
+      "n_skipped_rounds": 15,
+      "action_histogram": {
+        "0.1": 44,
+        "0.5": 1,
+        "1.0": 5,
+        "2.0": 0,
+        "5.0": 0
+      },
+      "mean_epsilon_t": 0.198
+    },
+    {
+      "episode": 40,
+      "total_reward": -3738.605329024491,
+      "epsilon_greedy": 0.05,
+      "mean_loss": 1112.815779724121,
+      "final_accuracy": 0.6604885467160916,
+      "final_macro_f1": 0.5033334444518309,
+      "final_cumulative_epsilon": 1.997747613529164,
+      "n_skipped_rounds": 29,
+      "action_histogram": {
+        "0.1": 43,
+        "0.5": 2,
+        "1.0": 5,
+        "2.0": 0,
+        "5.0": 0
+      },
+      "mean_epsilon_t": 0.20600000000000002
+    }
+  ],
+  "epsilon_decay": 0.8985342644272754,
+  "train_wallclock_s": 3797.646413800001
+}

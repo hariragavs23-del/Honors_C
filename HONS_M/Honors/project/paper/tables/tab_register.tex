@@ -1,0 +1,33 @@
+\begin{table*}
+  \caption{Constant register, part 1 of 2: constants \textbf{decided} in this
+  work, meaning swept or otherwise justified by evidence reported here, with the
+  evidence named. Part 2 (Table~\ref{tab:register2}) lists the constants that
+  were inherited unexamined or fixed externally, and carries the risk scores.}
+  \label{tab:register}
+  \scriptsize
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular}{>{\raggedright\arraybackslash}p{0.150\textwidth}%
+                  >{\raggedright\arraybackslash}p{0.175\textwidth}%
+                  >{\raggedright\arraybackslash}p{0.545\textwidth}}
+    \toprule
+    Constant & Value & Basis: the evidence that decided it \\
+    \midrule
+\multicolumn{3}{l}{\itshape DECIDED} \\
+\texttt{Accounting method} & exact subsampled-Gaussian RDP, max over disjoint clients & Verified against 6 calibration round-trips and shown tighter than the q\textasciicircum{}2 alpha/(2 sigma\textasciicircum{}2) approximation (2.5x) and than summing over clients (1.8x). 48-check suite. \\
+\texttt{Aggregation rule} & dataset-size-weighted FedAvg & Verified equal to Eq. 2 and shown to differ from the unweighted mean on this partition (client sizes 1,500-22,200). \\
+\texttt{Clipping norm $C$} & unresolved in [2,8]; was 1.0, then 8.0 & Swept P2.5 ($C$ in 0.5--32, 3 seeds) and P3 A2 (extended to 128, validation-scored). P3 A3 found $C{=}4$ and $C{=}8$ not separable and no non-private optimum. Item B resolves it at 10 seeds. \\
+\texttt{Dead-class threshold} & per-class F1 $<$ 0.01 & Introduced in P2 after the NaN divergence detector failed to flag SGD $lr{=}2.0$ at $\epsilon_t{=}0.1$ (macro-F1 0.1646 with three classes at exactly 0). Any small threshold works; the observed values are [\dots] \\
+\texttt{Dropout} & disabled (p=0.3/0.2 in the module, zeroed) & Disabled for bitwise reproducibility and to keep the noise the single controlled variable between NoDP and DP rows. Verified bitwise reproduction under a fixed seed. \\
+\texttt{Leakage-probe threshold} & balanced accuracy $\geq$ 0.99 & Balanced accuracy rather than accuracy: the first version thresholded raw accuracy at 0.99 and produced 23 false positives, all MITM one-vs-rest at 0.50 balanced accuracy. The artifact being screened for [\dots] \\
+\texttt{Local steps/round x rounds} & 20 x 50 (1,000 steps) & Swept P2 stage B over 4 budgets (1k/5k/5k/10k) with the round/local-step split separated. 1,000 chosen on the privacy-regime argument (cumulative eps 5.97 vs 12.53); the earlier hypothesis-preservation [\dots] \\
+\texttt{Multiple-comparison correction} & Holm-Bonferroni & Chosen over Bonferroni (uniformly more powerful at the same familywise rate) and over Benjamini-Hochberg (we want familywise control on a small set of headline claims). \\
+\texttt{Optimizer / learning rate} & Adam, $lr{=}10^{-2}$, momentum 0 & Swept P2 stage A (8 configs), grids closed in P2b/P2c (Adam $10^{-3}$--$10^{-1}$, SGD 0.01--8.0), re-ranked on the validation shard in P3 A2, which agreed. Interior optimum in both families. \\
+\texttt{Per-example clipping backend} & ghost (closed form) & Verified equal to the vmap reference to $4{\times}10^{-8}$ across four (B,$C$) settings while $\sim$13x faster; chunk-size invariant. \\
+\texttt{Probe set size} & 800 per class (3,970 total) & Stratified so MITM (970 in the pool) is represented; large enough that a 10\% decile has $\sim$400 members. \\
+\texttt{RDP order grid} & 1.01--1.09, 1.1--1.9, 2--63, 64--4096 & Truncating at alpha$\leq$64 produced a spurious eps$\geq$0.18 floor (P2 validation item 3); widened and verified. \\
+\texttt{RandomForest size} & 100 trees, no depth cap & P1 compared 20 trees/depth 20 (the retired pipeline's setting) against 100/uncapped on full data; 100 won (0.9347 vs 0.9302). \\
+\texttt{SGD momentum} & 0.9 (secondary arm) & Swept in P2 stage A at m in {0.0, 0.9} crossed with 4 learning rates; 0.9 won at every lr. \\
+\texttt{Validation shard fraction} & 0.15, per-client stratified & 15\% rather than 10\% because MITM is 0.77\% of the pool: 10\% leaves $\sim$97 MITM validation rows. Partition preserved exactly. \\
+    \bottomrule
+  \end{tabular}
+\end{table*}

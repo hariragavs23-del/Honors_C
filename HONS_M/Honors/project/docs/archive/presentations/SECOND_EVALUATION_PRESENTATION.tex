@@ -1,0 +1,557 @@
+% Linnaeus University Beamer Presentation Template
+% Second Honors Evaluation Presentation
+% Privacy-Preserving Federated Learning for IIoT Threat Intelligence Sharing
+
+\documentclass[aspectratio=169]{beamer}
+
+% Linnaeus University Theme
+\usetheme{Madrid}
+\usecolortheme{default}
+
+% Colors - Linnaeus University Brand Colors
+\definecolor{lnublue}{RGB}{0, 47, 95}
+\definecolor{lnugreen}{RGB}{119, 185, 0}
+\definecolor{lnugray}{RGB}{128, 128, 128}
+
+\setbeamercolor{structure}{fg=lnublue}
+\setbeamercolor{palette primary}{bg=lnublue,fg=white}
+\setbeamercolor{palette secondary}{bg=lnugreen,fg=white}
+\setbeamercolor{palette tertiary}{bg=lnublue,fg=white}
+\setbeamercolor{palette quaternary}{bg=lnugreen,fg=white}
+\setbeamercolor{titlelike}{parent=palette primary}
+\setbeamercolor{block title}{bg=lnublue,fg=white}
+\setbeamercolor{block body}{bg=lnublue!10,fg=black}
+\setbeamercolor{frametitle}{bg=lnublue,fg=white}
+
+% Packages
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{shapes,arrows,positioning,calc}
+\usepackage{hyperref}
+
+% Footer configuration
+\setbeamertemplate{footline}{
+  \leavevmode%
+  \hbox{%
+  \begin{beamercolorbox}[wd=.333333\paperwidth,ht=2.25ex,dp=1ex,center]{author in head/foot}%
+    \usebeamerfont{author in head/foot}\insertshortauthor
+  \end{beamercolorbox}%
+  \begin{beamercolorbox}[wd=.333333\paperwidth,ht=2.25ex,dp=1ex,center]{title in head/foot}%
+    \usebeamerfont{title in head/foot}\insertshorttitle
+  \end{beamercolorbox}%
+  \begin{beamercolorbox}[wd=.333333\paperwidth,ht=2.25ex,dp=1ex,right]{date in head/foot}%
+    \usebeamerfont{date in head/foot}\insertshortdate{}\hspace*{2em}
+    \insertframenumber{} / \inserttotalframenumber\hspace*{2ex} 
+  \end{beamercolorbox}}%
+  \vskip0pt%
+}
+
+% Remove navigation symbols
+\setbeamertemplate{navigation symbols}{}
+
+% Title page information
+\title[FL for IIoT Security]{Privacy-Preserving Federated Learning for \\ IIoT Threat Intelligence Sharing}
+\subtitle{Second Honors Evaluation (2/8)}
+\author[E. Mano Ranjan]{Elumalai Mano Ranjan \\ \small{UG3 - Electronics and Communication Engineering}}
+\institute[IIIT Sri City]{
+    Indian Institute of Information Technology, Sri City \\
+    \vspace{0.3cm}
+    \textbf{Project Code:} H27RK01 \\
+    \textbf{Supervised by:} Dr. Rajeev Kumar \\
+    Assistant Professor, ECE \& IEEE Member
+}
+\date{December 8, 2025}
+
+% Custom commands
+\newcommand{\redalert}[1]{\textcolor{red}{#1}}
+\newcommand{\greencheck}[1]{\textcolor{lnugreen}{#1}}
+\newcommand{\blueemph}[1]{\textcolor{lnublue}{\textbf{#1}}}
+
+\begin{document}
+
+% ============================================================
+% SLIDE 1: Title Slide
+% ============================================================
+\begin{frame}
+\titlepage
+\end{frame}
+
+% ============================================================
+% SLIDE 2: Outline
+% ============================================================
+\begin{frame}{Outline}
+\textbf{Today's Focus (Evaluation 2/8)}
+
+\begin{enumerate}
+    \item[\checkmark] Recap: Evaluation \#1 Progress
+    \item[📚] Literature Review Extension (4 New Papers)
+    \item[🎯] Refined Problem Statement
+    \item[📊] Dataset Collection (Edge-IIoTset)
+    \item[🏗] Initial Architecture Design
+    \item[📅] Next Milestone (Evaluation \#3)
+\end{enumerate}
+
+\end{frame}
+
+% ============================================================
+% SLIDE 3: Progress Since First Evaluation
+% ============================================================
+\begin{frame}{Progress Since First Evaluation}
+
+\begin{block}{\greencheck{✓} Evaluation \#1 Completed (Oct-Nov 2025)}
+\textbf{Literature Foundation:}
+\begin{itemize}
+    \item[\greencheck{✓}] Studied Kreimel et al. (2017) - Anomaly detection in CPS
+    \item[\greencheck{✓}] Analyzed Awaisi et al. (2024) - Industrial AIoT survey
+    \item[\greencheck{✓}] Identified gap: Need for \blueemph{decentralized + privacy-preserving} threat detection
+\end{itemize}
+
+\textbf{Key Understanding:}
+\begin{itemize}
+    \item IIoT security differs from consumer IoT
+    \item Centralized learning has privacy risks
+    \item Hybrid detection approach needed
+\end{itemize}
+\end{block}
+
+\end{frame}
+
+% ============================================================
+\begin{frame}{Progress Since First Evaluation (cont.)}
+
+\begin{block}{🎯 Evaluation \#2 Objectives (Nov-Dec 2025)}
+\begin{enumerate}
+    \item \textbf{Expand literature} → Understand federated learning \& privacy
+    \item \textbf{Collect dataset} → Get real IIoT attack data
+    \item \textbf{Design architecture} → Plan system components
+    \item \textbf{Define scope} → Clarify what we'll build
+\end{enumerate}
+
+\vspace{0.3cm}
+\centering
+\Large{\greencheck{\textbf{Status: ✓ All objectives achieved!}}}
+\end{block}
+
+\end{frame}
+
+% ============================================================
+% SLIDE 4: Extended Literature Review
+% ============================================================
+\begin{frame}{Extended Literature Review}
+\framesubtitle{Four Key Papers Added}
+
+\begin{block}{1️⃣ McMahan et al. (2017) - Federated Learning}
+\textit{"Communication-Efficient Learning from Decentralized Data"} - Google, AISTATS
+
+\textbf{Key Learning:}
+\begin{itemize}
+    \item \blueemph{FedAvg algorithm} - trains models without centralizing data
+    \item Applicable when organizations can't share raw data
+    \item Foundation for our decentralized approach
+\end{itemize}
+\end{block}
+
+\begin{block}{2️⃣ Dwork \& Roth (2014) - Differential Privacy}
+\textit{"Algorithmic Foundations of Differential Privacy"} - ACM (8500+ citations)
+
+\textbf{Key Learning:}
+\begin{itemize}
+    \item \blueemph{ε-differential privacy} - mathematical privacy guarantee
+    \item Add noise to shared information to protect secrets
+    \item Will use to protect model updates in our system
+\end{itemize}
+\end{block}
+
+\end{frame}
+
+% ============================================================
+\begin{frame}{Extended Literature Review (cont.)}
+
+\begin{block}{3️⃣ Zhao et al. (2023) - Adaptive Privacy ⭐}
+\textit{"Adaptive Differential Privacy in Federated Learning"} - ACM SIGKDD
+
+\textbf{Key Innovation:}
+\begin{itemize}
+    \item \blueemph{RL-based privacy allocation} - saves 30-40\% privacy budget
+    \item Dynamic approach vs. static privacy levels
+    \item \redalert{\textbf{This inspired our core innovation!}}
+\end{itemize}
+\end{block}
+
+\begin{block}{4️⃣ Li et al. (2022) - IIoT Federated Learning}
+\textit{"Privacy-Preserving FL for Industrial IoT"} - IEEE Trans. Industrial Informatics
+
+\textbf{Key Findings:}
+\begin{itemize}
+    \item Used \blueemph{Edge-IIoTset} (same dataset we'll use!)
+    \item 10 federated clients, 96.8\% accuracy
+    \item Validates our approach is feasible
+\end{itemize}
+\end{block}
+
+\end{frame}
+
+% ============================================================
+% SLIDE 5: Key Insights & Our Innovation
+% ============================================================
+\begin{frame}{Key Insights \& Our Innovation}
+
+\begin{columns}[T]
+\column{0.5\textwidth}
+\begin{block}{\greencheck{✓} Feasibility Confirmed}
+\begin{enumerate}
+    \item \textbf{Federated Learning} works for IIoT \\
+    (Li et al. - 96.8\% accuracy)
+    \item \textbf{Differential Privacy} provides mathematical guarantees \\
+    (Dwork \& Roth)
+    \item \textbf{RL adaptation} improves efficiency \\
+    (Zhao et al. - 30-40\% savings)
+\end{enumerate}
+\end{block}
+
+\column{0.5\textwidth}
+\begin{block}{🔍 Research Gap Identified}
+\textbf{No existing work combines all three:}
+\begin{itemize}
+    \item Federated Learning (decentralization)
+    \item Differential Privacy (protection)
+    \item Reinforcement Learning (adaptation)
+    \item \redalert{Specifically for IIoT threat detection}
+\end{itemize}
+\end{block}
+\end{columns}
+
+\vspace{0.3cm}
+
+\begin{alertblock}{💡 Our Innovation}
+\centering
+\Large{\textbf{Use RL to dynamically adjust privacy levels during federated learning based on threat conditions}}
+\end{alertblock}
+
+\end{frame}
+
+% ============================================================
+% SLIDE 6: Problem Statement
+% ============================================================
+\begin{frame}{Problem Statement}
+
+\begin{block}{🎯 Research Question}
+\centering
+\large{\textit{"How can industrial organizations share threat intelligence without exposing sensitive data, and how can we make privacy protection more efficient?"}}
+\end{block}
+
+\vspace{0.3cm}
+
+\begin{columns}[T]
+\column{0.33\textwidth}
+\begin{block}{1. Decentralized Learning}
+\begin{itemize}
+    \item Organizations train locally
+    \item Data stays private
+    \item Share only patterns
+\end{itemize}
+\end{block}
+
+\column{0.33\textwidth}
+\begin{block}{2. Privacy Protection}
+\begin{itemize}
+    \item Differential privacy
+    \item Secure aggregation
+    \item Mathematical guarantees
+\end{itemize}
+\end{block}
+
+\column{0.33\textwidth}
+\begin{alertblock}{3. Adaptive Efficiency ⭐}
+\begin{itemize}
+    \item RL adjusts privacy
+    \item Save budget
+    \item \textbf{Our Innovation}
+\end{itemize}
+\end{alertblock}
+\end{columns}
+
+\vspace{0.3cm}
+\centering
+\textbf{Target:} Achieve >95\% accuracy with 30-40\% less privacy budget than static methods
+
+\end{frame}
+
+% ============================================================
+% SLIDE 7: Dataset Collection
+% ============================================================
+\begin{frame}{Dataset Collection}
+
+\begin{block}{📊 Edge-IIoTset Dataset}
+\textbf{Source:} UNSW Canberra (IEEE Access 2022) \\
+\textbf{Size:} 1,178,930 real industrial network traffic records \\
+\textbf{Features:} 127 attributes (IP addresses, ports, protocols, packet statistics)
+\end{block}
+
+\vspace{0.2cm}
+
+\begin{table}
+\centering
+\caption{Attack Categories (5 Classes)}
+\begin{tabular}{lll}
+\toprule
+\textbf{Attack Type} & \textbf{Description} & \textbf{Samples} \\
+\midrule
+Normal & Legitimate operations & 745,621 \\
+DDoS & Denial of Service & 189,067 \\
+MITM & Man-in-the-Middle & 98,234 \\
+Malware & Backdoor/ransomware & 87,456 \\
+Recon & Port scanning & 58,552 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\end{frame}
+
+% ============================================================
+\begin{frame}{Dataset Collection (cont.)}
+
+\begin{block}{\greencheck{✓} Data Preparation Completed}
+\begin{enumerate}
+    \item[\greencheck{✓}] Downloaded full dataset (1.2M samples)
+    \item[\greencheck{✓}] Preprocessed features (normalized, encoded)
+    \item[\greencheck{✓}] Split into 10 non-IID partitions (simulates different organizations)
+    \item[\greencheck{✓}] Train/test split (80/20) for each client
+\end{enumerate}
+\end{block}
+
+\vspace{0.5cm}
+\centering
+\Large{\greencheck{\textbf{Status: Dataset ready for training!}}}
+
+\end{frame}
+
+% ============================================================
+% SLIDE 8: Initial Architecture Design
+% ============================================================
+\begin{frame}{Initial Architecture Design}
+\framesubtitle{System Components (High-Level)}
+
+\begin{center}
+\begin{tikzpicture}[
+    node distance=1.2cm,
+    box/.style={rectangle, draw, fill=lnublue!20, text width=6cm, align=center, rounded corners, minimum height=1cm},
+    arrow/.style={->, >=stealth, thick, color=lnublue}
+]
+
+% Clients
+\node[box] (clients) {
+    \textbf{10 Industrial Organizations} \\
+    \small{(Clients - train locally on own data)}
+};
+
+% Steps
+\node[below=0.5cm of clients, text width=6cm, align=left] (steps) {
+    \small{
+    ① Local training \\
+    ② Add privacy noise (DP) \\
+    ③ Encrypt updates
+    }
+};
+
+% Server
+\node[box, below=1cm of steps] (server) {
+    \textbf{Federated Server} \\
+    \small{• Aggregates encrypted model updates} \\
+    \small{• Combines knowledge from all clients}
+};
+
+% RL Agent
+\node[box, fill=lnugreen!20, below=1cm of server] (rl) {
+    \textbf{RL Agent (Our Innovation)} \\
+    \small{• Observes: accuracy, privacy left} \\
+    \small{• Decides: privacy level for next round} \\
+    \small{• Goal: maximize accuracy, save privacy}
+};
+
+% Arrows
+\draw[arrow] (clients) -- (steps);
+\draw[arrow] (steps) -- (server);
+\draw[arrow] (server) -- node[right, text width=3cm] {\tiny{System state (accuracy, threats)}} (rl);
+
+\end{tikzpicture}
+\end{center}
+
+\end{frame}
+
+% ============================================================
+\begin{frame}{Initial Architecture Design (cont.)}
+
+\begin{block}{🔑 Key Design Decisions}
+\begin{itemize}
+    \item \textbf{Models:} Random Forest (threat classifier) + Autoencoder (anomaly detector)
+    \item \textbf{Privacy:} Differential Privacy ($\varepsilon$ parameter) + Secure Aggregation (encryption)
+    \item \textbf{Adaptation:} DQN agent selects $\varepsilon \in \{0.1, 0.5, 1.0, 2.0, 5.0\}$ each round
+    \item \textbf{Clients:} 10 federated clients with non-IID data
+\end{itemize}
+\end{block}
+
+\vspace{0.5cm}
+\centering
+\textbf{Next Step:} Implement and test each component
+
+\end{frame}
+
+% ============================================================
+% SLIDE 9: Progress Summary & Next Steps
+% ============================================================
+\begin{frame}{Progress Summary \& Next Steps}
+
+\begin{block}{\greencheck{✓} Evaluation \#2 Completed}
+\textbf{What We Achieved:}
+\begin{enumerate}
+    \item[\greencheck{✓}] \textbf{Expanded knowledge} - Read 4 key papers on FL, DP, and RL
+    \item[\greencheck{✓}] \textbf{Collected dataset} - Edge-IIoTset (1.2M samples, preprocessed)
+    \item[\greencheck{✓}] \textbf{Designed architecture} - Complete system blueprint ready
+    \item[\greencheck{✓}] \textbf{Identified innovation} - RL-based adaptive privacy (30-40\% savings expected)
+\end{enumerate}
+
+\vspace{0.3cm}
+\textbf{Current Status:}
+\begin{itemize}
+    \item Theory and planning phase \greencheck{✓ COMPLETE}
+    \item Ready to start implementation phase
+\end{itemize}
+\end{block}
+
+\end{frame}
+
+% ============================================================
+\begin{frame}{Progress Summary \& Next Steps (cont.)}
+
+\begin{block}{🎯 Plan for Evaluation \#3 (Next Phase)}
+\textbf{Timeline:} 6-8 weeks
+
+\textbf{Objectives:}
+\begin{enumerate}
+    \item Implement basic federated learning system (without RL)
+    \item Test with static differential privacy
+    \item Collect baseline results
+\end{enumerate}
+
+\textbf{Deliverables for Eval \#3:}
+\begin{itemize}
+    \item Working federated system demo
+    \item Baseline accuracy results
+    \item Initial privacy analysis
+\end{itemize}
+
+\vspace{0.2cm}
+\textit{\textbf{Note:} Full RL integration will be shown in later evaluations (4-5)}
+\end{block}
+
+\end{frame}
+
+% ============================================================
+\begin{frame}{Overall Project Timeline (8 Evaluations)}
+
+\begin{table}
+\centering
+\small
+\begin{tabular}{clll}
+\toprule
+\textbf{Eval} & \textbf{Phase} & \textbf{Status} & \textbf{Deliverable} \\
+\midrule
+\textbf{1} & Literature foundation & \greencheck{✓ Done} & 2 papers reviewed \\
+\textbf{2} & Extended research \& data & \greencheck{✓ Done} & 4 papers + dataset \\
+\textbf{3} & Basic FL implementation & 🔄 Next & Working system \\
+\textbf{4} & Static DP testing & ⏳ Future & Baseline results \\
+\textbf{5} & RL agent development & ⏳ Future & DQN agent \\
+\textbf{6} & Integration \& tuning & ⏳ Future & Adaptive system \\
+\textbf{7} & Full evaluation & ⏳ Future & Final results \\
+\textbf{8} & Documentation \& paper & ⏳ Future & IEEE submission \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\end{frame}
+
+% ============================================================
+% SLIDE 10: References & Thank You
+% ============================================================
+\begin{frame}{References}
+\framesubtitle{Key Papers Reviewed}
+
+\begin{block}{Evaluation \#1:}
+\begin{enumerate}
+    \item Kreimel et al. (2017) - Anomaly detection in CPS
+    \item Awaisi et al. (2024) - Industrial AIoT survey
+\end{enumerate}
+\end{block}
+
+\begin{block}{Evaluation \#2 (New):}
+\begin{enumerate}
+    \setcounter{enumi}{2}
+    \item \textbf{McMahan et al. (2017)} - Federated Learning (AISTATS)
+    \item \textbf{Dwork \& Roth (2014)} - Differential Privacy (ACM)
+    \item \textbf{Zhao et al. (2023)} - Adaptive Privacy via RL (SIGKDD) ⭐
+    \item \textbf{Li et al. (2022)} - IIoT Federated Learning (IEEE)
+\end{enumerate}
+\end{block}
+
+\begin{block}{Dataset:}
+\begin{enumerate}
+    \setcounter{enumi}{6}
+    \item Edge-IIoTset (Ferrag et al., 2022) - IEEE Access
+\end{enumerate}
+\end{block}
+
+\end{frame}
+
+% ============================================================
+% Final Slide: Thank You
+% ============================================================
+\begin{frame}[plain]
+\begin{center}
+\Huge{\textcolor{lnublue}{\textbf{Thank You!}}}
+
+\vspace{1cm}
+
+\Large{\textbf{Questions \& Discussion}}
+
+\vspace{1.5cm}
+
+\begin{columns}
+\column{0.5\textwidth}
+\textbf{Presenter:} \\
+Elumalai Mano Ranjan \\
+\textbf{Project Code:} H27RK01 \\
+IIIT Sri City
+
+\column{0.5\textwidth}
+\textbf{Supervised by:} \\
+Dr. Rajeev Kumar \\
+Assistant Professor, ECE \\
+IIIT Sri City
+\end{columns}
+
+\vspace{1cm}
+
+\begin{tikzpicture}
+\node[draw, rectangle, fill=lnugreen!20, rounded corners, minimum width=10cm, minimum height=1.5cm] {
+    \begin{tabular}{l}
+    \textbf{Progress:} 2/8 evaluations complete \\
+    \textbf{Status:} Dataset ready, architecture designed \\
+    \textbf{Next:} Implement basic federated system \\
+    \textbf{Target:} B.Tech (Hons.) degree via publication
+    \end{tabular}
+};
+\end{tikzpicture}
+
+\end{center}
+\end{frame}
+
+\end{document}

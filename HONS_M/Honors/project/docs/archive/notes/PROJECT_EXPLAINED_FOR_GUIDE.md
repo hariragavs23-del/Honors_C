@@ -1,0 +1,108 @@
+# Project Explained — Story & Technical Overview
+
+Purpose
+- **Goal**: Give your guide a clear, approachable storytelling explanation of the project and a concise technical reference that they can use to assess, reproduce, and provide feedback.
+- **Audience**: thesis supervisor / guide, examiners, and team members who need both the "big picture" and detailed follow-up pointers.
+
+**Storytelling**: Why this project exists
+- **Context**: Industrial Internet-of-Things (IIoT) networks are increasingly deployed in critical infrastructure and industrial environments. Devices are often resource-constrained, widely distributed, and produce streams of network telemetry that may contain novel or evolving cyberattacks.
+- **Motivation**: Centralized training of intrusion detectors is often infeasible or undesirable due to privacy, bandwidth, and regulatory constraints. Federated Learning (FL) lets devices collaboratively train models without sharing raw data, but it introduces new privacy and utility trade-offs.
+- **Core Idea (in plain terms)**: We design an adaptive privacy-aware federated learning system where a reinforcement learning (RL) agent dynamically chooses the per-round privacy parameter (noise level / epsilon) to balance privacy and detection performance. Think of the RL agent as a traffic cop that adjusts how "noisy" each client's contribution is, aiming to keep the detector accurate while limiting privacy leakage.
+- **Narrative arc**:
+  - Start: Identify the real-world problem (IIoT devices and privacy constraints).
+  - Build: Combine a lightweight anomaly detector (autoencoder/classifier hybrid) with a federated training orchestration (FedAvg-like aggregation).
+  - Add privacy: Use Gaussian mechanism + Rényi DP accountant to quantify privacy over rounds.
+  - Add control: Train a DQN agent to choose privacy levels per round based on recent utility and privacy signals.
+  - Validate: Run multi-seed experiments on Edge-IIoTset and cross-check on CICIDS-2017; show improvements vs. static baselines and report privacy-utility tradeoffs.
+- **Why it matters**: Provides a practical mechanism for on-device privacy control that adapts to changing learning dynamics — useful for practitioners who must trade utility for regulatory or contractual privacy limits.
+
+**Technical Overview**
+
+**High-level system architecture**
+- **Clients (edge devices)**: Locally train a compact model on their private IIoT telemetry and upload model updates (gradients or weights) to the server.
+- **Server**: Aggregates client updates (FedAvg) and broadcasts the global model.
+- **Privacy layer**: Each client's update is clipped and perturbed with Gaussian noise. The system uses an RDP accountant to compute cumulative ε (epsilon) for a target δ.
+- **Policy controller (DQN)**: The RL agent observes aggregate signals (e.g., recent validation utility, measured noise level, privacy budget spent so far) and selects discrete actions corresponding to candidate per-round noise magnitudes (or equivalently target ε values). The reward balances detection accuracy and remaining privacy budget.
+
+**Datasets**
+- **Edge-IIoTset**: Primary dataset used for federated experiments and the main results. Partitions were constructed to simulate non-IID client distributions using a Dirichlet split.
+- **CICIDS-2017**: Used as independent cross-dataset validation to demonstrate generalization of learned detectors and stability of adaptive privacy policy.
+
+**Models**
+- **Local model**: Lightweight autoencoder-based anomaly detector with a downstream classifier (see `models/autoencoder.py` and `models/threat_detector.py`). Designed to be small to reflect realistic IIoT compute limits.
+- **Server aggregation**: FedAvg-style weighted averaging implemented in `federated/aggregation.py`.
+
+**Privacy accounting**
+- **Mechanism**: Gaussian mechanism applied after clipping updates.
+- **Accounting**: Rényi Differential Privacy (RDP) accountant implemented in `privacy/privacy_accountant.py`. Final ε is reported for δ = 1e-5 (see experiment config `config/config.yaml`).
+
+**Reinforcement controller**
+- **Agent**: DQN implemented in `reinforcement/agent.py` and trained via `reinforcement/train_rl.py` / `reinforcement/train_multi_run.py`.
+- **State**: Includes recent validation metric(s), privacy budget remaining, and optionally gradient norms.
+- **Actions**: Discrete set of candidate noise levels (mapped to per-round ε choices).
+- **Reward**: Composite reward balancing immediate detection utility (e.g., macro-F1 on a small held-out validation set) and penalties for privacy spent.
+
+**Experimental protocol**
+- Multi-seed runs (5 seeds) to obtain mean/std estimates.
+- Held-out test set evaluation fixed across seeds.
+- Compared methods: NoDP (no privacy noise), Static DP baselines (fixed ε values), and DQN Adaptive policy.
+- Key metrics: accuracy, macro-F1, weighted-F1, average reward, and cumulative RDP ε.
+- Figures and tables are generated by `generate_publication_plots.py` and stored in `results/figures/` and `results/tables/`.
+
+**Key outcomes (authoritative results extracted from repo)**
+- Adaptive DQN (multi-seed mean): accuracy ≈ 0.9227, macro-F1 ≈ 0.8445, cumulative RDP ε ≈ 28.71 (δ=1e-5). Standard deviations are small (see `results/tables/*.csv`).
+- Static baselines and ε-sensitivity experiments are stored in `results/tables/` and summarized in the manuscript.
+- Cross-dataset checks on CICIDS-2017 show comparable robustness; numbers referenced in `results/tables/cicids_multirun_results.csv`.
+
+**Codebase map (quick reference)**
+- `main.py`: High-level orchestration.
+- `config/config.yaml` and `config/experiment_config.py`: Experiment settings and hyperparameters.
+- `federated/`: Aggregation and server/client wrappers (`server.py`, `client.py`, `aggregation.py`).
+- `reinforcement/`: RL agent, environment, and training loops (`agent.py`, `environment.py`, `train_rl.py`, `train_multi_run.py`).
+- `privacy/`: `differential_privacy.py`, `privacy_accountant.py`, `secure_aggregation.py`.
+- `models/`: `autoencoder.py`, `threat_detector.py`, `local_model.py`.
+- `data/`: Loaders and preprocessing for Edge-IIoTset and CICIDS (`load_dataset.py`, `cicids_loader.py`, `preprocess.py`).
+- `experiments/`: Scripts used to run reproducible experiments (`run_federated_rl.py`, `run_baseline.py`, `run_scalability_20clients.py`).
+- `generate_publication_plots.py`: Figures and tables generation from `results/`.
+- `IEEE_Access_Paper_Final.tex`: LaTeX manuscript.
+
+**Reproducibility & quick run**
+Prereqs: Python environment, packages in `requirements.txt`, access to datasets (Edge-IIoTset in `Edge-IIoTset dataset/` and CICIDS files).
+
+PowerShell quick commands to run a baseline (example):
+```powershell
+# Create venv and install deps
+python -m venv .venv ; .\.venv\Scripts\Activate.ps1 ; python -m pip install -r requirements.txt
+
+# Run a reproducible federated RL multi-seed experiment
+python experiments/run_federated_rl.py --config config/config.yaml --seeds 0 1 2 3 4
+
+# Generate publication plots
+python generate_publication_plots.py
+```
+
+**Where to find key outputs**
+- Figures: `results/figures/`
+- Tables / numeric CSVs: `results/tables/`
+- Full logs: `logs/rl_training/`
+- Final manuscript PDF: `IEEE_Access_Paper_Final.pdf`
+
+**Suggested talking points for a 5–10 minute meeting with your guide**
+- Start with the problem and motivation: distributed IIoT data, privacy constraints, the need for adaptive privacy.
+- Explain the proposed solution at a high-level (FL + RL controller + DP accountant).
+- Show one clean figure (privacy-utility tradeoff) and the cross-dataset validation table.
+- Summarize quantitative gains and the trade-offs (reference the exact macro-F1 and ε values).
+- State reproducibility: where to find scripts and how to run them.
+
+**Next steps & open questions**
+- Camera-ready polish and figure/table formatting for submission.
+- Formal ablation study for reward shaping and alternative RL architectures.
+- Deploy a small prototype with live streaming data to validate controller responsiveness in real time.
+
+---
+
+If you want, I can now:
+- Produce a short 1-page slide for your guide summarizing the project (talking points + 1 figure), or
+- Run a quick script to regenerate the single plot you want to show during the meeting.
+
+Which would you like next?

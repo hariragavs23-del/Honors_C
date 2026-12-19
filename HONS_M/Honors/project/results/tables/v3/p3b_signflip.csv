@@ -1,0 +1,18 @@
+family,level,comparison,direction_expected,n,mean_diff,cohen_dz,n_pos,wilcoxon_p,p_holm,separable
+sign_reversal,NoDP,C=64 vs C=1,larger C helps,12,0.0556155,4.2092,12,0.000488281,0.00439453,True
+sign_reversal,NoDP,C=64 vs C=8,larger C helps,12,0.0294564,1.85652,12,0.000488281,0.00439453,True
+sign_reversal,NoDP,C=128 vs C=8,larger C helps,12,0.0246766,1.10414,10,0.00341797,0.00439453,True
+sign_reversal,eps_t=0.1,C=64 vs C=8,larger C harms,12,-0.0442173,-1.56441,0,0.000488281,0.00439453,True
+sign_reversal,eps_t=0.1,C=128 vs C=8,larger C harms,12,-0.0911619,-2.52767,0,0.000488281,0.00439453,True
+sign_reversal,eps_t=0.5,C=64 vs C=8,larger C harms,12,-0.0564872,-2.66067,0,0.000488281,0.00439453,True
+sign_reversal,eps_t=0.5,C=128 vs C=8,larger C harms,12,-0.0757205,-3.7966,0,0.000488281,0.00439453,True
+sign_reversal,eps_t=1.0,C=64 vs C=8,larger C harms,12,-0.0690487,-7.82279,0,0.000488281,0.00439453,True
+sign_reversal,eps_t=1.0,C=128 vs C=8,larger C harms,12,-0.0864454,-8.67483,0,0.000488281,0.00439453,True
+paper_wide,NoDP,C=64 vs C=1,tuning helps,12,0.0556155,4.2092,12,0.000488281,nan,
+paper_wide,eps_t=0.1,C=8 vs C=1,tuning helps,12,0.0214353,1.05972,11,0.00683594,nan,
+paper_wide,eps_t=0.5,C=8 vs C=1,tuning helps,12,0.012599,0.874681,9,0.012207,nan,
+paper_wide,eps_t=1.0,C=8 vs C=1,tuning helps,12,0.0177385,1.13259,10,0.00341797,nan,
+paper_wide,NoDP,MITM: C=64 vs C=1,tuning helps MITM,12,0.00891235,0.8874,9,0.00976562,nan,
+paper_wide,eps_t=0.1,MITM: C=16 vs C=1,tuning helps MITM,12,0.137284,1.08219,9,0.00976562,nan,
+paper_wide,eps_t=0.5,MITM: C=16 vs C=1,tuning helps MITM,12,0.00772314,0.161993,7,0.577148,nan,
+paper_wide,eps_t=1.0,MITM: C=16 vs C=1,tuning helps MITM,12,0.0177931,0.625135,10,0.0341797,nan,

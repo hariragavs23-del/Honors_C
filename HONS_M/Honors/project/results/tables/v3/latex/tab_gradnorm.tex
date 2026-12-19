@@ -1,0 +1,30 @@
+\begin{table}[t]
+\caption{Per-example gradient-norm distribution (Adam $lr{=}10^{-2}$, NoDP, 3
+seeds, all 10 clients). The distribution is heavy-tailed: the median is two
+orders of magnitude below the mean. Clipping at $C{=}1$ splits the population---
+the median falls while the mean rises---whereas the unclipped run does not split.}
+\label{tab:gradnorm}
+\small
+\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{lccccc c}
+\toprule
+Round & median & mean & p90 & p99 & max & $>\!1$ \\
+\midrule
+\multicolumn{7}{l}{\emph{clipped, $C{=}1$}} \\
+\quad 1 & 1.5550 & 8.898 & 28.60 & 80.89 & 854 & 57.7\% \\
+\quad 5 & 0.2076 & 4.994 & 17.75 & 39.96 & 2080 & 39.0\% \\
+\quad 10 & 0.1472 & 5.332 & 19.26 & 43.68 & 1728 & 35.5\% \\
+\quad 25 & 0.0991 & 6.614 & 24.88 & 60.23 & 2437 & 33.2\% \\
+\quad 40 & 0.0810 & 7.083 & 27.08 & 66.54 & 5614 & 32.1\% \\
+\quad 50 & 0.0770 & 7.203 & 27.39 & 71.13 & 4441 & 31.9\% \\
+\midrule
+\multicolumn{7}{l}{\emph{unclipped}} \\
+\quad 1 & 2.7456 & 3.889 & 8.66 & 18.25 & 333 & 79.1\% \\
+\quad 5 & 2.0903 & 3.255 & 8.13 & 17.21 & 815 & 63.4\% \\
+\quad 10 & 1.6504 & 3.198 & 8.63 & 17.98 & 981 & 58.2\% \\
+\quad 25 & 1.3226 & 3.598 & 10.05 & 25.77 & 1222 & 53.7\% \\
+\quad 40 & 1.0791 & 3.931 & 10.88 & 33.67 & 4809 & 50.9\% \\
+\quad 50 & 0.8277 & 4.016 & 10.99 & 39.28 & 1311 & 48.0\% \\
+\bottomrule
+\end{tabular}
+\end{table}

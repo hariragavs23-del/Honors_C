@@ -1,0 +1,347 @@
+
+==============================================================================
+STAGE 2.6 - DP MECHANISM HEAD-TO-HEAD (seed 42, full scale)
+==============================================================================
+mechanisms : ['per_step_dpsgd', 'client_level_dpfedavg']
+epsilons   : [1.0, 9.68]
+n_rounds   : 50   n_epochs/round: 5
+batch=128 lr=0.001 C=1.0 delta=1e-05
+partition  : Dirichlet(alpha=0.5, seed=42)
+calibration: ON for both mechanisms (equal privacy budget)
+C:\Users\raven\AppData\Local\Programs\Python\Python311\Lib\site-packages\sklearn\base.py:525: InconsistentVersionWarning: Trying to unpickle estimator LabelEncoder from version 1.8.0 when using version 1.9.0. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:
+https://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations
+  warnings.warn(
+
+pool=(126237, 42) test=(31563, 42)
+per-client sizes: [13573, 12879, 16845, 22200, 3968, 12086, 11969, 1500, 14817, 16400]
+
+==============================================================================
+PRE-FLIGHT: calibrated sigma per mechanism per epsilon
+==============================================================================
+model parameter count d = 52485, sqrt(d) = 229.1
+per-step noise events/round   = 4955
+client-level noise events/rd  = 10
+
+   eps | mechanism              | noise_mult z |  1-rd eps | 50-rd eps
+   1.0 | per_step_dpsgd         |       4.9230 |    1.0001 |     7.767
+   1.0 | client_level_dpfedavg  |      15.9539 |    1.0000 |     7.767
+  9.68 | per_step_dpsgd         |       0.5710 |    9.6792 |   132.555
+  9.68 | client_level_dpfedavg  |       1.8501 |    9.6807 |   132.582
+
+==============================================================================
+RUN  mechanism=per_step_dpsgd  epsilon=1.0  seed=42
+==============================================================================
+2026-08-27 20:12:55,190 INFO stage2_6: ========================================================================
+2026-08-27 20:12:55,190 INFO stage2_6: run_seed_config: seed=42 config=Static-1.0 use_dp=True eps=1.0 rounds=50
+2026-08-27 20:12:55,190 INFO stage2_6: ========================================================================
+2026-08-27 20:12:55,243 INFO stage2_6: [integrity] client 0: n_train=13573 unique=13136 rows_matching_test=491 unique_test_hashes_hit=61
+2026-08-27 20:12:55,260 INFO stage2_6: [integrity] client 1: n_train=12879 unique=12354 rows_matching_test=550 unique_test_hashes_hit=31
+2026-08-27 20:12:55,290 INFO stage2_6: [integrity] client 2: n_train=16845 unique=16434 rows_matching_test=456 unique_test_hashes_hit=78
+2026-08-27 20:12:55,318 INFO stage2_6: [integrity] client 3: n_train=22200 unique=21695 rows_matching_test=581 unique_test_hashes_hit=107
+2026-08-27 20:12:55,324 INFO stage2_6: [integrity] client 4: n_train=3968 unique=3892 rows_matching_test=107 unique_test_hashes_hit=32
+2026-08-27 20:12:55,339 INFO stage2_6: [integrity] client 5: n_train=12086 unique=11575 rows_matching_test=526 unique_test_hashes_hit=26
+2026-08-27 20:12:55,355 INFO stage2_6: [integrity] client 6: n_train=11969 unique=11886 rows_matching_test=125 unique_test_hashes_hit=56
+2026-08-27 20:12:55,358 INFO stage2_6: [integrity] client 7: n_train=1500 unique=1489 rows_matching_test=25 unique_test_hashes_hit=14
+2026-08-27 20:12:55,375 INFO stage2_6: [integrity] client 8: n_train=14817 unique=14534 rows_matching_test=349 unique_test_hashes_hit=116
+2026-08-27 20:12:55,395 INFO stage2_6: [integrity] client 9: n_train=16400 unique=15625 rows_matching_test=805 unique_test_hashes_hit=40
+2026-08-27 20:12:55,395 INFO stage2_6: [integrity] test set: n=31563 unique=30646 internal_duplicates=917
+2026-08-27 20:12:55,395 INFO stage2_6: [integrity] overall: 4015/126237 = 3.1805% of train rows are byte-identical to some test row
+2026-08-27 20:12:55,399 INFO stage2_6: [integrity] client 0 train class dist: {'DDoS': 3404, 'MITM': 80, 'Malware': 8773, 'Normal': 632, 'Reconnaissance': 684}
+2026-08-27 20:12:55,399 INFO stage2_6: [integrity] client 1 train class dist: {'DDoS': 635, 'MITM': 250, 'Malware': 2473, 'Normal': 4270, 'Reconnaissance': 5251}
+2026-08-27 20:12:55,399 INFO stage2_6: [integrity] client 2 train class dist: {'DDoS': 8685, 'MITM': 106, 'Malware': 1984, 'Normal': 688, 'Reconnaissance': 5382}
+2026-08-27 20:12:55,399 INFO stage2_6: [integrity] client 3 train class dist: {'DDoS': 8183, 'MITM': 116, 'Malware': 4102, 'Normal': 4447, 'Reconnaissance': 5352}
+2026-08-27 20:12:55,400 INFO stage2_6: [integrity] client 4 train class dist: {'DDoS': 1428, 'MITM': 48, 'Malware': 1163, 'Normal': 1329, 'Reconnaissance': 0}
+2026-08-27 20:12:55,400 INFO stage2_6: [integrity] client 5 train class dist: {'DDoS': 66, 'MITM': 34, 'Malware': 10444, 'Normal': 437, 'Reconnaissance': 1105}
+2026-08-27 20:12:55,400 INFO stage2_6: [integrity] client 6 train class dist: {'DDoS': 5321, 'MITM': 36, 'Malware': 540, 'Normal': 6000, 'Reconnaissance': 72}
+2026-08-27 20:12:55,400 INFO stage2_6: [integrity] client 7 train class dist: {'DDoS': 817, 'MITM': 10, 'Malware': 83, 'Normal': 406, 'Reconnaissance': 184}
+2026-08-27 20:12:55,400 INFO stage2_6: [integrity] client 8 train class dist: {'DDoS': 10437, 'MITM': 100, 'Malware': 2547, 'Normal': 802, 'Reconnaissance': 931}
+2026-08-27 20:12:55,400 INFO stage2_6: [integrity] client 9 train class dist: {'DDoS': 526, 'MITM': 190, 'Malware': 9310, 'Normal': 430, 'Reconnaissance': 5944}
+2026-08-27 20:12:55,401 INFO stage2_6: [integrity] global test class dist: {'DDoS': 9894, 'MITM': 244, 'Malware': 10333, 'Normal': 4860, 'Reconnaissance': 6232}
+2026-08-27 20:12:55,408 INFO stage2_6: [init] initial global weights L2 norm = 12.397519
+2026-08-27 20:13:19,654 INFO stage2_6: [seed=42 Static-1.0] round 1: eps=1.0000 sigma=4.9230 acc=0.0220 macro_f1=0.0178 rdp_eps=1.0001 delta_l2=1.6308 steps=4955
+2026-08-27 20:13:42,293 INFO stage2_6: [seed=42 Static-1.0] round 2: eps=1.0000 sigma=4.9230 acc=0.3135 macro_f1=0.1160 rdp_eps=1.3962 delta_l2=1.6320 steps=4955
+2026-08-27 20:14:05,552 INFO stage2_6: [seed=42 Static-1.0] round 3: eps=1.0000 sigma=4.9230 acc=0.3144 macro_f1=0.1203 rdp_eps=1.7106 delta_l2=1.6344 steps=4955
+2026-08-27 20:14:28,920 INFO stage2_6: [seed=42 Static-1.0] round 4: eps=1.0000 sigma=4.9230 acc=0.3135 macro_f1=0.0955 rdp_eps=2.0249 delta_l2=1.6296 steps=4955
+2026-08-27 20:15:02,438 INFO stage2_6: [seed=42 Static-1.0] round 5: eps=1.0000 sigma=4.9230 acc=0.3135 macro_f1=0.0955 rdp_eps=2.3392 delta_l2=1.6223 steps=4955
+2026-08-27 20:15:37,213 INFO stage2_6: [seed=42 Static-1.0] round 6: eps=1.0000 sigma=4.9230 acc=0.3135 macro_f1=0.0955 rdp_eps=2.5877 delta_l2=1.6352 steps=4955
+2026-08-27 20:16:21,775 INFO stage2_6: [seed=42 Static-1.0] round 7: eps=1.0000 sigma=4.9230 acc=0.3135 macro_f1=0.0955 rdp_eps=2.7449 delta_l2=1.6229 steps=4955
+2026-08-27 20:16:57,756 INFO stage2_6: [seed=42 Static-1.0] round 8: eps=1.0000 sigma=4.9230 acc=0.3135 macro_f1=0.0955 rdp_eps=2.9021 delta_l2=1.6334 steps=4955
+2026-08-27 20:17:37,318 INFO stage2_6: [seed=42 Static-1.0] round 9: eps=1.0000 sigma=4.9230 acc=0.3135 macro_f1=0.0955 rdp_eps=3.0592 delta_l2=1.6248 steps=4955
+2026-08-27 20:18:15,191 INFO stage2_6: [seed=42 Static-1.0] round 10: eps=1.0000 sigma=4.9230 acc=0.3135 macro_f1=0.0955 rdp_eps=3.2164 delta_l2=1.6343 steps=4955
+2026-08-27 20:18:48,563 INFO stage2_6: [seed=42 Static-1.0] round 11: eps=1.0000 sigma=4.9230 acc=0.3135 macro_f1=0.0957 rdp_eps=3.3736 delta_l2=1.6363 steps=4955
+2026-08-27 20:19:23,265 INFO stage2_6: [seed=42 Static-1.0] round 12: eps=1.0000 sigma=4.9230 acc=0.3135 macro_f1=0.0955 rdp_eps=3.5308 delta_l2=1.6299 steps=4955
+2026-08-27 20:19:58,720 INFO stage2_6: [seed=42 Static-1.0] round 13: eps=1.0000 sigma=4.9230 acc=0.3135 macro_f1=0.0955 rdp_eps=3.6879 delta_l2=1.6201 steps=4955
+2026-08-27 20:20:29,862 INFO stage2_6: [seed=42 Static-1.0] round 14: eps=1.0000 sigma=4.9230 acc=0.3135 macro_f1=0.0955 rdp_eps=3.8451 delta_l2=1.6295 steps=4955
+2026-08-27 20:21:03,323 INFO stage2_6: [seed=42 Static-1.0] round 15: eps=1.0000 sigma=4.9230 acc=0.3139 macro_f1=0.0967 rdp_eps=4.0023 delta_l2=1.6307 steps=4955
+2026-08-27 20:21:31,895 INFO stage2_6: [seed=42 Static-1.0] round 16: eps=1.0000 sigma=4.9230 acc=0.3423 macro_f1=0.1335 rdp_eps=4.1594 delta_l2=1.6289 steps=4955
+2026-08-27 20:22:00,228 INFO stage2_6: [seed=42 Static-1.0] round 17: eps=1.0000 sigma=4.9230 acc=0.3644 macro_f1=0.1557 rdp_eps=4.3166 delta_l2=1.6181 steps=4955
+2026-08-27 20:22:31,292 INFO stage2_6: [seed=42 Static-1.0] round 18: eps=1.0000 sigma=4.9230 acc=0.3889 macro_f1=0.1766 rdp_eps=4.4738 delta_l2=1.6307 steps=4955
+2026-08-27 20:23:07,127 INFO stage2_6: [seed=42 Static-1.0] round 19: eps=1.0000 sigma=4.9230 acc=0.4372 macro_f1=0.2096 rdp_eps=4.6309 delta_l2=1.6250 steps=4955
+2026-08-27 20:23:35,728 INFO stage2_6: [seed=42 Static-1.0] round 20: eps=1.0000 sigma=4.9230 acc=0.4667 macro_f1=0.2264 rdp_eps=4.7881 delta_l2=1.6316 steps=4955
+2026-08-27 20:24:10,834 INFO stage2_6: [seed=42 Static-1.0] round 21: eps=1.0000 sigma=4.9230 acc=0.4974 macro_f1=0.2425 rdp_eps=4.9411 delta_l2=1.6348 steps=4955
+2026-08-27 20:24:43,190 INFO stage2_6: [seed=42 Static-1.0] round 22: eps=1.0000 sigma=4.9230 acc=0.5032 macro_f1=0.2454 rdp_eps=5.0393 delta_l2=1.6282 steps=4955
+2026-08-27 20:25:20,180 INFO stage2_6: [seed=42 Static-1.0] round 23: eps=1.0000 sigma=4.9230 acc=0.5108 macro_f1=0.2501 rdp_eps=5.1376 delta_l2=1.6289 steps=4955
+2026-08-27 20:25:51,751 INFO stage2_6: [seed=42 Static-1.0] round 24: eps=1.0000 sigma=4.9230 acc=0.5175 macro_f1=0.2540 rdp_eps=5.2358 delta_l2=1.6294 steps=4955
+2026-08-27 20:26:17,499 INFO stage2_6: [seed=42 Static-1.0] round 25: eps=1.0000 sigma=4.9230 acc=0.5167 macro_f1=0.2534 rdp_eps=5.3340 delta_l2=1.6316 steps=4955
+2026-08-27 20:26:42,407 INFO stage2_6: [seed=42 Static-1.0] round 26: eps=1.0000 sigma=4.9230 acc=0.5171 macro_f1=0.2535 rdp_eps=5.4323 delta_l2=1.6286 steps=4955
+2026-08-27 20:27:13,329 INFO stage2_6: [seed=42 Static-1.0] round 27: eps=1.0000 sigma=4.9230 acc=0.5118 macro_f1=0.2505 rdp_eps=5.5305 delta_l2=1.6235 steps=4955
+2026-08-27 20:27:45,851 INFO stage2_6: [seed=42 Static-1.0] round 28: eps=1.0000 sigma=4.9230 acc=0.5130 macro_f1=0.2514 rdp_eps=5.6287 delta_l2=1.6257 steps=4955
+2026-08-27 20:28:15,230 INFO stage2_6: [seed=42 Static-1.0] round 29: eps=1.0000 sigma=4.9230 acc=0.5126 macro_f1=0.2512 rdp_eps=5.7269 delta_l2=1.6400 steps=4955
+2026-08-27 20:28:45,038 INFO stage2_6: [seed=42 Static-1.0] round 30: eps=1.0000 sigma=4.9230 acc=0.5198 macro_f1=0.2558 rdp_eps=5.8252 delta_l2=1.6279 steps=4955
+2026-08-27 20:29:17,546 INFO stage2_6: [seed=42 Static-1.0] round 31: eps=1.0000 sigma=4.9230 acc=0.5267 macro_f1=0.2758 rdp_eps=5.9234 delta_l2=1.6387 steps=4955
+2026-08-27 20:29:46,559 INFO stage2_6: [seed=42 Static-1.0] round 32: eps=1.0000 sigma=4.9230 acc=0.5313 macro_f1=0.2778 rdp_eps=6.0216 delta_l2=1.6261 steps=4955
+2026-08-27 20:30:17,396 INFO stage2_6: [seed=42 Static-1.0] round 33: eps=1.0000 sigma=4.9230 acc=0.5325 macro_f1=0.2799 rdp_eps=6.1199 delta_l2=1.6311 steps=4955
+2026-08-27 20:31:03,780 INFO stage2_6: [seed=42 Static-1.0] round 34: eps=1.0000 sigma=4.9230 acc=0.5322 macro_f1=0.2797 rdp_eps=6.2181 delta_l2=1.6392 steps=4955
+2026-08-27 20:31:43,413 INFO stage2_6: [seed=42 Static-1.0] round 35: eps=1.0000 sigma=4.9230 acc=0.5319 macro_f1=0.2790 rdp_eps=6.3163 delta_l2=1.6310 steps=4955
+2026-08-27 20:32:17,815 INFO stage2_6: [seed=42 Static-1.0] round 36: eps=1.0000 sigma=4.9230 acc=0.5317 macro_f1=0.2779 rdp_eps=6.4146 delta_l2=1.6378 steps=4955
+2026-08-27 20:33:00,786 INFO stage2_6: [seed=42 Static-1.0] round 37: eps=1.0000 sigma=4.9230 acc=0.5325 macro_f1=0.2799 rdp_eps=6.5128 delta_l2=1.6280 steps=4955
+2026-08-27 20:33:33,543 INFO stage2_6: [seed=42 Static-1.0] round 38: eps=1.0000 sigma=4.9230 acc=0.5327 macro_f1=0.2800 rdp_eps=6.6110 delta_l2=1.6366 steps=4955
+2026-08-27 20:33:56,590 INFO stage2_6: [seed=42 Static-1.0] round 39: eps=1.0000 sigma=4.9230 acc=0.5325 macro_f1=0.2799 rdp_eps=6.7093 delta_l2=1.6298 steps=4955
+2026-08-27 20:34:19,070 INFO stage2_6: [seed=42 Static-1.0] round 40: eps=1.0000 sigma=4.9230 acc=0.5327 macro_f1=0.2801 rdp_eps=6.8075 delta_l2=1.6245 steps=4955
+2026-08-27 20:34:44,507 INFO stage2_6: [seed=42 Static-1.0] round 41: eps=1.0000 sigma=4.9230 acc=0.5325 macro_f1=0.2805 rdp_eps=6.9057 delta_l2=1.6296 steps=4955
+2026-08-27 20:35:11,950 INFO stage2_6: [seed=42 Static-1.0] round 42: eps=1.0000 sigma=4.9230 acc=0.5325 macro_f1=0.2807 rdp_eps=7.0040 delta_l2=1.6248 steps=4955
+2026-08-27 20:35:39,786 INFO stage2_6: [seed=42 Static-1.0] round 43: eps=1.0000 sigma=4.9230 acc=0.5325 macro_f1=0.2808 rdp_eps=7.1022 delta_l2=1.6284 steps=4955
+2026-08-27 20:36:10,404 INFO stage2_6: [seed=42 Static-1.0] round 44: eps=1.0000 sigma=4.9230 acc=0.5328 macro_f1=0.2810 rdp_eps=7.2004 delta_l2=1.6364 steps=4955
+2026-08-27 20:36:39,183 INFO stage2_6: [seed=42 Static-1.0] round 45: eps=1.0000 sigma=4.9230 acc=0.5280 macro_f1=0.2689 rdp_eps=7.2987 delta_l2=1.6333 steps=4955
+2026-08-27 20:37:08,823 INFO stage2_6: [seed=42 Static-1.0] round 46: eps=1.0000 sigma=4.9230 acc=0.5332 macro_f1=0.2823 rdp_eps=7.3969 delta_l2=1.6223 steps=4955
+2026-08-27 20:37:32,576 INFO stage2_6: [seed=42 Static-1.0] round 47: eps=1.0000 sigma=4.9230 acc=0.5339 macro_f1=0.2850 rdp_eps=7.4951 delta_l2=1.6286 steps=4955
+2026-08-27 20:37:55,921 INFO stage2_6: [seed=42 Static-1.0] round 48: eps=1.0000 sigma=4.9230 acc=0.5384 macro_f1=0.2963 rdp_eps=7.5934 delta_l2=1.6363 steps=4955
+2026-08-27 20:38:18,212 INFO stage2_6: [seed=42 Static-1.0] round 49: eps=1.0000 sigma=4.9230 acc=0.5404 macro_f1=0.3007 rdp_eps=7.6883 delta_l2=1.6275 steps=4955
+2026-08-27 20:38:40,256 INFO stage2_6: [seed=42 Static-1.0] round 50: eps=1.0000 sigma=4.9230 acc=0.5439 macro_f1=0.3085 rdp_eps=7.7669 delta_l2=1.6387 steps=4955
+2026-08-27 20:38:40,288 INFO stage2_6: [done] per_step_dpsgd eps=1.0 in 1545.1s -> stage2_6_per_step_dpsgd_eps1.0_seed42.json
+
+==============================================================================
+RUN  mechanism=client_level_dpfedavg  epsilon=1.0  seed=42
+==============================================================================
+2026-08-27 20:38:40,290 INFO stage2_6: ========================================================================
+2026-08-27 20:38:40,290 INFO stage2_6: run_seed_config: seed=42 config=Static-1.0 use_dp=True eps=1.0 rounds=50
+2026-08-27 20:38:40,290 INFO stage2_6: ========================================================================
+2026-08-27 20:38:40,366 INFO stage2_6: [integrity] client 0: n_train=13573 unique=13136 rows_matching_test=491 unique_test_hashes_hit=61
+2026-08-27 20:38:40,393 INFO stage2_6: [integrity] client 1: n_train=12879 unique=12354 rows_matching_test=550 unique_test_hashes_hit=31
+2026-08-27 20:38:40,425 INFO stage2_6: [integrity] client 2: n_train=16845 unique=16434 rows_matching_test=456 unique_test_hashes_hit=78
+2026-08-27 20:38:40,460 INFO stage2_6: [integrity] client 3: n_train=22200 unique=21695 rows_matching_test=581 unique_test_hashes_hit=107
+2026-08-27 20:38:40,467 INFO stage2_6: [integrity] client 4: n_train=3968 unique=3892 rows_matching_test=107 unique_test_hashes_hit=32
+2026-08-27 20:38:40,482 INFO stage2_6: [integrity] client 5: n_train=12086 unique=11575 rows_matching_test=526 unique_test_hashes_hit=26
+2026-08-27 20:38:40,497 INFO stage2_6: [integrity] client 6: n_train=11969 unique=11886 rows_matching_test=125 unique_test_hashes_hit=56
+2026-08-27 20:38:40,500 INFO stage2_6: [integrity] client 7: n_train=1500 unique=1489 rows_matching_test=25 unique_test_hashes_hit=14
+2026-08-27 20:38:40,516 INFO stage2_6: [integrity] client 8: n_train=14817 unique=14534 rows_matching_test=349 unique_test_hashes_hit=116
+2026-08-27 20:38:40,535 INFO stage2_6: [integrity] client 9: n_train=16400 unique=15625 rows_matching_test=805 unique_test_hashes_hit=40
+2026-08-27 20:38:40,535 INFO stage2_6: [integrity] test set: n=31563 unique=30646 internal_duplicates=917
+2026-08-27 20:38:40,536 INFO stage2_6: [integrity] overall: 4015/126237 = 3.1805% of train rows are byte-identical to some test row
+2026-08-27 20:38:40,540 INFO stage2_6: [integrity] client 0 train class dist: {'DDoS': 3404, 'MITM': 80, 'Malware': 8773, 'Normal': 632, 'Reconnaissance': 684}
+2026-08-27 20:38:40,540 INFO stage2_6: [integrity] client 1 train class dist: {'DDoS': 635, 'MITM': 250, 'Malware': 2473, 'Normal': 4270, 'Reconnaissance': 5251}
+2026-08-27 20:38:40,540 INFO stage2_6: [integrity] client 2 train class dist: {'DDoS': 8685, 'MITM': 106, 'Malware': 1984, 'Normal': 688, 'Reconnaissance': 5382}
+2026-08-27 20:38:40,541 INFO stage2_6: [integrity] client 3 train class dist: {'DDoS': 8183, 'MITM': 116, 'Malware': 4102, 'Normal': 4447, 'Reconnaissance': 5352}
+2026-08-27 20:38:40,541 INFO stage2_6: [integrity] client 4 train class dist: {'DDoS': 1428, 'MITM': 48, 'Malware': 1163, 'Normal': 1329, 'Reconnaissance': 0}
+2026-08-27 20:38:40,541 INFO stage2_6: [integrity] client 5 train class dist: {'DDoS': 66, 'MITM': 34, 'Malware': 10444, 'Normal': 437, 'Reconnaissance': 1105}
+2026-08-27 20:38:40,541 INFO stage2_6: [integrity] client 6 train class dist: {'DDoS': 5321, 'MITM': 36, 'Malware': 540, 'Normal': 6000, 'Reconnaissance': 72}
+2026-08-27 20:38:40,543 INFO stage2_6: [integrity] client 7 train class dist: {'DDoS': 817, 'MITM': 10, 'Malware': 83, 'Normal': 406, 'Reconnaissance': 184}
+2026-08-27 20:38:40,543 INFO stage2_6: [integrity] client 8 train class dist: {'DDoS': 10437, 'MITM': 100, 'Malware': 2547, 'Normal': 802, 'Reconnaissance': 931}
+2026-08-27 20:38:40,543 INFO stage2_6: [integrity] client 9 train class dist: {'DDoS': 526, 'MITM': 190, 'Malware': 9310, 'Normal': 430, 'Reconnaissance': 5944}
+2026-08-27 20:38:40,543 INFO stage2_6: [integrity] global test class dist: {'DDoS': 9894, 'MITM': 244, 'Malware': 10333, 'Normal': 4860, 'Reconnaissance': 6232}
+2026-08-27 20:38:40,546 INFO stage2_6: [init] initial global weights L2 norm = 12.397519
+2026-08-27 20:38:57,719 INFO stage2_6: [seed=42 Static-1.0|client-level] round 1: eps=1.0000 z=15.9539 sigma_abs=15.9539 acc=0.1634 macro_f1=0.1028 rdp_eps=1.0000 delta_l2=1155.5562 noise/signal=3654.5 steps=4955
+2026-08-27 20:39:14,764 INFO stage2_6: [seed=42 Static-1.0|client-level] round 2: eps=1.0000 z=15.9539 sigma_abs=15.9539 acc=0.3000 macro_f1=0.1827 rdp_eps=1.3961 delta_l2=1158.3592 noise/signal=3658.5 steps=4955
+2026-08-27 20:39:32,228 INFO stage2_6: [seed=42 Static-1.0|client-level] round 3: eps=1.0000 z=15.9539 sigma_abs=15.9539 acc=0.2754 macro_f1=0.0881 rdp_eps=1.7105 delta_l2=1161.1145 noise/signal=3660.0 steps=4955
+2026-08-27 20:39:50,328 INFO stage2_6: [seed=42 Static-1.0|client-level] round 4: eps=1.0000 z=15.9539 sigma_abs=15.9539 acc=0.2493 macro_f1=0.1581 rdp_eps=2.0248 delta_l2=1158.8675 noise/signal=3651.6 steps=4955
+2026-08-27 20:40:14,857 INFO stage2_6: [seed=42 Static-1.0|client-level] round 5: eps=1.0000 z=15.9539 sigma_abs=15.9539 acc=0.2372 macro_f1=0.1641 rdp_eps=2.3391 delta_l2=1153.5209 noise/signal=3648.5 steps=4955
+2026-08-27 20:40:46,777 INFO stage2_6: [seed=42 Static-1.0|client-level] round 6: eps=1.0000 z=15.9539 sigma_abs=15.9539 acc=0.3726 macro_f1=0.2116 rdp_eps=2.5876 delta_l2=1157.8573 noise/signal=3651.2 steps=4955
+2026-08-27 20:41:06,794 INFO stage2_6: [seed=42 Static-1.0|client-level] round 7: eps=1.0000 z=15.9539 sigma_abs=15.9539 acc=0.3190 macro_f1=0.2068 rdp_eps=2.7448 delta_l2=1156.7615 noise/signal=3659.2 steps=4955
+2026-08-27 20:41:32,726 INFO stage2_6: [seed=42 Static-1.0|client-level] round 8: eps=1.0000 z=15.9539 sigma_abs=15.9539 acc=0.3161 macro_f1=0.1703 rdp_eps=2.9019 delta_l2=1155.1529 noise/signal=3651.1 steps=4955
+2026-08-27 20:41:59,258 INFO stage2_6: [seed=42 Static-1.0|client-level] round 9: eps=1.0000 z=15.9539 sigma_abs=15.9539 acc=0.1996 macro_f1=0.0993 rdp_eps=3.0591 delta_l2=1152.3040 noise/signal=3664.2 steps=4955
+2026-08-27 20:42:26,399 INFO stage2_6: [seed=42 Static-1.0|client-level] round 10: eps=1.0000 z=15.9539 sigma_abs=15.9539 acc=0.2939 macro_f1=0.1517 rdp_eps=3.2163 delta_l2=1155.3784 noise/signal=3653.5 steps=4955
+2026-08-27 20:42:49,286 INFO stage2_6: [seed=42 Static-1.0|client-level] round 11: eps=1.0000 z=15.9539 sigma_abs=15.9539 acc=0.1817 macro_f1=0.1069 rdp_eps=3.3734 delta_l2=1155.2440 noise/signal=3649.9 steps=4955
+2026-08-27 20:43:15,863 INFO stage2_6: [seed=42 Static-1.0|client-level] round 12: eps=1.0000 z=15.9539 sigma_abs=15.9539 acc=0.1224 macro_f1=0.0609 rdp_eps=3.5306 delta_l2=1150.9763 noise/signal=3651.5 steps=4955
+2026-08-27 20:43:42,343 INFO stage2_6: [seed=42 Static-1.0|client-level] round 13: eps=1.0000 z=15.9539 sigma_abs=15.9539 acc=0.1820 macro_f1=0.1007 rdp_eps=3.6877 delta_l2=1158.0740 noise/signal=3656.2 steps=4955
+2026-08-27 20:44:13,439 INFO stage2_6: [seed=42 Static-1.0|client-level] round 14: eps=1.0000 z=15.9539 sigma_abs=15.9539 acc=0.1807 macro_f1=0.1263 rdp_eps=3.8449 delta_l2=1162.7254 noise/signal=3656.0 steps=4955
+2026-08-27 20:44:38,858 INFO stage2_6: [seed=42 Static-1.0|client-level] round 15: eps=1.0000 z=15.9539 sigma_abs=15.9539 acc=0.2334 macro_f1=0.1620 rdp_eps=4.0020 delta_l2=1151.4505 noise/signal=3649.4 steps=4955
+2026-08-27 20:45:05,203 INFO stage2_6: [seed=42 Static-1.0|client-level] round 16: eps=1.0000 z=15.9539 sigma_abs=15.9539 acc=0.1356 macro_f1=0.1308 rdp_eps=4.1592 delta_l2=1159.5503 noise/signal=3658.5 steps=4955
+2026-08-27 20:45:29,903 INFO stage2_6: [seed=42 Static-1.0|client-level] round 17: eps=1.0000 z=15.9539 sigma_abs=15.9539 acc=0.1248 macro_f1=0.0902 rdp_eps=4.3163 delta_l2=1152.3516 noise/signal=3656.7 steps=4955
+2026-08-27 20:45:55,323 INFO stage2_6: [seed=42 Static-1.0|client-level] round 18: eps=1.0000 z=15.9539 sigma_abs=15.9539 acc=0.1476 macro_f1=0.1314 rdp_eps=4.4735 delta_l2=1155.6316 noise/signal=3656.4 steps=4955
+2026-08-27 20:46:17,823 INFO stage2_6: [seed=42 Static-1.0|client-level] round 19: eps=1.0000 z=15.9539 sigma_abs=15.9539 acc=0.0951 macro_f1=0.0946 rdp_eps=4.6307 delta_l2=1157.6158 noise/signal=3655.0 steps=4955
+2026-08-27 20:46:41,446 INFO stage2_6: [seed=42 Static-1.0|client-level] round 20: eps=1.0000 z=15.9539 sigma_abs=15.9539 acc=0.1156 macro_f1=0.1066 rdp_eps=4.7878 delta_l2=1154.1952 noise/signal=3657.1 steps=4955
+2026-08-27 20:47:04,208 INFO stage2_6: [seed=42 Static-1.0|client-level] round 21: eps=1.0000 z=15.9539 sigma_abs=15.9539 acc=0.1004 macro_f1=0.0929 rdp_eps=4.9409 delta_l2=1155.0517 noise/signal=3656.7 steps=4955
+2026-08-27 20:47:28,504 INFO stage2_6: [seed=42 Static-1.0|client-level] round 22: eps=1.0000 z=15.9539 sigma_abs=15.9539 acc=0.1093 macro_f1=0.0906 rdp_eps=5.0391 delta_l2=1159.5265 noise/signal=3658.0 steps=4955
+2026-08-27 20:47:50,044 INFO stage2_6: [seed=42 Static-1.0|client-level] round 23: eps=1.0000 z=15.9539 sigma_abs=15.9539 acc=0.2079 macro_f1=0.1476 rdp_eps=5.1373 delta_l2=1160.8265 noise/signal=3651.2 steps=4955
+2026-08-27 20:48:17,249 INFO stage2_6: [seed=42 Static-1.0|client-level] round 24: eps=1.0000 z=15.9539 sigma_abs=15.9539 acc=0.1464 macro_f1=0.1260 rdp_eps=5.2356 delta_l2=1152.7527 noise/signal=3653.6 steps=4955
+2026-08-27 20:48:49,063 INFO stage2_6: [seed=42 Static-1.0|client-level] round 25: eps=1.0000 z=15.9539 sigma_abs=15.9539 acc=0.2052 macro_f1=0.1498 rdp_eps=5.3338 delta_l2=1151.4212 noise/signal=3651.4 steps=4955
+2026-08-27 20:49:11,018 INFO stage2_6: [seed=42 Static-1.0|client-level] round 26: eps=1.0000 z=15.9539 sigma_abs=15.9539 acc=0.1436 macro_f1=0.1270 rdp_eps=5.4320 delta_l2=1148.7467 noise/signal=3651.2 steps=4955
+2026-08-27 20:49:40,684 INFO stage2_6: [seed=42 Static-1.0|client-level] round 27: eps=1.0000 z=15.9539 sigma_abs=15.9539 acc=0.2304 macro_f1=0.1603 rdp_eps=5.5302 delta_l2=1157.2181 noise/signal=3658.0 steps=4955
+2026-08-27 20:50:09,541 INFO stage2_6: [seed=42 Static-1.0|client-level] round 28: eps=1.0000 z=15.9539 sigma_abs=15.9539 acc=0.2370 macro_f1=0.1665 rdp_eps=5.6284 delta_l2=1161.1138 noise/signal=3657.0 steps=4955
+2026-08-27 20:50:27,879 INFO stage2_6: [seed=42 Static-1.0|client-level] round 29: eps=1.0000 z=15.9539 sigma_abs=15.9539 acc=0.2332 macro_f1=0.1787 rdp_eps=5.7267 delta_l2=1160.5216 noise/signal=3655.3 steps=4955
+2026-08-27 20:50:44,384 INFO stage2_6: [seed=42 Static-1.0|client-level] round 30: eps=1.0000 z=15.9539 sigma_abs=15.9539 acc=0.2184 macro_f1=0.1624 rdp_eps=5.8249 delta_l2=1159.7326 noise/signal=3657.8 steps=4955
+2026-08-27 20:51:03,814 INFO stage2_6: [seed=42 Static-1.0|client-level] round 31: eps=1.0000 z=15.9539 sigma_abs=15.9539 acc=0.3147 macro_f1=0.2033 rdp_eps=5.9231 delta_l2=1160.0548 noise/signal=3654.8 steps=4955
+2026-08-27 20:51:30,030 INFO stage2_6: [seed=42 Static-1.0|client-level] round 32: eps=1.0000 z=15.9539 sigma_abs=15.9539 acc=0.2746 macro_f1=0.1790 rdp_eps=6.0213 delta_l2=1162.0276 noise/signal=3659.6 steps=4955
+2026-08-27 20:51:55,706 INFO stage2_6: [seed=42 Static-1.0|client-level] round 33: eps=1.0000 z=15.9539 sigma_abs=15.9539 acc=0.2628 macro_f1=0.1825 rdp_eps=6.1196 delta_l2=1153.1696 noise/signal=3659.8 steps=4955
+2026-08-27 20:52:12,648 INFO stage2_6: [seed=42 Static-1.0|client-level] round 34: eps=1.0000 z=15.9539 sigma_abs=15.9539 acc=0.2454 macro_f1=0.1445 rdp_eps=6.2178 delta_l2=1159.3682 noise/signal=3658.4 steps=4955
+2026-08-27 20:52:29,138 INFO stage2_6: [seed=42 Static-1.0|client-level] round 35: eps=1.0000 z=15.9539 sigma_abs=15.9539 acc=0.2298 macro_f1=0.1391 rdp_eps=6.3160 delta_l2=1157.4502 noise/signal=3651.8 steps=4955
+2026-08-27 20:52:45,680 INFO stage2_6: [seed=42 Static-1.0|client-level] round 36: eps=1.0000 z=15.9539 sigma_abs=15.9539 acc=0.1696 macro_f1=0.1019 rdp_eps=6.4142 delta_l2=1146.7571 noise/signal=3654.7 steps=4955
+2026-08-27 20:53:02,649 INFO stage2_6: [seed=42 Static-1.0|client-level] round 37: eps=1.0000 z=15.9539 sigma_abs=15.9539 acc=0.2502 macro_f1=0.1068 rdp_eps=6.5124 delta_l2=1154.5786 noise/signal=3657.9 steps=4955
+2026-08-27 20:53:19,336 INFO stage2_6: [seed=42 Static-1.0|client-level] round 38: eps=1.0000 z=15.9539 sigma_abs=15.9539 acc=0.2662 macro_f1=0.1108 rdp_eps=6.6107 delta_l2=1154.9768 noise/signal=3653.5 steps=4955
+2026-08-27 20:53:35,899 INFO stage2_6: [seed=42 Static-1.0|client-level] round 39: eps=1.0000 z=15.9539 sigma_abs=15.9539 acc=0.3084 macro_f1=0.1491 rdp_eps=6.7089 delta_l2=1157.6011 noise/signal=3648.7 steps=4955
+2026-08-27 20:53:52,340 INFO stage2_6: [seed=42 Static-1.0|client-level] round 40: eps=1.0000 z=15.9539 sigma_abs=15.9539 acc=0.2786 macro_f1=0.1342 rdp_eps=6.8071 delta_l2=1153.8353 noise/signal=3653.7 steps=4955
+2026-08-27 20:54:09,807 INFO stage2_6: [seed=42 Static-1.0|client-level] round 41: eps=1.0000 z=15.9539 sigma_abs=15.9539 acc=0.2667 macro_f1=0.1424 rdp_eps=6.9053 delta_l2=1151.1718 noise/signal=3651.1 steps=4955
+2026-08-27 20:54:29,472 INFO stage2_6: [seed=42 Static-1.0|client-level] round 42: eps=1.0000 z=15.9539 sigma_abs=15.9539 acc=0.2826 macro_f1=0.1505 rdp_eps=7.0036 delta_l2=1156.4573 noise/signal=3652.9 steps=4955
+2026-08-27 20:54:51,368 INFO stage2_6: [seed=42 Static-1.0|client-level] round 43: eps=1.0000 z=15.9539 sigma_abs=15.9539 acc=0.2467 macro_f1=0.1127 rdp_eps=7.1018 delta_l2=1149.8226 noise/signal=3651.5 steps=4955
+2026-08-27 20:55:16,729 INFO stage2_6: [seed=42 Static-1.0|client-level] round 44: eps=1.0000 z=15.9539 sigma_abs=15.9539 acc=0.2255 macro_f1=0.1449 rdp_eps=7.2000 delta_l2=1151.2494 noise/signal=3652.2 steps=4955
+2026-08-27 20:55:42,244 INFO stage2_6: [seed=42 Static-1.0|client-level] round 45: eps=1.0000 z=15.9539 sigma_abs=15.9539 acc=0.1674 macro_f1=0.1252 rdp_eps=7.2982 delta_l2=1157.2646 noise/signal=3657.9 steps=4955
+2026-08-27 20:56:02,761 INFO stage2_6: [seed=42 Static-1.0|client-level] round 46: eps=1.0000 z=15.9539 sigma_abs=15.9539 acc=0.1996 macro_f1=0.1246 rdp_eps=7.3964 delta_l2=1160.2917 noise/signal=3656.5 steps=4955
+2026-08-27 20:56:22,515 INFO stage2_6: [seed=42 Static-1.0|client-level] round 47: eps=1.0000 z=15.9539 sigma_abs=15.9539 acc=0.1216 macro_f1=0.0966 rdp_eps=7.4947 delta_l2=1159.8747 noise/signal=3652.1 steps=4955
+2026-08-27 20:56:40,181 INFO stage2_6: [seed=42 Static-1.0|client-level] round 48: eps=1.0000 z=15.9539 sigma_abs=15.9539 acc=0.1299 macro_f1=0.1022 rdp_eps=7.5929 delta_l2=1160.7520 noise/signal=3656.0 steps=4955
+2026-08-27 20:56:57,034 INFO stage2_6: [seed=42 Static-1.0|client-level] round 49: eps=1.0000 z=15.9539 sigma_abs=15.9539 acc=0.1335 macro_f1=0.0939 rdp_eps=7.6879 delta_l2=1161.4876 noise/signal=3662.8 steps=4955
+2026-08-27 20:57:13,431 INFO stage2_6: [seed=42 Static-1.0|client-level] round 50: eps=1.0000 z=15.9539 sigma_abs=15.9539 acc=0.1042 macro_f1=0.0811 rdp_eps=7.7665 delta_l2=1152.3352 noise/signal=3651.7 steps=4955
+2026-08-27 20:57:13,466 INFO stage2_6: [done] client_level_dpfedavg eps=1.0 in 1113.1s -> stage2_6_client_level_dpfedavg_eps1.0_seed42.json
+
+[reuse] per_step_dpsgd eps=9.68 <- stage3_calibrated_Static_9_68_seed42.json
+
+==============================================================================
+RUN  mechanism=client_level_dpfedavg  epsilon=9.68  seed=42
+==============================================================================
+2026-08-27 20:57:13,478 INFO stage2_6: ========================================================================
+2026-08-27 20:57:13,478 INFO stage2_6: run_seed_config: seed=42 config=Static-9.68 use_dp=True eps=9.68 rounds=50
+2026-08-27 20:57:13,478 INFO stage2_6: ========================================================================
+2026-08-27 20:57:13,561 INFO stage2_6: [integrity] client 0: n_train=13573 unique=13136 rows_matching_test=491 unique_test_hashes_hit=61
+2026-08-27 20:57:13,584 INFO stage2_6: [integrity] client 1: n_train=12879 unique=12354 rows_matching_test=550 unique_test_hashes_hit=31
+2026-08-27 20:57:13,610 INFO stage2_6: [integrity] client 2: n_train=16845 unique=16434 rows_matching_test=456 unique_test_hashes_hit=78
+2026-08-27 20:57:13,642 INFO stage2_6: [integrity] client 3: n_train=22200 unique=21695 rows_matching_test=581 unique_test_hashes_hit=107
+2026-08-27 20:57:13,648 INFO stage2_6: [integrity] client 4: n_train=3968 unique=3892 rows_matching_test=107 unique_test_hashes_hit=32
+2026-08-27 20:57:13,664 INFO stage2_6: [integrity] client 5: n_train=12086 unique=11575 rows_matching_test=526 unique_test_hashes_hit=26
+2026-08-27 20:57:13,679 INFO stage2_6: [integrity] client 6: n_train=11969 unique=11886 rows_matching_test=125 unique_test_hashes_hit=56
+2026-08-27 20:57:13,681 INFO stage2_6: [integrity] client 7: n_train=1500 unique=1489 rows_matching_test=25 unique_test_hashes_hit=14
+2026-08-27 20:57:13,699 INFO stage2_6: [integrity] client 8: n_train=14817 unique=14534 rows_matching_test=349 unique_test_hashes_hit=116
+2026-08-27 20:57:13,717 INFO stage2_6: [integrity] client 9: n_train=16400 unique=15625 rows_matching_test=805 unique_test_hashes_hit=40
+2026-08-27 20:57:13,718 INFO stage2_6: [integrity] test set: n=31563 unique=30646 internal_duplicates=917
+2026-08-27 20:57:13,718 INFO stage2_6: [integrity] overall: 4015/126237 = 3.1805% of train rows are byte-identical to some test row
+2026-08-27 20:57:13,722 INFO stage2_6: [integrity] client 0 train class dist: {'DDoS': 3404, 'MITM': 80, 'Malware': 8773, 'Normal': 632, 'Reconnaissance': 684}
+2026-08-27 20:57:13,722 INFO stage2_6: [integrity] client 1 train class dist: {'DDoS': 635, 'MITM': 250, 'Malware': 2473, 'Normal': 4270, 'Reconnaissance': 5251}
+2026-08-27 20:57:13,722 INFO stage2_6: [integrity] client 2 train class dist: {'DDoS': 8685, 'MITM': 106, 'Malware': 1984, 'Normal': 688, 'Reconnaissance': 5382}
+2026-08-27 20:57:13,722 INFO stage2_6: [integrity] client 3 train class dist: {'DDoS': 8183, 'MITM': 116, 'Malware': 4102, 'Normal': 4447, 'Reconnaissance': 5352}
+2026-08-27 20:57:13,723 INFO stage2_6: [integrity] client 4 train class dist: {'DDoS': 1428, 'MITM': 48, 'Malware': 1163, 'Normal': 1329, 'Reconnaissance': 0}
+2026-08-27 20:57:13,723 INFO stage2_6: [integrity] client 5 train class dist: {'DDoS': 66, 'MITM': 34, 'Malware': 10444, 'Normal': 437, 'Reconnaissance': 1105}
+2026-08-27 20:57:13,724 INFO stage2_6: [integrity] client 6 train class dist: {'DDoS': 5321, 'MITM': 36, 'Malware': 540, 'Normal': 6000, 'Reconnaissance': 72}
+2026-08-27 20:57:13,724 INFO stage2_6: [integrity] client 7 train class dist: {'DDoS': 817, 'MITM': 10, 'Malware': 83, 'Normal': 406, 'Reconnaissance': 184}
+2026-08-27 20:57:13,724 INFO stage2_6: [integrity] client 8 train class dist: {'DDoS': 10437, 'MITM': 100, 'Malware': 2547, 'Normal': 802, 'Reconnaissance': 931}
+2026-08-27 20:57:13,725 INFO stage2_6: [integrity] client 9 train class dist: {'DDoS': 526, 'MITM': 190, 'Malware': 9310, 'Normal': 430, 'Reconnaissance': 5944}
+2026-08-27 20:57:13,725 INFO stage2_6: [integrity] global test class dist: {'DDoS': 9894, 'MITM': 244, 'Malware': 10333, 'Normal': 4860, 'Reconnaissance': 6232}
+2026-08-27 20:57:13,728 INFO stage2_6: [init] initial global weights L2 norm = 12.397519
+2026-08-27 20:57:30,291 INFO stage2_6: [seed=42 Static-9.68|client-level] round 1: eps=9.6800 z=1.8501 sigma_abs=1.8501 acc=0.1741 macro_f1=0.1077 rdp_eps=9.6807 delta_l2=134.0067 noise/signal=423.8 steps=4955
+2026-08-27 20:57:46,981 INFO stage2_6: [seed=42 Static-9.68|client-level] round 2: eps=9.6800 z=1.8501 sigma_abs=1.8501 acc=0.2902 macro_f1=0.1786 rdp_eps=14.5210 delta_l2=134.3360 noise/signal=424.3 steps=4955
+2026-08-27 20:58:10,014 INFO stage2_6: [seed=42 Static-9.68|client-level] round 3: eps=9.6800 z=1.8501 sigma_abs=1.8501 acc=0.2870 macro_f1=0.0910 rdp_eps=18.9032 delta_l2=134.6549 noise/signal=424.4 steps=4955
+2026-08-27 20:58:32,674 INFO stage2_6: [seed=42 Static-9.68|client-level] round 4: eps=9.6800 z=1.8501 sigma_abs=1.8501 acc=0.2594 macro_f1=0.1660 rdp_eps=23.1989 delta_l2=134.3925 noise/signal=423.5 steps=4955
+2026-08-27 20:58:51,929 INFO stage2_6: [seed=42 Static-9.68|client-level] round 5: eps=9.6800 z=1.8501 sigma_abs=1.8501 acc=0.2259 macro_f1=0.1536 rdp_eps=26.1205 delta_l2=133.7670 noise/signal=423.1 steps=4955
+2026-08-27 20:59:11,765 INFO stage2_6: [seed=42 Static-9.68|client-level] round 6: eps=9.6800 z=1.8501 sigma_abs=1.8501 acc=0.3593 macro_f1=0.2098 rdp_eps=29.0420 delta_l2=134.2732 noise/signal=423.4 steps=4955
+2026-08-27 20:59:31,102 INFO stage2_6: [seed=42 Static-9.68|client-level] round 7: eps=9.6800 z=1.8501 sigma_abs=1.8501 acc=0.2923 macro_f1=0.1973 rdp_eps=31.9635 delta_l2=134.1455 noise/signal=424.3 steps=4955
+2026-08-27 20:59:50,768 INFO stage2_6: [seed=42 Static-9.68|client-level] round 8: eps=9.6800 z=1.8501 sigma_abs=1.8501 acc=0.3165 macro_f1=0.1780 rdp_eps=34.8850 delta_l2=133.9561 noise/signal=423.4 steps=4955
+2026-08-27 21:00:10,908 INFO stage2_6: [seed=42 Static-9.68|client-level] round 9: eps=9.6800 z=1.8501 sigma_abs=1.8501 acc=0.2444 macro_f1=0.1288 rdp_eps=37.8065 delta_l2=133.6290 noise/signal=424.9 steps=4955
+2026-08-27 21:00:30,463 INFO stage2_6: [seed=42 Static-9.68|client-level] round 10: eps=9.6800 z=1.8501 sigma_abs=1.8501 acc=0.3138 macro_f1=0.1705 rdp_eps=40.7280 delta_l2=133.9860 noise/signal=423.7 steps=4955
+2026-08-27 21:00:49,945 INFO stage2_6: [seed=42 Static-9.68|client-level] round 11: eps=9.6800 z=1.8501 sigma_abs=1.8501 acc=0.1970 macro_f1=0.1268 rdp_eps=43.6495 delta_l2=133.9732 noise/signal=423.3 steps=4955
+2026-08-27 21:01:09,464 INFO stage2_6: [seed=42 Static-9.68|client-level] round 12: eps=9.6800 z=1.8501 sigma_abs=1.8501 acc=0.1250 macro_f1=0.0708 rdp_eps=46.5710 delta_l2=133.4703 noise/signal=423.4 steps=4955
+2026-08-27 21:01:29,056 INFO stage2_6: [seed=42 Static-9.68|client-level] round 13: eps=9.6800 z=1.8501 sigma_abs=1.8501 acc=0.2044 macro_f1=0.1230 rdp_eps=49.4925 delta_l2=134.3021 noise/signal=424.0 steps=4955
+2026-08-27 21:01:48,446 INFO stage2_6: [seed=42 Static-9.68|client-level] round 14: eps=9.6800 z=1.8501 sigma_abs=1.8501 acc=0.2025 macro_f1=0.1538 rdp_eps=52.4140 delta_l2=134.8414 noise/signal=424.0 steps=4955
+2026-08-27 21:02:08,100 INFO stage2_6: [seed=42 Static-9.68|client-level] round 15: eps=9.6800 z=1.8501 sigma_abs=1.8501 acc=0.2657 macro_f1=0.1978 rdp_eps=55.3355 delta_l2=133.5281 noise/signal=423.2 steps=4955
+2026-08-27 21:02:29,705 INFO stage2_6: [seed=42 Static-9.68|client-level] round 16: eps=9.6800 z=1.8501 sigma_abs=1.8501 acc=0.1361 macro_f1=0.1305 rdp_eps=58.0839 delta_l2=134.4663 noise/signal=424.3 steps=4955
+2026-08-27 21:02:51,553 INFO stage2_6: [seed=42 Static-9.68|client-level] round 17: eps=9.6800 z=1.8501 sigma_abs=1.8501 acc=0.1417 macro_f1=0.1101 rdp_eps=60.2750 delta_l2=133.6333 noise/signal=424.1 steps=4955
+2026-08-27 21:03:13,353 INFO stage2_6: [seed=42 Static-9.68|client-level] round 18: eps=9.6800 z=1.8501 sigma_abs=1.8501 acc=0.1514 macro_f1=0.1368 rdp_eps=62.4662 delta_l2=134.0144 noise/signal=424.0 steps=4955
+2026-08-27 21:03:35,667 INFO stage2_6: [seed=42 Static-9.68|client-level] round 19: eps=9.6800 z=1.8501 sigma_abs=1.8501 acc=0.1057 macro_f1=0.1108 rdp_eps=64.6573 delta_l2=134.2425 noise/signal=423.9 steps=4955
+2026-08-27 21:03:59,348 INFO stage2_6: [seed=42 Static-9.68|client-level] round 20: eps=9.6800 z=1.8501 sigma_abs=1.8501 acc=0.1334 macro_f1=0.1277 rdp_eps=66.8484 delta_l2=133.8530 noise/signal=424.1 steps=4955
+2026-08-27 21:04:19,850 INFO stage2_6: [seed=42 Static-9.68|client-level] round 21: eps=9.6800 z=1.8501 sigma_abs=1.8501 acc=0.1606 macro_f1=0.1384 rdp_eps=69.0396 delta_l2=133.9525 noise/signal=424.1 steps=4955
+2026-08-27 21:04:44,174 INFO stage2_6: [seed=42 Static-9.68|client-level] round 22: eps=9.6800 z=1.8501 sigma_abs=1.8501 acc=0.1568 macro_f1=0.1326 rdp_eps=71.2307 delta_l2=134.4762 noise/signal=424.2 steps=4955
+2026-08-27 21:05:05,061 INFO stage2_6: [seed=42 Static-9.68|client-level] round 23: eps=9.6800 z=1.8501 sigma_abs=1.8501 acc=0.2531 macro_f1=0.1654 rdp_eps=73.4218 delta_l2=134.6180 noise/signal=423.4 steps=4955
+2026-08-27 21:05:24,446 INFO stage2_6: [seed=42 Static-9.68|client-level] round 24: eps=9.6800 z=1.8501 sigma_abs=1.8501 acc=0.2092 macro_f1=0.1609 rdp_eps=75.6129 delta_l2=133.6814 noise/signal=423.7 steps=4955
+2026-08-27 21:05:43,607 INFO stage2_6: [seed=42 Static-9.68|client-level] round 25: eps=9.6800 z=1.8501 sigma_abs=1.8501 acc=0.2062 macro_f1=0.1515 rdp_eps=77.8041 delta_l2=133.5295 noise/signal=423.4 steps=4955
+2026-08-27 21:06:03,097 INFO stage2_6: [seed=42 Static-9.68|client-level] round 26: eps=9.6800 z=1.8501 sigma_abs=1.8501 acc=0.2224 macro_f1=0.1874 rdp_eps=79.9952 delta_l2=133.2106 noise/signal=423.4 steps=4955
+2026-08-27 21:06:22,385 INFO stage2_6: [seed=42 Static-9.68|client-level] round 27: eps=9.6800 z=1.8501 sigma_abs=1.8501 acc=0.2876 macro_f1=0.2013 rdp_eps=82.1863 delta_l2=134.1993 noise/signal=424.2 steps=4955
+2026-08-27 21:06:42,395 INFO stage2_6: [seed=42 Static-9.68|client-level] round 28: eps=9.6800 z=1.8501 sigma_abs=1.8501 acc=0.3222 macro_f1=0.2212 rdp_eps=84.3775 delta_l2=134.6545 noise/signal=424.1 steps=4955
+2026-08-27 21:07:02,020 INFO stage2_6: [seed=42 Static-9.68|client-level] round 29: eps=9.6800 z=1.8501 sigma_abs=1.8501 acc=0.3277 macro_f1=0.2519 rdp_eps=86.5686 delta_l2=134.5827 noise/signal=423.9 steps=4955
+2026-08-27 21:07:21,463 INFO stage2_6: [seed=42 Static-9.68|client-level] round 30: eps=9.6800 z=1.8501 sigma_abs=1.8501 acc=0.3521 macro_f1=0.2630 rdp_eps=88.7597 delta_l2=134.4967 noise/signal=424.2 steps=4955
+2026-08-27 21:07:40,783 INFO stage2_6: [seed=42 Static-9.68|client-level] round 31: eps=9.6800 z=1.8501 sigma_abs=1.8501 acc=0.4027 macro_f1=0.2495 rdp_eps=90.9509 delta_l2=134.5331 noise/signal=423.8 steps=4955
+2026-08-27 21:08:00,585 INFO stage2_6: [seed=42 Static-9.68|client-level] round 32: eps=9.6800 z=1.8501 sigma_abs=1.8501 acc=0.3421 macro_f1=0.2158 rdp_eps=93.1420 delta_l2=134.7580 noise/signal=424.4 steps=4955
+2026-08-27 21:08:20,101 INFO stage2_6: [seed=42 Static-9.68|client-level] round 33: eps=9.6800 z=1.8501 sigma_abs=1.8501 acc=0.3061 macro_f1=0.2065 rdp_eps=95.3331 delta_l2=133.7311 noise/signal=424.4 steps=4955
+2026-08-27 21:08:42,709 INFO stage2_6: [seed=42 Static-9.68|client-level] round 34: eps=9.6800 z=1.8501 sigma_abs=1.8501 acc=0.3350 macro_f1=0.2130 rdp_eps=97.5242 delta_l2=134.4441 noise/signal=424.3 steps=4955
+2026-08-27 21:09:13,689 INFO stage2_6: [seed=42 Static-9.68|client-level] round 35: eps=9.6800 z=1.8501 sigma_abs=1.8501 acc=0.2902 macro_f1=0.1776 rdp_eps=99.7154 delta_l2=134.2304 noise/signal=423.5 steps=4955
+2026-08-27 21:09:41,584 INFO stage2_6: [seed=42 Static-9.68|client-level] round 36: eps=9.6800 z=1.8501 sigma_abs=1.8501 acc=0.2019 macro_f1=0.1276 rdp_eps=101.9065 delta_l2=132.9825 noise/signal=423.8 steps=4955
+2026-08-27 21:10:17,893 INFO stage2_6: [seed=42 Static-9.68|client-level] round 37: eps=9.6800 z=1.8501 sigma_abs=1.8501 acc=0.3349 macro_f1=0.1457 rdp_eps=104.0976 delta_l2=133.8927 noise/signal=424.2 steps=4955
+2026-08-27 21:10:48,437 INFO stage2_6: [seed=42 Static-9.68|client-level] round 38: eps=9.6800 z=1.8501 sigma_abs=1.8501 acc=0.3369 macro_f1=0.1430 rdp_eps=106.2888 delta_l2=133.9405 noise/signal=423.7 steps=4955
+2026-08-27 21:11:11,665 INFO stage2_6: [seed=42 Static-9.68|client-level] round 39: eps=9.6800 z=1.8501 sigma_abs=1.8501 acc=0.4338 macro_f1=0.2131 rdp_eps=108.4799 delta_l2=134.2451 noise/signal=423.1 steps=4955
+2026-08-27 21:11:33,387 INFO stage2_6: [seed=42 Static-9.68|client-level] round 40: eps=9.6800 z=1.8501 sigma_abs=1.8501 acc=0.3902 macro_f1=0.1925 rdp_eps=110.6710 delta_l2=133.8033 noise/signal=423.7 steps=4955
+2026-08-27 21:11:55,787 INFO stage2_6: [seed=42 Static-9.68|client-level] round 41: eps=9.6800 z=1.8501 sigma_abs=1.8501 acc=0.3418 macro_f1=0.1969 rdp_eps=112.8621 delta_l2=133.4986 noise/signal=423.4 steps=4955
+2026-08-27 21:12:19,383 INFO stage2_6: [seed=42 Static-9.68|client-level] round 42: eps=9.6800 z=1.8501 sigma_abs=1.8501 acc=0.3636 macro_f1=0.2077 rdp_eps=115.0533 delta_l2=134.1022 noise/signal=423.6 steps=4955
+2026-08-27 21:12:43,078 INFO stage2_6: [seed=42 Static-9.68|client-level] round 43: eps=9.6800 z=1.8501 sigma_abs=1.8501 acc=0.3143 macro_f1=0.1728 rdp_eps=117.2444 delta_l2=133.3462 noise/signal=423.5 steps=4955
+2026-08-27 21:13:04,498 INFO stage2_6: [seed=42 Static-9.68|client-level] round 44: eps=9.6800 z=1.8501 sigma_abs=1.8501 acc=0.3029 macro_f1=0.1973 rdp_eps=119.4355 delta_l2=133.5107 noise/signal=423.5 steps=4955
+2026-08-27 21:13:23,924 INFO stage2_6: [seed=42 Static-9.68|client-level] round 45: eps=9.6800 z=1.8501 sigma_abs=1.8501 acc=0.2393 macro_f1=0.1647 rdp_eps=121.6267 delta_l2=134.2084 noise/signal=424.2 steps=4955
+2026-08-27 21:13:42,622 INFO stage2_6: [seed=42 Static-9.68|client-level] round 46: eps=9.6800 z=1.8501 sigma_abs=1.8501 acc=0.2409 macro_f1=0.1473 rdp_eps=123.8178 delta_l2=134.5582 noise/signal=424.0 steps=4955
+2026-08-27 21:14:01,922 INFO stage2_6: [seed=42 Static-9.68|client-level] round 47: eps=9.6800 z=1.8501 sigma_abs=1.8501 acc=0.1760 macro_f1=0.1405 rdp_eps=126.0089 delta_l2=134.5108 noise/signal=423.5 steps=4955
+2026-08-27 21:14:25,774 INFO stage2_6: [seed=42 Static-9.68|client-level] round 48: eps=9.6800 z=1.8501 sigma_abs=1.8501 acc=0.1803 macro_f1=0.1437 rdp_eps=128.2000 delta_l2=134.6119 noise/signal=424.0 steps=4955
+2026-08-27 21:14:52,033 INFO stage2_6: [seed=42 Static-9.68|client-level] round 49: eps=9.6800 z=1.8501 sigma_abs=1.8501 acc=0.2359 macro_f1=0.1923 rdp_eps=130.3912 delta_l2=134.6927 noise/signal=424.8 steps=4955
+2026-08-27 21:15:17,641 INFO stage2_6: [seed=42 Static-9.68|client-level] round 50: eps=9.6800 z=1.8501 sigma_abs=1.8501 acc=0.2371 macro_f1=0.1939 rdp_eps=132.5823 delta_l2=133.6328 noise/signal=423.5 steps=4955
+2026-08-27 21:15:17,708 INFO stage2_6: [done] client_level_dpfedavg eps=9.68 in 1084.2s -> stage2_6_client_level_dpfedavg_eps9.68_seed42.json
+
+==============================================================================
+SIDE-BY-SIDE: final round (50) per cell
+==============================================================================
+   eps | mechanism              |     acc | macroF1 |   wtdF1 |   cumEps | noise:sig
+   1.0 | per_step_dpsgd         |  0.5439 |  0.3085 |  0.4567 |    7.767 |    1127.8
+   1.0 | client_level_dpfedavg  |  0.1042 |  0.0811 |  0.1185 |    7.767 |    3651.7
+  9.68 | per_step_dpsgd         |  0.6529 |  0.5893 |  0.6390 |  132.555 |       nan
+  9.68 | client_level_dpfedavg  |  0.2371 |  0.1939 |  0.2722 |  132.582 |     423.5
+
+==============================================================================
+PER-CLASS F1 (final round)
+==============================================================================
+
+epsilon = 1.0
+  DDoS            | per_step_dps=0.7178 | client_level=0.3079
+  MITM            | per_step_dps=0.0000 | client_level=0.0199
+  Malware         | per_step_dps=0.6038 | client_level=0.0545
+  Normal          | per_step_dps=0.2200 | client_level=0.0120
+  Reconnaissance  | per_step_dps=0.0009 | client_level=0.0110
+
+epsilon = 9.68
+  DDoS            | per_step_dps=0.7628 | client_level=0.4366
+  MITM            | per_step_dps=0.4924 | client_level=0.0044
+  Malware         | per_step_dps=0.6700 | client_level=0.2962
+  Normal          | per_step_dps=0.5729 | client_level=0.1734
+  Reconnaissance  | per_step_dps=0.4485 | client_level=0.0588
+
+==============================================================================
+ACCURACY TRAJECTORY (is the plateau gone?)
+==============================================================================
+
+epsilon = 1.0
+ round |     per_step_dpsgd | client_level_dpfed
+     1 |             0.0220 |             0.1634
+     2 |             0.3135 |             0.3000
+     3 |             0.3144 |             0.2754
+     5 |             0.3135 |             0.2372
+    10 |             0.3135 |             0.2939
+    15 |             0.3139 |             0.2334
+    20 |             0.4667 |             0.1156
+    25 |             0.5167 |             0.2052
+    30 |             0.5198 |             0.2184
+    40 |             0.5327 |             0.2786
+    50 |             0.5439 |             0.1042
+  per_step_dpsgd: distinct=36/50 min=0.0220 max=0.5439 last10_spread=0.0159
+  client_level_dpfedavg: distinct=49/50 min=0.0951 max=0.3726 last10_spread=0.1784
+
+epsilon = 9.68
+ round |     per_step_dpsgd | client_level_dpfed
+     1 |             0.3135 |             0.1741
+     2 |             0.3278 |             0.2902
+     3 |             0.5172 |             0.2870
+     5 |             0.5308 |             0.2259
+    10 |             0.5618 |             0.3138
+    15 |             0.6121 |             0.2657
+    20 |             0.6415 |             0.1334
+    25 |             0.6523 |             0.2062
+    30 |             0.6521 |             0.3521
+    40 |             0.6512 |             0.3902
+    50 |             0.6529 |             0.2371
+  per_step_dpsgd: distinct=49/50 min=0.3135 max=0.6553 last10_spread=0.0074
+  client_level_dpfedavg: distinct=50/50 min=0.1057 max=0.4338 last10_spread=0.1876
+
+saved: D:\HONORS_MANO\HONS_M\Honors\project\results\tables\stage2_6_mechanism_comparison.json
+
+==============================================================================
+STAGE 2.6 DONE
+==============================================================================
+total wallclock: 3742.8s

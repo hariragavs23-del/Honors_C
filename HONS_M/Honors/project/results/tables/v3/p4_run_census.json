@@ -1,0 +1,35 @@
+{
+  "n_federated_runs": 936,
+  "n_centralized_runs": 15,
+  "n_runs_touching_training_data": 951,
+  "n_dp_runs": 624,
+  "n_nondp_runs": 327,
+  "n_configurations": 147,
+  "seeds": [
+    42,
+    123,
+    456,
+    789,
+    1011,
+    1213,
+    1415,
+    1617,
+    1819,
+    2021,
+    2024,
+    2223
+  ],
+  "n_seeds": 12,
+  "by_directory": {
+    "p2_runs": 123,
+    "p2_5_runs": 93,
+    "p3_runs": 720
+  },
+  "wallclock_hours": 23.72,
+  "n_superseded_v2_runs": 89,
+  "reported_dirs": [
+    "results\\tables\\v3\\p2_runs",
+    "results\\tables\\v3\\p2_5_runs",
+    "results\\tables\\v3\\p3_runs"
+  ]
+}

@@ -1,0 +1,25 @@
+\begin{table*}[t]
+\caption{Clipping-bias cost and noise cost, separated (macro-F1 lost relative to
+the unclipped non-private run, $0.7731$). Bias $=U-\mathrm{NoDP}(C)$, noise
+$=\mathrm{NoDP}(C)-\mathrm{DP}(C,\epsilon_t)$, and the two sum exactly to the
+total. Total cost is U-shaped in $C$ at every budget.}
+\label{tab:decomp}
+\small
+\centering
+\begin{tabular}{lccccccc}
+\toprule
+ & bias & \multicolumn{2}{c}{$\epsilon_t{=}0.1$}
+ & \multicolumn{2}{c}{$\epsilon_t{=}0.5$}
+ & \multicolumn{2}{c}{$\epsilon_t{=}1.0$} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}
+$C$ & (all) & noise & total & noise & total & noise & total \\
+\midrule
+0.5 & 0.0927 & 0.1411 & 0.2338 & 0.0483 & 0.1409 & 0.0297 & 0.1224 \\
+1 & 0.0598 & 0.1672 & 0.2270 & 0.0805 & 0.1403 & 0.0538 & 0.1135 \\
+2 & 0.0641 & 0.1629 & 0.2271 & 0.0727 & 0.1368 & 0.0367 & 0.1008 \\
+4 & 0.0559 & 0.1448 & 0.2007 & 0.0674 & 0.1233 & 0.0312 & 0.0871 \\
+8 & 0.0411 & 0.1631 & 0.2042 & 0.0690 & 0.1102 & 0.0409 & 0.0821 \\
+16 & 0.0150 & 0.2030 & 0.2180 & 0.1043 & 0.1193 & 0.0739 & 0.0889 \\
+\bottomrule
+\end{tabular}
+\end{table*}

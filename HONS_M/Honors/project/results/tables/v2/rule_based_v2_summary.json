@@ -1,0 +1,77 @@
+{
+  "budget": 2.0,
+  "summary": [
+    {
+      "rule": "Rule-Threat",
+      "n_seeds": 5,
+      "accuracy_mean": 0.6289389475018218,
+      "accuracy_std": 0.052205472156230226,
+      "macro_f1_mean": 0.44647715694094564,
+      "macro_f1_std": 0.09123110333071484,
+      "cum_epsilon_mean": 1.9994607294279596,
+      "mean_epsilon_t": 0.19400000000000003,
+      "mean_skipped": 45.0,
+      "per_class_f1_mean": {
+        "DDoS": 0.7717508048708188,
+        "MITM": 0.0,
+        "Malware": 0.6527373365698295,
+        "Normal": 0.4517427839558502,
+        "Reconnaissance": 0.3561548593082298
+      }
+    },
+    {
+      "rule": "Rule-Progress",
+      "n_seeds": 5,
+      "accuracy_mean": 0.6806007033551944,
+      "accuracy_std": 0.01066428197605677,
+      "macro_f1_mean": 0.587376792565041,
+      "macro_f1_std": 0.014162948299887356,
+      "cum_epsilon_mean": 1.9980202122409119,
+      "mean_epsilon_t": 0.22799999999999998,
+      "mean_skipped": 6.0,
+      "per_class_f1_mean": {
+        "DDoS": 0.7741598141416861,
+        "MITM": 0.3229534844181492,
+        "Malware": 0.6936863654595221,
+        "Normal": 0.6170378390962774,
+        "Reconnaissance": 0.5290464597095699
+      }
+    },
+    {
+      "rule": "Rule-Budget",
+      "n_seeds": 5,
+      "accuracy_mean": 0.5235180432785224,
+      "accuracy_std": 0.006039863068521612,
+      "macro_f1_mean": 0.26364083110182923,
+      "macro_f1_std": 0.0028844388387344075,
+      "cum_epsilon_mean": 1.9999989422106388,
+      "mean_epsilon_t": 0.138,
+      "mean_skipped": 49.0,
+      "per_class_f1_mean": {
+        "DDoS": 0.7325702815101434,
+        "MITM": 0.0,
+        "Malware": 0.5856338739990028,
+        "Normal": 0.0,
+        "Reconnaissance": 0.0
+      }
+    },
+    {
+      "rule": "Rule-Accuracy",
+      "n_seeds": 5,
+      "accuracy_mean": 0.5235180432785224,
+      "accuracy_std": 0.006039863068521612,
+      "macro_f1_mean": 0.26364083110182923,
+      "macro_f1_std": 0.0028844388387344075,
+      "cum_epsilon_mean": 1.9999989422106388,
+      "mean_epsilon_t": 0.138,
+      "mean_skipped": 49.0,
+      "per_class_f1_mean": {
+        "DDoS": 0.7325702815101434,
+        "MITM": 0.0,
+        "Malware": 0.5856338739990028,
+        "Normal": 0.0,
+        "Reconnaissance": 0.0
+      }
+    }
+  ]
+}

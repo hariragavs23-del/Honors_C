@@ -1,0 +1,24 @@
+\begin{table}
+  \caption{The sign reversal. Effect of raising the clipping norm, paired over
+  12 seeds, 85\%-data regime, test-scored, exact two-sided Wilcoxon,
+  Holm-corrected within this family of 9; all 9 are separable at
+  $\alpha{=}0.05$.}
+  \label{tab:sign}
+  \small
+  \setlength{\tabcolsep}{3.6pt}
+  \begin{tabular}{llccrr}
+    \toprule
+    Level & $C$ change & $\Delta$F1 & $d_z$ & signs & Holm $p$ \\
+    \midrule
+NoDP & $64$ vs.\ $1$ & +0.0556 & +4.21 & 12/12 & 0.0044 \\
+NoDP & $64$ vs.\ $8$ & +0.0295 & +1.86 & 12/12 & 0.0044 \\
+NoDP & $128$ vs.\ $8$ & +0.0247 & +1.10 & 10/12 & 0.0044 \\
+$\epsilon_t{=}0.1$ & $64$ vs.\ $8$ & -0.0442 & -1.56 & 0/12 & 0.0044 \\
+$\epsilon_t{=}0.1$ & $128$ vs.\ $8$ & -0.0912 & -2.53 & 0/12 & 0.0044 \\
+$\epsilon_t{=}0.5$ & $64$ vs.\ $8$ & -0.0565 & -2.66 & 0/12 & 0.0044 \\
+$\epsilon_t{=}0.5$ & $128$ vs.\ $8$ & -0.0757 & -3.80 & 0/12 & 0.0044 \\
+$\epsilon_t{=}1.0$ & $64$ vs.\ $8$ & -0.0690 & -7.82 & 0/12 & 0.0044 \\
+$\epsilon_t{=}1.0$ & $128$ vs.\ $8$ & -0.0864 & -8.67 & 0/12 & 0.0044 \\
+    \bottomrule
+  \end{tabular}
+\end{table}

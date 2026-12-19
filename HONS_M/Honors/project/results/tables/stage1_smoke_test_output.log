@@ -1,0 +1,185 @@
+
+==============================================================================
+STAGE 1 SMOKE TEST - rebuilt canonical DP-SGD FedAvg pipeline
+==============================================================================
+seed                = 42
+n_rounds            = 2
+n_epochs_per_round  = 2
+subsample_per_client= 2000
+test_subsample      = 5000
+log file            = D:\HONORS_MANO\HONS_M\Honors\project\results\tables\stage1_smoke_test_output.log
+
+==============================================================================
+CHECK 1 - encoder-derived class order
+==============================================================================
+C:\Users\raven\AppData\Local\Programs\Python\Python311\Lib\site-packages\sklearn\base.py:525: InconsistentVersionWarning: Trying to unpickle estimator LabelEncoder from version 1.8.0 when using version 1.9.0. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:
+https://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations
+  warnings.warn(
+load_class_names() -> ['DDoS', 'MITM', 'Malware', 'Normal', 'Reconnaissance']
+Expected alphabetical order (LabelEncoder default):
+    ['DDoS', 'MITM', 'Malware', 'Normal', 'Reconnaissance']
+OK: encoder-derived class order matches expected alphabetical mapping
+
+==============================================================================
+CHECK 2 - full-size test set loads with expected class distribution
+==============================================================================
+full test X shape = (31563, 42), y shape = (31563,)
+full test dtype   = X:float32 y:int64
+full test class dist (encoder-labeled): {'DDoS': 9894, 'MITM': 244, 'Malware': 10333, 'Normal': 4860, 'Reconnaissance': 6232}
+total samples = 31563
+OK: full test class distribution matches the expected real Edge-IIoTset counts exactly
+subsampled test dist (n=5000): {'DDoS': 1595, 'MITM': 38, 'Malware': 1631, 'Normal': 729, 'Reconnaissance': 1007}
+
+==============================================================================
+CHECK 3 - per-client class distributions (non-IID confirmation)
+==============================================================================
+client 0: n=2000 dist={'DDoS': 247, 'MITM': 9, 'Malware': 600, 'Normal': 221, 'Reconnaissance': 923}
+client 1: n=2000 dist={'DDoS': 4, 'MITM': 90, 'Malware': 526, 'Normal': 57, 'Reconnaissance': 1323}
+client 2: n=2000 dist={'DDoS': 190, 'MITM': 0, 'Malware': 1735, 'Normal': 44, 'Reconnaissance': 31}
+client 3: n=2000 dist={'DDoS': 1119, 'MITM': 8, 'Malware': 602, 'Normal': 71, 'Reconnaissance': 200}
+client 4: n=2000 dist={'DDoS': 9, 'MITM': 1, 'Malware': 1714, 'Normal': 154, 'Reconnaissance': 122}
+client 5: n=2000 dist={'DDoS': 509, 'MITM': 12, 'Malware': 985, 'Normal': 34, 'Reconnaissance': 460}
+client 6: n=2000 dist={'DDoS': 548, 'MITM': 9, 'Malware': 25, 'Normal': 1408, 'Reconnaissance': 10}
+client 7: n=2000 dist={'DDoS': 1008, 'MITM': 16, 'Malware': 867, 'Normal': 67, 'Reconnaissance': 42}
+client 8: n=2000 dist={'DDoS': 1172, 'MITM': 20, 'Malware': 289, 'Normal': 448, 'Reconnaissance': 71}
+client 9: n=2000 dist={'DDoS': 2, 'MITM': 41, 'Malware': 1083, 'Normal': 272, 'Reconnaissance': 602}
+unique per-client class distributions across 10 clients: 10
+OK: at least 2 distinct per-client class distributions (non-IID)
+
+==============================================================================
+RUN A - NoDP (2 rounds, seed=42)
+==============================================================================
+2026-08-26 19:22:49,249 INFO stage1_smoke: ========================================================================
+2026-08-26 19:22:49,249 INFO stage1_smoke: run_seed_config: seed=42 config=NoDP use_dp=False eps=None rounds=2
+2026-08-26 19:22:49,250 INFO stage1_smoke: ========================================================================
+2026-08-26 19:22:49,259 INFO stage1_smoke: [integrity] client 0: n_train=2000 unique=1872 rows_matching_test=131 unique_test_hashes_hit=3
+2026-08-26 19:22:49,261 INFO stage1_smoke: [integrity] client 1: n_train=2000 unique=1836 rows_matching_test=160 unique_test_hashes_hit=3
+2026-08-26 19:22:49,265 INFO stage1_smoke: [integrity] client 2: n_train=2000 unique=2000 rows_matching_test=2 unique_test_hashes_hit=2
+2026-08-26 19:22:49,268 INFO stage1_smoke: [integrity] client 3: n_train=2000 unique=1999 rows_matching_test=3 unique_test_hashes_hit=2
+2026-08-26 19:22:49,273 INFO stage1_smoke: [integrity] client 4: n_train=2000 unique=1973 rows_matching_test=28 unique_test_hashes_hit=3
+2026-08-26 19:22:49,276 INFO stage1_smoke: [integrity] client 5: n_train=2000 unique=1962 rows_matching_test=40 unique_test_hashes_hit=4
+2026-08-26 19:22:49,279 INFO stage1_smoke: [integrity] client 6: n_train=2000 unique=1985 rows_matching_test=16 unique_test_hashes_hit=2
+2026-08-26 19:22:49,282 INFO stage1_smoke: [integrity] client 7: n_train=2000 unique=1964 rows_matching_test=39 unique_test_hashes_hit=3
+2026-08-26 19:22:49,285 INFO stage1_smoke: [integrity] client 8: n_train=2000 unique=1957 rows_matching_test=43 unique_test_hashes_hit=12
+2026-08-26 19:22:49,289 INFO stage1_smoke: [integrity] client 9: n_train=2000 unique=1912 rows_matching_test=90 unique_test_hashes_hit=2
+2026-08-26 19:22:49,289 INFO stage1_smoke: [integrity] test set: n=5000 unique=4859 internal_duplicates=141
+2026-08-26 19:22:49,289 INFO stage1_smoke: [integrity] overall: 552/20000 = 2.7600% of train rows are byte-identical to some test row
+2026-08-26 19:22:49,289 INFO stage1_smoke: [integrity] client 0 train class dist: {'DDoS': 247, 'MITM': 9, 'Malware': 600, 'Normal': 221, 'Reconnaissance': 923}
+2026-08-26 19:22:49,289 INFO stage1_smoke: [integrity] client 1 train class dist: {'DDoS': 4, 'MITM': 90, 'Malware': 526, 'Normal': 57, 'Reconnaissance': 1323}
+2026-08-26 19:22:49,290 INFO stage1_smoke: [integrity] client 2 train class dist: {'DDoS': 190, 'MITM': 0, 'Malware': 1735, 'Normal': 44, 'Reconnaissance': 31}
+2026-08-26 19:22:49,290 INFO stage1_smoke: [integrity] client 3 train class dist: {'DDoS': 1119, 'MITM': 8, 'Malware': 602, 'Normal': 71, 'Reconnaissance': 200}
+2026-08-26 19:22:49,290 INFO stage1_smoke: [integrity] client 4 train class dist: {'DDoS': 9, 'MITM': 1, 'Malware': 1714, 'Normal': 154, 'Reconnaissance': 122}
+2026-08-26 19:22:49,290 INFO stage1_smoke: [integrity] client 5 train class dist: {'DDoS': 509, 'MITM': 12, 'Malware': 985, 'Normal': 34, 'Reconnaissance': 460}
+2026-08-26 19:22:49,290 INFO stage1_smoke: [integrity] client 6 train class dist: {'DDoS': 548, 'MITM': 9, 'Malware': 25, 'Normal': 1408, 'Reconnaissance': 10}
+2026-08-26 19:22:49,290 INFO stage1_smoke: [integrity] client 7 train class dist: {'DDoS': 1008, 'MITM': 16, 'Malware': 867, 'Normal': 67, 'Reconnaissance': 42}
+2026-08-26 19:22:49,291 INFO stage1_smoke: [integrity] client 8 train class dist: {'DDoS': 1172, 'MITM': 20, 'Malware': 289, 'Normal': 448, 'Reconnaissance': 71}
+2026-08-26 19:22:49,291 INFO stage1_smoke: [integrity] client 9 train class dist: {'DDoS': 2, 'MITM': 41, 'Malware': 1083, 'Normal': 272, 'Reconnaissance': 602}
+2026-08-26 19:22:49,291 INFO stage1_smoke: [integrity] global test class dist: {'DDoS': 1595, 'MITM': 38, 'Malware': 1631, 'Normal': 729, 'Reconnaissance': 1007}
+2026-08-26 19:22:49,315 INFO stage1_smoke: [init] initial global weights L2 norm = 12.397519
+2026-08-26 19:22:53,531 INFO stage1_smoke: [seed=42 NoDP] round 1: eps=inf sigma=0.0000 acc=0.3262 macro_f1=0.0984 rdp_eps=0.0000 delta_l2=2.8165 steps=320
+2026-08-26 19:22:54,995 INFO stage1_smoke: [seed=42 NoDP] round 2: eps=inf sigma=0.0000 acc=0.5370 macro_f1=0.3551 rdp_eps=0.0000 delta_l2=1.9287 steps=320
+
+NoDP per-round summary:
+  round 1: acc=0.3262 macro_f1=0.0984 cumulative_rdp_eps=0.0000 weight_delta_l2=2.8165
+  round 2: acc=0.5370 macro_f1=0.3551 cumulative_rdp_eps=0.0000 weight_delta_l2=1.9287
+
+NoDP grad diagnostics (first client, first round, first 5 steps):
+  step | pre_clip_norm | post_clip_norm | post_noise_norm | clip_coef | sigma | loss
+     0 |      0.590326 |       0.590326 |        0.590326 |    1.0000 | 0.000 | 1.695678
+     1 |      0.553158 |       0.553158 |        0.553158 |    1.0000 | 0.000 | 1.656502
+     2 |      0.542356 |       0.542356 |        0.542356 |    1.0000 | 0.000 | 1.639642
+     3 |      0.436475 |       0.436475 |        0.436475 |    1.0000 | 0.000 | 1.613889
+     4 |      0.485630 |       0.485630 |        0.485630 |    1.0000 | 0.000 | 1.594804
+OK: NoDP applied no clip and no noise (all pre==post==post_noise, sigma=0)
+OK: NoDP cumulative RDP epsilon stayed at 0.0
+NoDP accuracies across rounds: [0.3262, 0.537]
+OK: NoDP accuracy is not pinned to a suspicious flat value
+
+==============================================================================
+RUN B - Static-1.0 (2 rounds, seed=42, real DP-SGD)
+==============================================================================
+expected sigma for eps=1.0, delta=1e-5, C=1.0: 4.844805
+2026-08-26 19:22:55,001 INFO stage1_smoke: ========================================================================
+2026-08-26 19:22:55,001 INFO stage1_smoke: run_seed_config: seed=42 config=Static-1.0 use_dp=True eps=1.0 rounds=2
+2026-08-26 19:22:55,001 INFO stage1_smoke: ========================================================================
+2026-08-26 19:22:55,014 INFO stage1_smoke: [integrity] client 0: n_train=2000 unique=1872 rows_matching_test=131 unique_test_hashes_hit=3
+2026-08-26 19:22:55,017 INFO stage1_smoke: [integrity] client 1: n_train=2000 unique=1836 rows_matching_test=160 unique_test_hashes_hit=3
+2026-08-26 19:22:55,020 INFO stage1_smoke: [integrity] client 2: n_train=2000 unique=2000 rows_matching_test=2 unique_test_hashes_hit=2
+2026-08-26 19:22:55,023 INFO stage1_smoke: [integrity] client 3: n_train=2000 unique=1999 rows_matching_test=3 unique_test_hashes_hit=2
+2026-08-26 19:22:55,027 INFO stage1_smoke: [integrity] client 4: n_train=2000 unique=1973 rows_matching_test=28 unique_test_hashes_hit=3
+2026-08-26 19:22:55,030 INFO stage1_smoke: [integrity] client 5: n_train=2000 unique=1962 rows_matching_test=40 unique_test_hashes_hit=4
+2026-08-26 19:22:55,034 INFO stage1_smoke: [integrity] client 6: n_train=2000 unique=1985 rows_matching_test=16 unique_test_hashes_hit=2
+2026-08-26 19:22:55,037 INFO stage1_smoke: [integrity] client 7: n_train=2000 unique=1964 rows_matching_test=39 unique_test_hashes_hit=3
+2026-08-26 19:22:55,040 INFO stage1_smoke: [integrity] client 8: n_train=2000 unique=1957 rows_matching_test=43 unique_test_hashes_hit=12
+2026-08-26 19:22:55,045 INFO stage1_smoke: [integrity] client 9: n_train=2000 unique=1912 rows_matching_test=90 unique_test_hashes_hit=2
+2026-08-26 19:22:55,045 INFO stage1_smoke: [integrity] test set: n=5000 unique=4859 internal_duplicates=141
+2026-08-26 19:22:55,045 INFO stage1_smoke: [integrity] overall: 552/20000 = 2.7600% of train rows are byte-identical to some test row
+2026-08-26 19:22:55,046 INFO stage1_smoke: [integrity] client 0 train class dist: {'DDoS': 247, 'MITM': 9, 'Malware': 600, 'Normal': 221, 'Reconnaissance': 923}
+2026-08-26 19:22:55,046 INFO stage1_smoke: [integrity] client 1 train class dist: {'DDoS': 4, 'MITM': 90, 'Malware': 526, 'Normal': 57, 'Reconnaissance': 1323}
+2026-08-26 19:22:55,046 INFO stage1_smoke: [integrity] client 2 train class dist: {'DDoS': 190, 'MITM': 0, 'Malware': 1735, 'Normal': 44, 'Reconnaissance': 31}
+2026-08-26 19:22:55,046 INFO stage1_smoke: [integrity] client 3 train class dist: {'DDoS': 1119, 'MITM': 8, 'Malware': 602, 'Normal': 71, 'Reconnaissance': 200}
+2026-08-26 19:22:55,046 INFO stage1_smoke: [integrity] client 4 train class dist: {'DDoS': 9, 'MITM': 1, 'Malware': 1714, 'Normal': 154, 'Reconnaissance': 122}
+2026-08-26 19:22:55,047 INFO stage1_smoke: [integrity] client 5 train class dist: {'DDoS': 509, 'MITM': 12, 'Malware': 985, 'Normal': 34, 'Reconnaissance': 460}
+2026-08-26 19:22:55,047 INFO stage1_smoke: [integrity] client 6 train class dist: {'DDoS': 548, 'MITM': 9, 'Malware': 25, 'Normal': 1408, 'Reconnaissance': 10}
+2026-08-26 19:22:55,047 INFO stage1_smoke: [integrity] client 7 train class dist: {'DDoS': 1008, 'MITM': 16, 'Malware': 867, 'Normal': 67, 'Reconnaissance': 42}
+2026-08-26 19:22:55,047 INFO stage1_smoke: [integrity] client 8 train class dist: {'DDoS': 1172, 'MITM': 20, 'Malware': 289, 'Normal': 448, 'Reconnaissance': 71}
+2026-08-26 19:22:55,047 INFO stage1_smoke: [integrity] client 9 train class dist: {'DDoS': 2, 'MITM': 41, 'Malware': 1083, 'Normal': 272, 'Reconnaissance': 602}
+2026-08-26 19:22:55,047 INFO stage1_smoke: [integrity] global test class dist: {'DDoS': 1595, 'MITM': 38, 'Malware': 1631, 'Normal': 729, 'Reconnaissance': 1007}
+2026-08-26 19:22:55,051 INFO stage1_smoke: [init] initial global weights L2 norm = 12.397519
+2026-08-26 19:22:56,928 INFO stage1_smoke: [seed=42 Static-1.0] round 1: eps=1.0000 sigma=4.8448 acc=0.0076 macro_f1=0.0030 rdp_eps=1.2143 delta_l2=0.4682 steps=320
+2026-08-26 19:22:58,794 INFO stage1_smoke: [seed=42 Static-1.0] round 2: eps=1.0000 sigma=4.8448 acc=0.0076 macro_f1=0.0030 rdp_eps=1.6610 delta_l2=0.4692 steps=320
+
+Static-1.0 per-round summary:
+  round 1: eps=1.0 sigma=4.844805 acc=0.0076 macro_f1=0.0030 cumulative_rdp_eps=1.2143 weight_delta_l2=0.4682
+  round 2: eps=1.0 sigma=4.844805 acc=0.0076 macro_f1=0.0030 cumulative_rdp_eps=1.6610 weight_delta_l2=0.4692
+
+Static-1.0 grad diagnostics (first client, first round, first 5 steps):
+  step | pre_clip_norm | post_clip_norm | post_noise_norm | clip_coef | sigma | loss
+     0 |      0.590326 |       0.590326 |     1116.297086 |    1.0000 | 4.845 | 1.695678
+     1 |      0.611755 |       0.611755 |     1112.749822 |    1.0000 | 4.845 | 1.690366
+     2 |      0.663592 |       0.663592 |     1103.047563 |    1.0000 | 4.845 | 1.704439
+     3 |      0.527439 |       0.527439 |     1114.153081 |    1.0000 | 4.845 | 1.673275
+     4 |      0.634257 |       0.634257 |     1111.122065 |    1.0000 | 4.845 | 1.692723
+OK: Static-1.0 clip actually clips (post_clip <= 1.0)
+OK: Static-1.0 noise is real (post_noise >> post_clip by orders of magnitude)
+Static-1.0 cumulative RDP eps per round: [1.2142605702109484, 1.660992776090547]
+OK: RDP accountant is strictly positive and monotonic for Static-1.0
+
+==============================================================================
+CHECK 4 - per-class F1 keys use encoder mapping
+==============================================================================
+OK: per_class_f1 keys are ['DDoS', 'MITM', 'Malware', 'Normal', 'Reconnaissance'] for both configs
+
+==============================================================================
+STAGE 1 SUMMARY - final printed numbers
+==============================================================================
+encoder classes             : ['DDoS', 'MITM', 'Malware', 'Normal', 'Reconnaissance']
+full-test class dist        : {'DDoS': 9894, 'MITM': 244, 'Malware': 10333, 'Normal': 4860, 'Reconnaissance': 6232}
+unique per-client dists     : 10 of 10 (non-IID: OK)
+
+NoDP config:
+  gradient steps captured   : 32
+  sigma every step          : 0.0 (confirmed)
+  clip_coef every step      : 1.0 (confirmed, no clipping applied)
+  final accuracy            : 0.5370
+  final macro_f1            : 0.3551
+  final per-class F1        : {'DDoS': 0.6974085365853658, 'MITM': 0.0, 'Malware': 0.5729442970822282, 'Normal': 0.2642857142857143, 'Reconnaissance': 0.24098360655737705}
+  final cumulative RDP eps  : 0.0
+
+Static-1.0 config:
+  expected sigma            : 4.844805
+  observed sigma per step   : 4.844805 (all steps identical)
+  step 0 pre/post-clip/post-noise: 0.5903 / 0.5903 / 1116.2971
+  clip_coef step 0          : 1.000000
+  final accuracy            : 0.0076
+  final macro_f1            : 0.0030
+  final per-class F1        : {'DDoS': 0.0, 'MITM': 0.015085351329892815, 'Malware': 0.0, 'Normal': 0.0, 'Reconnaissance': 0.0}
+  final cumulative RDP eps  : 1.6610
+
+Files written:
+  D:\HONORS_MANO\HONS_M\Honors\project\results\tables\stage1_smoke_test_output.log
+  D:\HONORS_MANO\HONS_M\Honors\project\results\tables\stage1_nodp_seed42.json
+  D:\HONORS_MANO\HONS_M\Honors\project\results\tables\stage1_static1_seed42.json
+
+STAGE 1 PASSED. Do NOT authorise Stage 2 without human review of the
+numbers above.

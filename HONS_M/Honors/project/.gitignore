@@ -1,0 +1,49 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+.venv
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+
+# LaTeX build products. The .tex sources, the .bib and the generated
+# figures/tables ARE tracked -- they are the paper. These are scratch.
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.out
+paper/*.toc
+paper/*.log
+paper/_p*.log
+paper/_bib.log
+paper/_pgs/
+
+# Page renders used for visual inspection of the compiled PDF.
+_pgs/
+
+# Note on what is deliberately NOT ignored:
+#   results/**           every run artifact is part of the record
+#   paper/icsca2027.pdf  the compiled submission
+#   paper/figures/*.pdf  generated, but tracked so the paper builds without
+#                        re-running the analysis
+#   docs/archive/**      superseded material, preserved on purpose

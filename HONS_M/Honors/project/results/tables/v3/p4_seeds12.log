@@ -1,0 +1,221 @@
+
+==============================================================================
+FINAL item 1: n=12 insurance on the claim-family cells
+==============================================================================
+new seeds: [2021, 2223]   cells: 35   runs to add: 70
+Wilcoxon exact floor: n=10 -> 0.00195 (family <= 25); n=12 -> 0.000488 (family <= 102)
+C:\Users\raven\AppData\Local\Programs\Python\Python311\Lib\site-packages\sklearn\base.py:525: InconsistentVersionWarning: Trying to unpickle estimator LabelEncoder from version 1.8.0 when using version 1.9.0. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:
+https://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations
+  warnings.warn(
+2026-09-02 02:06:08,430 run: V_adam_lr0.01_m0_C1_nodp seed=2021 rounds=50 q=0.0500 steps/round=20 local_epochs=1.00 opt=adam lr=0.01 C=1.00 delta=1e-05 dp=False backend=ghost
+2026-09-02 02:07:28,707 [V_adam_lr0.01_m0_C1_nodp seed=2021] r50/50 eps_t=inf z=0.0000 acc=0.7825 mF1=0.7116 cumEps=0.000 clip%=0.30 n/s=0.00 dL2=2.2717 loss=0.6518
+2026-09-02 02:07:28,738 [done] V_adam_lr0.01_m0_C1_nodp seed=2021 VAL mF1=0.7116 | TEST mF1=0.7220  (cell 1/35, new 1)
+2026-09-02 02:07:28,741 run: V_adam_lr0.01_m0_C1_nodp seed=2223 rounds=50 q=0.0500 steps/round=20 local_epochs=1.00 opt=adam lr=0.01 C=1.00 delta=1e-05 dp=False backend=ghost
+2026-09-02 02:08:35,002 [V_adam_lr0.01_m0_C1_nodp seed=2223] r50/50 eps_t=inf z=0.0000 acc=0.7782 mF1=0.7079 cumEps=0.000 clip%=0.30 n/s=0.00 dL2=2.2129 loss=0.6494
+2026-09-02 02:08:35,037 [done] V_adam_lr0.01_m0_C1_nodp seed=2223 VAL mF1=0.7079 | TEST mF1=0.7161  (cell 1/35, new 2)
+2026-09-02 02:08:35,039 run: V_adam_lr0.01_m0_C1_eps0.1 seed=2021 rounds=50 q=0.0500 steps/round=20 local_epochs=1.00 opt=adam lr=0.01 C=1.00 delta=1e-05 dp=True backend=ghost
+2026-09-02 02:10:01,880 [V_adam_lr0.01_m0_C1_eps0.1 seed=2021] r50/50 eps_t=0.1 z=8.0300 acc=0.6883 mF1=0.5934 cumEps=0.791 clip%=0.43 n/s=85.46 dL2=4.1803 loss=0.9334
+2026-09-02 02:10:01,924 [done] V_adam_lr0.01_m0_C1_eps0.1 seed=2021 VAL mF1=0.5934 | TEST mF1=0.5696  (cell 2/35, new 3)
+2026-09-02 02:10:01,926 run: V_adam_lr0.01_m0_C1_eps0.1 seed=2223 rounds=50 q=0.0500 steps/round=20 local_epochs=1.00 opt=adam lr=0.01 C=1.00 delta=1e-05 dp=True backend=ghost
+2026-09-02 02:11:22,366 [V_adam_lr0.01_m0_C1_eps0.1 seed=2223] r50/50 eps_t=0.1 z=8.0300 acc=0.6836 mF1=0.5194 cumEps=0.791 clip%=0.44 n/s=84.60 dL2=4.1865 loss=1.0076
+2026-09-02 02:11:22,393 [done] V_adam_lr0.01_m0_C1_eps0.1 seed=2223 VAL mF1=0.5194 | TEST mF1=0.5165  (cell 2/35, new 4)
+2026-09-02 02:11:22,396 run: V_adam_lr0.01_m0_C1_eps0.5 seed=2021 rounds=50 q=0.0500 steps/round=20 local_epochs=1.00 opt=adam lr=0.01 C=1.00 delta=1e-05 dp=True backend=ghost
+2026-09-02 02:12:41,052 [V_adam_lr0.01_m0_C1_eps0.5 seed=2021] r50/50 eps_t=0.5 z=2.2414 acc=0.7159 mF1=0.6377 cumEps=3.483 clip%=0.36 n/s=28.88 dL2=4.1658 loss=0.8066
+2026-09-02 02:12:41,089 [done] V_adam_lr0.01_m0_C1_eps0.5 seed=2021 VAL mF1=0.6377 | TEST mF1=0.6436  (cell 3/35, new 5)
+2026-09-02 02:12:41,091 run: V_adam_lr0.01_m0_C1_eps0.5 seed=2223 rounds=50 q=0.0500 steps/round=20 local_epochs=1.00 opt=adam lr=0.01 C=1.00 delta=1e-05 dp=True backend=ghost
+2026-09-02 02:14:06,320 [V_adam_lr0.01_m0_C1_eps0.5 seed=2223] r50/50 eps_t=0.5 z=2.2414 acc=0.7257 mF1=0.6506 cumEps=3.483 clip%=0.36 n/s=29.83 dL2=4.1708 loss=0.7999
+2026-09-02 02:14:06,360 [done] V_adam_lr0.01_m0_C1_eps0.5 seed=2223 VAL mF1=0.6506 | TEST mF1=0.6551  (cell 3/35, new 6)
+2026-09-02 02:14:06,364 run: V_adam_lr0.01_m0_C1_eps1.0 seed=2021 rounds=50 q=0.0500 steps/round=20 local_epochs=1.00 opt=adam lr=0.01 C=1.00 delta=1e-05 dp=True backend=ghost
+2026-09-02 02:15:40,291 [V_adam_lr0.01_m0_C1_eps1.0 seed=2021] r50/50 eps_t=1 z=1.5202 acc=0.7278 mF1=0.6510 cumEps=5.966 clip%=0.34 n/s=20.51 dL2=4.1543 loss=0.7627
+2026-09-02 02:15:40,333 [done] V_adam_lr0.01_m0_C1_eps1.0 seed=2021 VAL mF1=0.6510 | TEST mF1=0.6558  (cell 4/35, new 7)
+2026-09-02 02:15:40,336 run: V_adam_lr0.01_m0_C1_eps1.0 seed=2223 rounds=50 q=0.0500 steps/round=20 local_epochs=1.00 opt=adam lr=0.01 C=1.00 delta=1e-05 dp=True backend=ghost
+2026-09-02 02:17:12,060 [V_adam_lr0.01_m0_C1_eps1.0 seed=2223] r50/50 eps_t=1 z=1.5202 acc=0.7322 mF1=0.6589 cumEps=5.966 clip%=0.35 n/s=21.07 dL2=4.1610 loss=0.7482
+2026-09-02 02:17:12,100 [done] V_adam_lr0.01_m0_C1_eps1.0 seed=2223 VAL mF1=0.6589 | TEST mF1=0.6661  (cell 4/35, new 8)
+2026-09-02 02:17:12,103 run: V_adam_lr0.01_m0_C8_nodp seed=2021 rounds=50 q=0.0500 steps/round=20 local_epochs=1.00 opt=adam lr=0.01 C=8.00 delta=1e-05 dp=False backend=ghost
+2026-09-02 02:18:15,455 [V_adam_lr0.01_m0_C8_nodp seed=2021] r50/50 eps_t=inf z=0.0000 acc=0.7987 mF1=0.7262 cumEps=0.000 clip%=0.16 n/s=0.00 dL2=3.4553 loss=0.4100
+2026-09-02 02:18:15,481 [done] V_adam_lr0.01_m0_C8_nodp seed=2021 VAL mF1=0.7262 | TEST mF1=0.7350  (cell 5/35, new 9)
+2026-09-02 02:18:15,484 run: V_adam_lr0.01_m0_C8_nodp seed=2223 rounds=50 q=0.0500 steps/round=20 local_epochs=1.00 opt=adam lr=0.01 C=8.00 delta=1e-05 dp=False backend=ghost
+2026-09-02 02:19:11,502 [V_adam_lr0.01_m0_C8_nodp seed=2223] r50/50 eps_t=inf z=0.0000 acc=0.8073 mF1=0.7311 cumEps=0.000 clip%=0.15 n/s=0.00 dL2=3.6370 loss=0.4022
+2026-09-02 02:19:11,548 [done] V_adam_lr0.01_m0_C8_nodp seed=2223 VAL mF1=0.7311 | TEST mF1=0.7390  (cell 5/35, new 10)
+2026-09-02 02:19:11,550 run: V_adam_lr0.01_m0_C8_eps0.1 seed=2021 rounds=50 q=0.0500 steps/round=20 local_epochs=1.00 opt=adam lr=0.01 C=8.00 delta=1e-05 dp=True backend=ghost
+2026-09-02 02:20:33,509 [V_adam_lr0.01_m0_C8_eps0.1 seed=2021] r50/50 eps_t=0.1 z=8.0300 acc=0.6899 mF1=0.6064 cumEps=0.791 clip%=0.34 n/s=94.48 dL2=4.1825 loss=0.6895
+2026-09-02 02:20:33,540 [done] V_adam_lr0.01_m0_C8_eps0.1 seed=2021 VAL mF1=0.6064 | TEST mF1=0.6094  (cell 6/35, new 11)
+2026-09-02 02:20:33,543 run: V_adam_lr0.01_m0_C8_eps0.1 seed=2223 rounds=50 q=0.0500 steps/round=20 local_epochs=1.00 opt=adam lr=0.01 C=8.00 delta=1e-05 dp=True backend=ghost
+2026-09-02 02:21:42,055 [V_adam_lr0.01_m0_C8_eps0.1 seed=2223] r50/50 eps_t=0.1 z=8.0300 acc=0.6795 mF1=0.5313 cumEps=0.791 clip%=0.35 n/s=94.43 dL2=4.1911 loss=0.7576
+2026-09-02 02:21:42,086 [done] V_adam_lr0.01_m0_C8_eps0.1 seed=2223 VAL mF1=0.5313 | TEST mF1=0.5425  (cell 6/35, new 12)
+2026-09-02 02:21:42,089 run: V_adam_lr0.01_m0_C8_eps0.5 seed=2021 rounds=50 q=0.0500 steps/round=20 local_epochs=1.00 opt=adam lr=0.01 C=8.00 delta=1e-05 dp=True backend=ghost
+2026-09-02 02:22:59,670 [V_adam_lr0.01_m0_C8_eps0.5 seed=2021] r50/50 eps_t=0.5 z=2.2414 acc=0.7264 mF1=0.6519 cumEps=3.483 clip%=0.28 n/s=33.79 dL2=4.1716 loss=0.5730
+2026-09-02 02:22:59,714 [done] V_adam_lr0.01_m0_C8_eps0.5 seed=2021 VAL mF1=0.6519 | TEST mF1=0.6605  (cell 7/35, new 13)
+2026-09-02 02:22:59,717 run: V_adam_lr0.01_m0_C8_eps0.5 seed=2223 rounds=50 q=0.0500 steps/round=20 local_epochs=1.00 opt=adam lr=0.01 C=8.00 delta=1e-05 dp=True backend=ghost
+2026-09-02 02:24:11,167 [V_adam_lr0.01_m0_C8_eps0.5 seed=2223] r50/50 eps_t=0.5 z=2.2414 acc=0.7309 mF1=0.6562 cumEps=3.483 clip%=0.28 n/s=34.51 dL2=4.1809 loss=0.5943
+2026-09-02 02:24:11,201 [done] V_adam_lr0.01_m0_C8_eps0.5 seed=2223 VAL mF1=0.6562 | TEST mF1=0.6616  (cell 7/35, new 14)
+2026-09-02 02:24:11,204 run: V_adam_lr0.01_m0_C8_eps1.0 seed=2021 rounds=50 q=0.0500 steps/round=20 local_epochs=1.00 opt=adam lr=0.01 C=8.00 delta=1e-05 dp=True backend=ghost
+2026-09-02 02:25:30,975 [V_adam_lr0.01_m0_C8_eps1.0 seed=2021] r50/50 eps_t=1 z=1.5202 acc=0.7519 mF1=0.6889 cumEps=5.966 clip%=0.25 n/s=24.11 dL2=4.1649 loss=0.5381
+2026-09-02 02:25:31,010 [done] V_adam_lr0.01_m0_C8_eps1.0 seed=2021 VAL mF1=0.6889 | TEST mF1=0.6926  (cell 8/35, new 15)
+2026-09-02 02:25:31,013 run: V_adam_lr0.01_m0_C8_eps1.0 seed=2223 rounds=50 q=0.0500 steps/round=20 local_epochs=1.00 opt=adam lr=0.01 C=8.00 delta=1e-05 dp=True backend=ghost
+2026-09-02 02:26:54,693 [V_adam_lr0.01_m0_C8_eps1.0 seed=2223] r50/50 eps_t=1 z=1.5202 acc=0.7529 mF1=0.6812 cumEps=5.966 clip%=0.25 n/s=24.57 dL2=4.1752 loss=0.5623
+2026-09-02 02:26:54,736 [done] V_adam_lr0.01_m0_C8_eps1.0 seed=2223 VAL mF1=0.6812 | TEST mF1=0.6868  (cell 8/35, new 16)
+2026-09-02 02:26:54,739 run: V_adam_lr0.01_m0_C64_nodp seed=2021 rounds=50 q=0.0500 steps/round=20 local_epochs=1.00 opt=adam lr=0.01 C=64.00 delta=1e-05 dp=False backend=ghost
+2026-09-02 02:27:57,778 [V_adam_lr0.01_m0_C64_nodp seed=2021] r50/50 eps_t=inf z=0.0000 acc=0.8300 mF1=0.7527 cumEps=0.000 clip%=0.00 n/s=0.00 dL2=3.3594 loss=0.3427
+2026-09-02 02:27:57,806 [done] V_adam_lr0.01_m0_C64_nodp seed=2021 VAL mF1=0.7527 | TEST mF1=0.7640  (cell 9/35, new 17)
+2026-09-02 02:27:57,809 run: V_adam_lr0.01_m0_C64_nodp seed=2223 rounds=50 q=0.0500 steps/round=20 local_epochs=1.00 opt=adam lr=0.01 C=64.00 delta=1e-05 dp=False backend=ghost
+2026-09-02 02:29:06,219 [V_adam_lr0.01_m0_C64_nodp seed=2223] r50/50 eps_t=inf z=0.0000 acc=0.8413 mF1=0.7692 cumEps=0.000 clip%=0.00 n/s=0.00 dL2=3.8596 loss=0.3589
+2026-09-02 02:29:06,259 [done] V_adam_lr0.01_m0_C64_nodp seed=2223 VAL mF1=0.7692 | TEST mF1=0.7762  (cell 9/35, new 18)
+2026-09-02 02:29:06,263 run: V_adam_lr0.01_m0_C64_eps0.1 seed=2021 rounds=50 q=0.0500 steps/round=20 local_epochs=1.00 opt=adam lr=0.01 C=64.00 delta=1e-05 dp=True backend=ghost
+2026-09-02 02:30:35,075 [V_adam_lr0.01_m0_C64_eps0.1 seed=2021] r50/50 eps_t=0.1 z=8.0300 acc=0.6444 mF1=0.5709 cumEps=0.791 clip%=0.00 n/s=261.52 dL2=4.1848 loss=0.7333
+2026-09-02 02:30:35,107 [done] V_adam_lr0.01_m0_C64_eps0.1 seed=2021 VAL mF1=0.5709 | TEST mF1=0.5688  (cell 10/35, new 19)
+2026-09-02 02:30:35,110 run: V_adam_lr0.01_m0_C64_eps0.1 seed=2223 rounds=50 q=0.0500 steps/round=20 local_epochs=1.00 opt=adam lr=0.01 C=64.00 delta=1e-05 dp=True backend=ghost
+2026-09-02 02:31:53,215 [V_adam_lr0.01_m0_C64_eps0.1 seed=2223] r50/50 eps_t=0.1 z=8.0300 acc=0.6505 mF1=0.5227 cumEps=0.791 clip%=0.01 n/s=250.03 dL2=4.1928 loss=0.7849
+2026-09-02 02:31:53,247 [done] V_adam_lr0.01_m0_C64_eps0.1 seed=2223 VAL mF1=0.5227 | TEST mF1=0.5352  (cell 10/35, new 20)
+2026-09-02 02:31:53,249 run: V_adam_lr0.01_m0_C64_eps0.5 seed=2021 rounds=50 q=0.0500 steps/round=20 local_epochs=1.00 opt=adam lr=0.01 C=64.00 delta=1e-05 dp=True backend=ghost
+2026-09-02 02:33:11,484 [V_adam_lr0.01_m0_C64_eps0.5 seed=2021] r50/50 eps_t=0.5 z=2.2414 acc=0.6796 mF1=0.6061 cumEps=3.483 clip%=0.00 n/s=88.57 dL2=4.1834 loss=0.6060
+2026-09-02 02:33:11,521 [done] V_adam_lr0.01_m0_C64_eps0.5 seed=2021 VAL mF1=0.6061 | TEST mF1=0.6053  (cell 11/35, new 21)
+2026-09-02 02:33:11,524 run: V_adam_lr0.01_m0_C64_eps0.5 seed=2223 rounds=50 q=0.0500 steps/round=20 local_epochs=1.00 opt=adam lr=0.01 C=64.00 delta=1e-05 dp=True backend=ghost
+2026-09-02 02:34:29,225 [V_adam_lr0.01_m0_C64_eps0.5 seed=2223] r50/50 eps_t=0.5 z=2.2414 acc=0.6634 mF1=0.6035 cumEps=3.483 clip%=0.00 n/s=90.10 dL2=4.1918 loss=0.6331
+2026-09-02 02:34:29,255 [done] V_adam_lr0.01_m0_C64_eps0.5 seed=2223 VAL mF1=0.6035 | TEST mF1=0.6084  (cell 11/35, new 22)
+2026-09-02 02:34:29,258 run: V_adam_lr0.01_m0_C64_eps1.0 seed=2021 rounds=50 q=0.0500 steps/round=20 local_epochs=1.00 opt=adam lr=0.01 C=64.00 delta=1e-05 dp=True backend=ghost
+2026-09-02 02:35:54,610 [V_adam_lr0.01_m0_C64_eps1.0 seed=2021] r50/50 eps_t=1 z=1.5202 acc=0.6882 mF1=0.6181 cumEps=5.966 clip%=0.00 n/s=65.46 dL2=4.1813 loss=0.5774
+2026-09-02 02:35:54,643 [done] V_adam_lr0.01_m0_C64_eps1.0 seed=2021 VAL mF1=0.6181 | TEST mF1=0.6270  (cell 12/35, new 23)
+2026-09-02 02:35:54,645 run: V_adam_lr0.01_m0_C64_eps1.0 seed=2223 rounds=50 q=0.0500 steps/round=20 local_epochs=1.00 opt=adam lr=0.01 C=64.00 delta=1e-05 dp=True backend=ghost
+2026-09-02 02:37:19,920 [V_adam_lr0.01_m0_C64_eps1.0 seed=2223] r50/50 eps_t=1 z=1.5202 acc=0.6758 mF1=0.6149 cumEps=5.966 clip%=0.00 n/s=67.70 dL2=4.1900 loss=0.5987
+2026-09-02 02:37:19,957 [done] V_adam_lr0.01_m0_C64_eps1.0 seed=2223 VAL mF1=0.6149 | TEST mF1=0.6206  (cell 12/35, new 24)
+2026-09-02 02:37:19,960 run: V_adam_lr0.01_m0_C128_nodp seed=2021 rounds=50 q=0.0500 steps/round=20 local_epochs=1.00 opt=adam lr=0.01 C=128.00 delta=1e-05 dp=False backend=ghost
+2026-09-02 02:38:30,458 [V_adam_lr0.01_m0_C128_nodp seed=2021] r50/50 eps_t=inf z=0.0000 acc=0.8288 mF1=0.7479 cumEps=0.000 clip%=0.00 n/s=0.00 dL2=3.3795 loss=0.3642
+2026-09-02 02:38:30,502 [done] V_adam_lr0.01_m0_C128_nodp seed=2021 VAL mF1=0.7479 | TEST mF1=0.7510  (cell 13/35, new 25)
+2026-09-02 02:38:30,505 run: V_adam_lr0.01_m0_C128_nodp seed=2223 rounds=50 q=0.0500 steps/round=20 local_epochs=1.00 opt=adam lr=0.01 C=128.00 delta=1e-05 dp=False backend=ghost
+2026-09-02 02:39:42,144 [V_adam_lr0.01_m0_C128_nodp seed=2223] r50/50 eps_t=inf z=0.0000 acc=0.8339 mF1=0.7555 cumEps=0.000 clip%=0.00 n/s=0.00 dL2=3.5792 loss=0.3518
+2026-09-02 02:39:42,176 [done] V_adam_lr0.01_m0_C128_nodp seed=2223 VAL mF1=0.7555 | TEST mF1=0.7666  (cell 13/35, new 26)
+2026-09-02 02:39:42,180 run: V_adam_lr0.01_m0_C128_eps0.1 seed=2021 rounds=50 q=0.0500 steps/round=20 local_epochs=1.00 opt=adam lr=0.01 C=128.00 delta=1e-05 dp=True backend=ghost
+2026-09-02 02:41:00,689 [V_adam_lr0.01_m0_C128_eps0.1 seed=2021] r50/50 eps_t=0.1 z=8.0300 acc=0.6087 mF1=0.5215 cumEps=0.791 clip%=0.00 n/s=414.16 dL2=4.1848 loss=0.8202
+2026-09-02 02:41:00,727 [done] V_adam_lr0.01_m0_C128_eps0.1 seed=2021 VAL mF1=0.5215 | TEST mF1=0.5116  (cell 14/35, new 27)
+2026-09-02 02:41:00,730 run: V_adam_lr0.01_m0_C128_eps0.1 seed=2223 rounds=50 q=0.0500 steps/round=20 local_epochs=1.00 opt=adam lr=0.01 C=128.00 delta=1e-05 dp=True backend=ghost
+2026-09-02 02:42:22,245 [V_adam_lr0.01_m0_C128_eps0.1 seed=2223] r50/50 eps_t=0.1 z=8.0300 acc=0.6219 mF1=0.4759 cumEps=0.791 clip%=0.00 n/s=430.58 dL2=4.1928 loss=0.8839
+2026-09-02 02:42:22,282 [done] V_adam_lr0.01_m0_C128_eps0.1 seed=2223 VAL mF1=0.4759 | TEST mF1=0.4838  (cell 14/35, new 28)
+2026-09-02 02:42:22,285 run: V_adam_lr0.01_m0_C128_eps0.5 seed=2021 rounds=50 q=0.0500 steps/round=20 local_epochs=1.00 opt=adam lr=0.01 C=128.00 delta=1e-05 dp=True backend=ghost
+2026-09-02 02:43:44,638 [V_adam_lr0.01_m0_C128_eps0.5 seed=2021] r50/50 eps_t=0.5 z=2.2414 acc=0.6583 mF1=0.5857 cumEps=3.483 clip%=0.00 n/s=159.19 dL2=4.1838 loss=0.6645
+2026-09-02 02:43:44,685 [done] V_adam_lr0.01_m0_C128_eps0.5 seed=2021 VAL mF1=0.5857 | TEST mF1=0.5845  (cell 15/35, new 29)
+2026-09-02 02:43:44,688 run: V_adam_lr0.01_m0_C128_eps0.5 seed=2223 rounds=50 q=0.0500 steps/round=20 local_epochs=1.00 opt=adam lr=0.01 C=128.00 delta=1e-05 dp=True backend=ghost
+2026-09-02 02:45:16,174 [V_adam_lr0.01_m0_C128_eps0.5 seed=2223] r50/50 eps_t=0.5 z=2.2414 acc=0.6558 mF1=0.5896 cumEps=3.483 clip%=0.00 n/s=150.92 dL2=4.1926 loss=0.6949
+2026-09-02 02:45:16,208 [done] V_adam_lr0.01_m0_C128_eps0.5 seed=2223 VAL mF1=0.5896 | TEST mF1=0.5985  (cell 15/35, new 30)
+2026-09-02 02:45:16,213 run: V_adam_lr0.01_m0_C128_eps1.0 seed=2021 rounds=50 q=0.0500 steps/round=20 local_epochs=1.00 opt=adam lr=0.01 C=128.00 delta=1e-05 dp=True backend=ghost
+2026-09-02 02:46:40,287 [V_adam_lr0.01_m0_C128_eps1.0 seed=2021] r50/50 eps_t=1 z=1.5202 acc=0.6715 mF1=0.6000 cumEps=5.966 clip%=0.00 n/s=112.64 dL2=4.1833 loss=0.6267
+2026-09-02 02:46:40,330 [done] V_adam_lr0.01_m0_C128_eps1.0 seed=2021 VAL mF1=0.6000 | TEST mF1=0.6073  (cell 16/35, new 31)
+2026-09-02 02:46:40,333 run: V_adam_lr0.01_m0_C128_eps1.0 seed=2223 rounds=50 q=0.0500 steps/round=20 local_epochs=1.00 opt=adam lr=0.01 C=128.00 delta=1e-05 dp=True backend=ghost
+2026-09-02 02:48:02,848 [V_adam_lr0.01_m0_C128_eps1.0 seed=2223] r50/50 eps_t=1 z=1.5202 acc=0.6623 mF1=0.5995 cumEps=5.966 clip%=0.00 n/s=111.36 dL2=4.1928 loss=0.6547
+2026-09-02 02:48:02,894 [done] V_adam_lr0.01_m0_C128_eps1.0 seed=2223 VAL mF1=0.5995 | TEST mF1=0.6056  (cell 16/35, new 32)
+2026-09-02 02:48:02,898 run: V_sgd_lr0.5_m0.9_C1_nodp seed=2021 rounds=50 q=0.0500 steps/round=20 local_epochs=1.00 opt=sgd lr=0.5 C=1.00 delta=1e-05 dp=False backend=ghost
+2026-09-02 02:49:01,841 [V_sgd_lr0.5_m0.9_C1_nodp seed=2021] r50/50 eps_t=inf z=0.0000 acc=0.7424 mF1=0.6679 cumEps=0.000 clip%=0.34 n/s=0.00 dL2=0.2543 loss=0.7193
+2026-09-02 02:49:01,880 [done] V_sgd_lr0.5_m0.9_C1_nodp seed=2021 VAL mF1=0.6679 | TEST mF1=0.6724  (cell 17/35, new 33)
+2026-09-02 02:49:01,882 run: V_sgd_lr0.5_m0.9_C1_nodp seed=2223 rounds=50 q=0.0500 steps/round=20 local_epochs=1.00 opt=sgd lr=0.5 C=1.00 delta=1e-05 dp=False backend=ghost
+2026-09-02 02:50:00,939 [V_sgd_lr0.5_m0.9_C1_nodp seed=2223] r50/50 eps_t=inf z=0.0000 acc=0.7556 mF1=0.6821 cumEps=0.000 clip%=0.34 n/s=0.00 dL2=0.2443 loss=0.7210
+2026-09-02 02:50:00,976 [done] V_sgd_lr0.5_m0.9_C1_nodp seed=2223 VAL mF1=0.6821 | TEST mF1=0.6860  (cell 17/35, new 34)
+2026-09-02 02:50:00,980 run: V_sgd_lr0.5_m0.9_C1_eps0.1 seed=2021 rounds=50 q=0.0500 steps/round=20 local_epochs=1.00 opt=sgd lr=0.5 C=1.00 delta=1e-05 dp=True backend=ghost
+2026-09-02 02:51:13,335 [V_sgd_lr0.5_m0.9_C1_eps0.1 seed=2021] r50/50 eps_t=0.1 z=8.0300 acc=0.6538 mF1=0.5110 cumEps=0.791 clip%=0.45 n/s=77.06 dL2=15.6166 loss=306.6014
+2026-09-02 02:51:13,372 [done] V_sgd_lr0.5_m0.9_C1_eps0.1 seed=2021 VAL mF1=0.5110 | TEST mF1=0.5040  (cell 18/35, new 35)
+2026-09-02 02:51:13,375 run: V_sgd_lr0.5_m0.9_C1_eps0.1 seed=2223 rounds=50 q=0.0500 steps/round=20 local_epochs=1.00 opt=sgd lr=0.5 C=1.00 delta=1e-05 dp=True backend=ghost
+2026-09-02 02:52:26,468 [V_sgd_lr0.5_m0.9_C1_eps0.1 seed=2223] r50/50 eps_t=0.1 z=8.0300 acc=0.6551 mF1=0.5651 cumEps=0.791 clip%=0.45 n/s=76.76 dL2=15.6716 loss=229.2938
+2026-09-02 02:52:26,509 [done] V_sgd_lr0.5_m0.9_C1_eps0.1 seed=2223 VAL mF1=0.5651 | TEST mF1=0.5537  (cell 18/35, new 36)
+2026-09-02 02:52:26,512 run: V_sgd_lr0.5_m0.9_C1_eps0.5 seed=2021 rounds=50 q=0.0500 steps/round=20 local_epochs=1.00 opt=sgd lr=0.5 C=1.00 delta=1e-05 dp=True backend=ghost
+2026-09-02 02:53:40,720 [V_sgd_lr0.5_m0.9_C1_eps0.5 seed=2021] r50/50 eps_t=0.5 z=2.2414 acc=0.7470 mF1=0.6741 cumEps=3.483 clip%=0.38 n/s=24.32 dL2=4.3628 loss=2.6433
+2026-09-02 02:53:40,754 [done] V_sgd_lr0.5_m0.9_C1_eps0.5 seed=2021 VAL mF1=0.6741 | TEST mF1=0.6769  (cell 19/35, new 37)
+2026-09-02 02:53:40,756 run: V_sgd_lr0.5_m0.9_C1_eps0.5 seed=2223 rounds=50 q=0.0500 steps/round=20 local_epochs=1.00 opt=sgd lr=0.5 C=1.00 delta=1e-05 dp=True backend=ghost
+2026-09-02 02:54:50,042 [V_sgd_lr0.5_m0.9_C1_eps0.5 seed=2223] r50/50 eps_t=0.5 z=2.2414 acc=0.7474 mF1=0.6770 cumEps=3.483 clip%=0.38 n/s=26.16 dL2=4.3785 loss=2.1690
+2026-09-02 02:54:50,072 [done] V_sgd_lr0.5_m0.9_C1_eps0.5 seed=2223 VAL mF1=0.6770 | TEST mF1=0.6797  (cell 19/35, new 38)
+2026-09-02 02:54:50,075 run: V_sgd_lr0.5_m0.9_C1_eps1.0 seed=2021 rounds=50 q=0.0500 steps/round=20 local_epochs=1.00 opt=sgd lr=0.5 C=1.00 delta=1e-05 dp=True backend=ghost
+2026-09-02 02:56:02,458 [V_sgd_lr0.5_m0.9_C1_eps1.0 seed=2021] r50/50 eps_t=1 z=1.5202 acc=0.7505 mF1=0.6781 cumEps=5.966 clip%=0.37 n/s=17.40 dL2=2.9656 loss=1.0549
+2026-09-02 02:56:02,497 [done] V_sgd_lr0.5_m0.9_C1_eps1.0 seed=2021 VAL mF1=0.6781 | TEST mF1=0.6821  (cell 20/35, new 39)
+2026-09-02 02:56:02,500 run: V_sgd_lr0.5_m0.9_C1_eps1.0 seed=2223 rounds=50 q=0.0500 steps/round=20 local_epochs=1.00 opt=sgd lr=0.5 C=1.00 delta=1e-05 dp=True backend=ghost
+2026-09-02 02:57:14,034 [V_sgd_lr0.5_m0.9_C1_eps1.0 seed=2223] r50/50 eps_t=1 z=1.5202 acc=0.7524 mF1=0.6795 cumEps=5.966 clip%=0.36 n/s=18.03 dL2=2.9761 loss=1.0754
+2026-09-02 02:57:14,095 [done] V_sgd_lr0.5_m0.9_C1_eps1.0 seed=2223 VAL mF1=0.6795 | TEST mF1=0.6810  (cell 20/35, new 40)
+2026-09-02 02:57:14,101 run: V_sgd_lr0.5_m0.9_C8_nodp seed=2021 rounds=50 q=0.0500 steps/round=20 local_epochs=1.00 opt=sgd lr=0.5 C=8.00 delta=1e-05 dp=False backend=ghost
+2026-09-02 02:58:17,451 [V_sgd_lr0.5_m0.9_C8_nodp seed=2021] r50/50 eps_t=inf z=0.0000 acc=0.7851 mF1=0.7071 cumEps=0.000 clip%=0.10 n/s=0.00 dL2=0.8029 loss=0.4300
+2026-09-02 02:58:17,484 [done] V_sgd_lr0.5_m0.9_C8_nodp seed=2021 VAL mF1=0.7071 | TEST mF1=0.7150  (cell 21/35, new 41)
+2026-09-02 02:58:17,486 run: V_sgd_lr0.5_m0.9_C8_nodp seed=2223 rounds=50 q=0.0500 steps/round=20 local_epochs=1.00 opt=sgd lr=0.5 C=8.00 delta=1e-05 dp=False backend=ghost
+2026-09-02 02:59:23,010 [V_sgd_lr0.5_m0.9_C8_nodp seed=2223] r50/50 eps_t=inf z=0.0000 acc=0.7834 mF1=0.7085 cumEps=0.000 clip%=0.10 n/s=0.00 dL2=0.9998 loss=0.4215
+2026-09-02 02:59:23,041 [done] V_sgd_lr0.5_m0.9_C8_nodp seed=2223 VAL mF1=0.7085 | TEST mF1=0.7169  (cell 21/35, new 42)
+2026-09-02 02:59:23,045 run: V_sgd_lr0.5_m0.9_C8_eps0.1 seed=2021 rounds=50 q=0.0500 steps/round=20 local_epochs=1.00 opt=sgd lr=0.5 C=8.00 delta=1e-05 dp=True backend=ghost
+2026-09-02 03:00:37,132 [V_sgd_lr0.5_m0.9_C8_eps0.1 seed=2021] r50/50 eps_t=0.1 z=8.0300 acc=0.3401 mF1=0.1217 cumEps=0.791 clip%=0.12 n/s=151.86 dL2=124.7924 loss=1202468.7748
+2026-09-02 03:00:37,165 [done] V_sgd_lr0.5_m0.9_C8_eps0.1 seed=2021 VAL mF1=0.1217 | TEST mF1=0.1196  (cell 22/35, new 43)
+2026-09-02 03:00:37,168 run: V_sgd_lr0.5_m0.9_C8_eps0.1 seed=2223 rounds=50 q=0.0500 steps/round=20 local_epochs=1.00 opt=sgd lr=0.5 C=8.00 delta=1e-05 dp=True backend=ghost
+2026-09-02 03:01:53,462 [V_sgd_lr0.5_m0.9_C8_eps0.1 seed=2223] r50/50 eps_t=0.1 z=8.0300 acc=0.3283 mF1=0.0990 cumEps=0.791 clip%=0.11 n/s=144.45 dL2=125.3530 loss=971410.6432
+2026-09-02 03:01:53,495 [done] V_sgd_lr0.5_m0.9_C8_eps0.1 seed=2223 VAL mF1=0.0990 | TEST mF1=0.0987  (cell 22/35, new 44)
+2026-09-02 03:01:53,498 run: V_sgd_lr0.5_m0.9_C8_eps0.5 seed=2021 rounds=50 q=0.0500 steps/round=20 local_epochs=1.00 opt=sgd lr=0.5 C=8.00 delta=1e-05 dp=True backend=ghost
+2026-09-02 03:03:08,843 [V_sgd_lr0.5_m0.9_C8_eps0.5 seed=2021] r50/50 eps_t=0.5 z=2.2414 acc=0.4883 mF1=0.2543 cumEps=3.483 clip%=0.07 n/s=65.05 dL2=34.8327 loss=3427.3299
+2026-09-02 03:03:08,886 [done] V_sgd_lr0.5_m0.9_C8_eps0.5 seed=2021 VAL mF1=0.2543 | TEST mF1=0.2527  (cell 23/35, new 45)
+2026-09-02 03:03:08,889 run: V_sgd_lr0.5_m0.9_C8_eps0.5 seed=2223 rounds=50 q=0.0500 steps/round=20 local_epochs=1.00 opt=sgd lr=0.5 C=8.00 delta=1e-05 dp=True backend=ghost
+2026-09-02 03:04:27,087 [V_sgd_lr0.5_m0.9_C8_eps0.5 seed=2223] r50/50 eps_t=0.5 z=2.2414 acc=0.4782 mF1=0.2817 cumEps=3.483 clip%=0.08 n/s=61.35 dL2=34.9854 loss=3033.9188
+2026-09-02 03:04:27,125 [done] V_sgd_lr0.5_m0.9_C8_eps0.5 seed=2223 VAL mF1=0.2817 | TEST mF1=0.2866  (cell 23/35, new 46)
+2026-09-02 03:04:27,128 run: V_sgd_lr0.5_m0.9_C8_eps1.0 seed=2021 rounds=50 q=0.0500 steps/round=20 local_epochs=1.00 opt=sgd lr=0.5 C=8.00 delta=1e-05 dp=True backend=ghost
+2026-09-02 03:05:44,005 [V_sgd_lr0.5_m0.9_C8_eps1.0 seed=2021] r50/50 eps_t=1 z=1.5202 acc=0.6233 mF1=0.4768 cumEps=5.966 clip%=0.12 n/s=31.64 dL2=23.6329 loss=542.1603
+2026-09-02 03:05:44,042 [done] V_sgd_lr0.5_m0.9_C8_eps1.0 seed=2021 VAL mF1=0.4768 | TEST mF1=0.4715  (cell 24/35, new 47)
+2026-09-02 03:05:44,045 run: V_sgd_lr0.5_m0.9_C8_eps1.0 seed=2223 rounds=50 q=0.0500 steps/round=20 local_epochs=1.00 opt=sgd lr=0.5 C=8.00 delta=1e-05 dp=True backend=ghost
+2026-09-02 03:07:01,249 [V_sgd_lr0.5_m0.9_C8_eps1.0 seed=2223] r50/50 eps_t=1 z=1.5202 acc=0.6316 mF1=0.4806 cumEps=5.966 clip%=0.12 n/s=31.99 dL2=23.7264 loss=488.8711
+2026-09-02 03:07:01,293 [done] V_sgd_lr0.5_m0.9_C8_eps1.0 seed=2223 VAL mF1=0.4806 | TEST mF1=0.4796  (cell 24/35, new 48)
+2026-09-02 03:07:01,296 run: V_sgd_lr2_m0.9_C1_nodp seed=2021 rounds=50 q=0.0500 steps/round=20 local_epochs=1.00 opt=sgd lr=2 C=1.00 delta=1e-05 dp=False backend=ghost
+2026-09-02 03:08:06,424 [V_sgd_lr2_m0.9_C1_nodp seed=2021] r50/50 eps_t=inf z=0.0000 acc=0.7563 mF1=0.6911 cumEps=0.000 clip%=0.30 n/s=0.00 dL2=0.8505 loss=0.7003
+2026-09-02 03:08:06,453 [done] V_sgd_lr2_m0.9_C1_nodp seed=2021 VAL mF1=0.6911 | TEST mF1=0.6961  (cell 25/35, new 49)
+2026-09-02 03:08:06,456 run: V_sgd_lr2_m0.9_C1_nodp seed=2223 rounds=50 q=0.0500 steps/round=20 local_epochs=1.00 opt=sgd lr=2 C=1.00 delta=1e-05 dp=False backend=ghost
+2026-09-02 03:09:10,634 [V_sgd_lr2_m0.9_C1_nodp seed=2223] r50/50 eps_t=inf z=0.0000 acc=0.7663 mF1=0.6975 cumEps=0.000 clip%=0.31 n/s=0.00 dL2=0.9151 loss=0.7124
+2026-09-02 03:09:10,670 [done] V_sgd_lr2_m0.9_C1_nodp seed=2223 VAL mF1=0.6975 | TEST mF1=0.7025  (cell 25/35, new 50)
+2026-09-02 03:09:10,674 run: V_sgd_lr2_m0.9_C1_eps0.1 seed=2021 rounds=50 q=0.0500 steps/round=20 local_epochs=1.00 opt=sgd lr=2 C=1.00 delta=1e-05 dp=True backend=ghost
+2026-09-02 03:10:25,773 [V_sgd_lr2_m0.9_C1_eps0.1 seed=2021] r50/50 eps_t=0.1 z=8.0300 acc=0.3130 mF1=0.0954 cumEps=0.791 clip%=0.36 n/s=44.22 dL2=62.4758 loss=79262.5466
+2026-09-02 03:10:25,806 [done] V_sgd_lr2_m0.9_C1_eps0.1 seed=2021 VAL mF1=0.0954 | TEST mF1=0.0955  (cell 26/35, new 51)
+2026-09-02 03:10:25,810 run: V_sgd_lr2_m0.9_C1_eps0.1 seed=2223 rounds=50 q=0.0500 steps/round=20 local_epochs=1.00 opt=sgd lr=2 C=1.00 delta=1e-05 dp=True backend=ghost
+2026-09-02 03:11:36,453 [V_sgd_lr2_m0.9_C1_eps0.1 seed=2223] r50/50 eps_t=0.1 z=8.0300 acc=0.3283 mF1=0.0989 cumEps=0.791 clip%=0.26 n/s=50.78 dL2=62.7033 loss=56452.4914
+2026-09-02 03:11:36,487 [done] V_sgd_lr2_m0.9_C1_eps0.1 seed=2223 VAL mF1=0.0989 | TEST mF1=0.0987  (cell 26/35, new 52)
+2026-09-02 03:11:36,490 run: V_sgd_lr2_m0.9_C1_eps0.5 seed=2021 rounds=50 q=0.0500 steps/round=20 local_epochs=1.00 opt=sgd lr=2 C=1.00 delta=1e-05 dp=True backend=ghost
+2026-09-02 03:12:54,141 [V_sgd_lr2_m0.9_C1_eps0.5 seed=2021] r50/50 eps_t=0.5 z=2.2414 acc=0.6514 mF1=0.5936 cumEps=3.483 clip%=0.40 n/s=23.73 dL2=17.4889 loss=289.4648
+2026-09-02 03:12:54,180 [done] V_sgd_lr2_m0.9_C1_eps0.5 seed=2021 VAL mF1=0.5936 | TEST mF1=0.5939  (cell 27/35, new 53)
+2026-09-02 03:12:54,184 run: V_sgd_lr2_m0.9_C1_eps0.5 seed=2223 rounds=50 q=0.0500 steps/round=20 local_epochs=1.00 opt=sgd lr=2 C=1.00 delta=1e-05 dp=True backend=ghost
+2026-09-02 03:14:19,639 [V_sgd_lr2_m0.9_C1_eps0.5 seed=2223] r50/50 eps_t=0.5 z=2.2414 acc=0.6629 mF1=0.5997 cumEps=3.483 clip%=0.40 n/s=23.73 dL2=17.5640 loss=187.4418
+2026-09-02 03:14:19,674 [done] V_sgd_lr2_m0.9_C1_eps0.5 seed=2223 VAL mF1=0.5997 | TEST mF1=0.5958  (cell 27/35, new 54)
+2026-09-02 03:14:19,677 run: V_sgd_lr2_m0.9_C1_eps1.0 seed=2021 rounds=50 q=0.0500 steps/round=20 local_epochs=1.00 opt=sgd lr=2 C=1.00 delta=1e-05 dp=True backend=ghost
+2026-09-02 03:15:38,587 [V_sgd_lr2_m0.9_C1_eps1.0 seed=2021] r50/50 eps_t=1 z=1.5202 acc=0.7411 mF1=0.6734 cumEps=5.966 clip%=0.36 n/s=17.82 dL2=11.8407 loss=44.5560
+2026-09-02 03:15:38,616 [done] V_sgd_lr2_m0.9_C1_eps1.0 seed=2021 VAL mF1=0.6734 | TEST mF1=0.6706  (cell 28/35, new 55)
+2026-09-02 03:15:38,618 run: V_sgd_lr2_m0.9_C1_eps1.0 seed=2223 rounds=50 q=0.0500 steps/round=20 local_epochs=1.00 opt=sgd lr=2 C=1.00 delta=1e-05 dp=True backend=ghost
+2026-09-02 03:16:57,868 [V_sgd_lr2_m0.9_C1_eps1.0 seed=2223] r50/50 eps_t=1 z=1.5202 acc=0.7244 mF1=0.6622 cumEps=5.966 clip%=0.36 n/s=17.97 dL2=11.9110 loss=32.2340
+2026-09-02 03:16:57,910 [done] V_sgd_lr2_m0.9_C1_eps1.0 seed=2223 VAL mF1=0.6622 | TEST mF1=0.6684  (cell 28/35, new 56)
+2026-09-02 03:16:57,913 run: V_sgd_lr2_m0.9_C8_nodp seed=2021 rounds=50 q=0.0500 steps/round=20 local_epochs=1.00 opt=sgd lr=2 C=8.00 delta=1e-05 dp=False backend=ghost
+2026-09-02 03:18:15,843 [V_sgd_lr2_m0.9_C8_nodp seed=2021] r50/50 eps_t=inf z=0.0000 acc=0.3891 mF1=0.2183 cumEps=0.000 clip%=0.01 n/s=0.00 dL2=2.9101 loss=1.0407
+2026-09-02 03:18:15,877 [done] V_sgd_lr2_m0.9_C8_nodp seed=2021 VAL mF1=0.2183 | TEST mF1=0.2195  (cell 29/35, new 57)
+2026-09-02 03:18:15,881 run: V_sgd_lr2_m0.9_C8_nodp seed=2223 rounds=50 q=0.0500 steps/round=20 local_epochs=1.00 opt=sgd lr=2 C=8.00 delta=1e-05 dp=False backend=ghost
+2026-09-02 03:19:24,058 [V_sgd_lr2_m0.9_C8_nodp seed=2223] r50/50 eps_t=inf z=0.0000 acc=0.6598 mF1=0.5652 cumEps=0.000 clip%=0.02 n/s=0.00 dL2=2.5902 loss=0.6907
+2026-09-02 03:19:24,105 [done] V_sgd_lr2_m0.9_C8_nodp seed=2223 VAL mF1=0.5652 | TEST mF1=0.5757  (cell 29/35, new 58)
+2026-09-02 03:19:24,107 run: V_sgd_lr2_m0.9_C8_eps0.1 seed=2021 rounds=50 q=0.0500 steps/round=20 local_epochs=1.00 opt=sgd lr=2 C=8.00 delta=1e-05 dp=True backend=ghost
+2026-09-02 03:20:44,691 [V_sgd_lr2_m0.9_C8_eps0.1 seed=2021] r50/50 eps_t=0.1 z=8.0300 acc=0.3283 mF1=0.0989 cumEps=0.791 clip%=0.14 n/s=110.31 dL2=498.8566 loss=328299151.7177
+2026-09-02 03:20:44,722 [done] V_sgd_lr2_m0.9_C8_eps0.1 seed=2021 VAL mF1=0.0989 | TEST mF1=0.0987  (cell 30/35, new 59)
+2026-09-02 03:20:44,724 run: V_sgd_lr2_m0.9_C8_eps0.1 seed=2223 rounds=50 q=0.0500 steps/round=20 local_epochs=1.00 opt=sgd lr=2 C=8.00 delta=1e-05 dp=True backend=ghost
+2026-09-02 03:21:57,945 [V_sgd_lr2_m0.9_C8_eps0.1 seed=2223] r50/50 eps_t=0.1 z=8.0300 acc=0.3131 mF1=0.0955 cumEps=0.791 clip%=0.14 n/s=92.88 dL2=501.1274 loss=229764789.2840
+2026-09-02 03:21:57,984 [done] V_sgd_lr2_m0.9_C8_eps0.1 seed=2223 VAL mF1=0.0955 | TEST mF1=0.0957  (cell 30/35, new 60)
+2026-09-02 03:21:57,987 run: V_sgd_lr2_m0.9_C8_eps0.5 seed=2021 rounds=50 q=0.0500 steps/round=20 local_epochs=1.00 opt=sgd lr=2 C=8.00 delta=1e-05 dp=True backend=ghost
+2026-09-02 03:23:04,976 [V_sgd_lr2_m0.9_C8_eps0.5 seed=2021] r50/50 eps_t=0.5 z=2.2414 acc=0.3283 mF1=0.0989 cumEps=3.483 clip%=0.08 n/s=56.03 dL2=139.2408 loss=884700.4065
+2026-09-02 03:23:05,002 [done] V_sgd_lr2_m0.9_C8_eps0.5 seed=2021 VAL mF1=0.0989 | TEST mF1=0.0987  (cell 31/35, new 61)
+2026-09-02 03:23:05,005 run: V_sgd_lr2_m0.9_C8_eps0.5 seed=2223 rounds=50 q=0.0500 steps/round=20 local_epochs=1.00 opt=sgd lr=2 C=8.00 delta=1e-05 dp=True backend=ghost
+2026-09-02 03:24:21,077 [V_sgd_lr2_m0.9_C8_eps0.5 seed=2223] r50/50 eps_t=0.5 z=2.2414 acc=0.3283 mF1=0.0989 cumEps=3.483 clip%=0.08 n/s=50.15 dL2=139.8471 loss=769109.8092
+2026-09-02 03:24:21,122 [done] V_sgd_lr2_m0.9_C8_eps0.5 seed=2223 VAL mF1=0.0989 | TEST mF1=0.0987  (cell 31/35, new 62)
+2026-09-02 03:24:21,125 run: V_sgd_lr2_m0.9_C8_eps1.0 seed=2021 rounds=50 q=0.0500 steps/round=20 local_epochs=1.00 opt=sgd lr=2 C=8.00 delta=1e-05 dp=True backend=ghost
+2026-09-02 03:25:28,884 [V_sgd_lr2_m0.9_C8_eps1.0 seed=2021] r50/50 eps_t=1 z=1.5202 acc=0.3283 mF1=0.0989 cumEps=5.966 clip%=0.07 n/s=42.27 dL2=94.4394 loss=153166.9744
+2026-09-02 03:25:28,912 [done] V_sgd_lr2_m0.9_C8_eps1.0 seed=2021 VAL mF1=0.0989 | TEST mF1=0.0987  (cell 32/35, new 63)
+2026-09-02 03:25:28,915 run: V_sgd_lr2_m0.9_C8_eps1.0 seed=2223 rounds=50 q=0.0500 steps/round=20 local_epochs=1.00 opt=sgd lr=2 C=8.00 delta=1e-05 dp=True backend=ghost
+2026-09-02 03:26:33,836 [V_sgd_lr2_m0.9_C8_eps1.0 seed=2223] r50/50 eps_t=1 z=1.5202 acc=0.3283 mF1=0.0989 cumEps=5.966 clip%=0.06 n/s=39.53 dL2=94.8518 loss=119260.9167
+2026-09-02 03:26:33,862 [done] V_sgd_lr2_m0.9_C8_eps1.0 seed=2223 VAL mF1=0.0989 | TEST mF1=0.0987  (cell 32/35, new 64)
+2026-09-02 03:26:33,865 run: V_adam_lr0.01_m0_C1e+09_nodp seed=2021 rounds=50 q=0.0500 steps/round=20 local_epochs=1.00 opt=adam lr=0.01 C=1000000000.00 delta=1e-05 dp=False backend=ghost
+2026-09-02 03:27:44,710 [V_adam_lr0.01_m0_C1e+09_nodp seed=2021] r50/50 eps_t=inf z=0.0000 acc=0.8289 mF1=0.7569 cumEps=0.000 clip%=0.00 n/s=0.00 dL2=3.6789 loss=0.3470
+2026-09-02 03:27:44,738 [done] V_adam_lr0.01_m0_C1e+09_nodp seed=2021 VAL mF1=0.7569 | TEST mF1=0.7653  (cell 33/35, new 65)
+2026-09-02 03:27:44,741 run: V_adam_lr0.01_m0_C1e+09_nodp seed=2223 rounds=50 q=0.0500 steps/round=20 local_epochs=1.00 opt=adam lr=0.01 C=1000000000.00 delta=1e-05 dp=False backend=ghost
+2026-09-02 03:28:50,786 [V_adam_lr0.01_m0_C1e+09_nodp seed=2223] r50/50 eps_t=inf z=0.0000 acc=0.8405 mF1=0.7612 cumEps=0.000 clip%=0.00 n/s=0.00 dL2=3.7089 loss=0.3583
+2026-09-02 03:28:50,833 [done] V_adam_lr0.01_m0_C1e+09_nodp seed=2223 VAL mF1=0.7612 | TEST mF1=0.7714  (cell 33/35, new 66)
+2026-09-02 03:28:50,838 run: V_sgd_lr0.5_m0.9_C1e+09_nodp seed=2021 rounds=50 q=0.0500 steps/round=20 local_epochs=1.00 opt=sgd lr=0.5 C=1000000000.00 delta=1e-05 dp=False backend=ghost
+2026-09-02 03:30:05,371 [V_sgd_lr0.5_m0.9_C1e+09_nodp seed=2021] r50/50 eps_t=inf z=0.0000 acc=0.7760 mF1=0.7029 cumEps=0.000 clip%=0.00 n/s=0.00 dL2=1.2050 loss=0.4010
+2026-09-02 03:30:05,421 [done] V_sgd_lr0.5_m0.9_C1e+09_nodp seed=2021 VAL mF1=0.7029 | TEST mF1=0.7115  (cell 34/35, new 67)
+2026-09-02 03:30:05,424 run: V_sgd_lr0.5_m0.9_C1e+09_nodp seed=2223 rounds=50 q=0.0500 steps/round=20 local_epochs=1.00 opt=sgd lr=0.5 C=1000000000.00 delta=1e-05 dp=False backend=ghost
+2026-09-02 03:31:10,935 [V_sgd_lr0.5_m0.9_C1e+09_nodp seed=2223] r50/50 eps_t=inf z=0.0000 acc=0.7749 mF1=0.7019 cumEps=0.000 clip%=0.00 n/s=0.00 dL2=1.4080 loss=0.4226
+2026-09-02 03:31:10,974 [done] V_sgd_lr0.5_m0.9_C1e+09_nodp seed=2223 VAL mF1=0.7019 | TEST mF1=0.7122  (cell 34/35, new 68)
+2026-09-02 03:31:10,977 run: V_sgd_lr2_m0.9_C1e+09_nodp seed=2021 rounds=50 q=0.0500 steps/round=20 local_epochs=1.00 opt=sgd lr=2 C=1000000000.00 delta=1e-05 dp=False backend=ghost
+2026-09-02 03:32:12,994 [V_sgd_lr2_m0.9_C1e+09_nodp seed=2021] r50/50 eps_t=inf z=0.0000 acc=0.3130 mF1=0.0954 cumEps=0.000 clip%=0.00 n/s=0.00 dL2=nan loss=nan
+2026-09-02 03:32:13,025 [done] V_sgd_lr2_m0.9_C1e+09_nodp seed=2021 VAL mF1=0.0954 | TEST mF1=0.0955  (cell 35/35, new 69)
+2026-09-02 03:32:13,028 run: V_sgd_lr2_m0.9_C1e+09_nodp seed=2223 rounds=50 q=0.0500 steps/round=20 local_epochs=1.00 opt=sgd lr=2 C=1000000000.00 delta=1e-05 dp=False backend=ghost
+2026-09-02 03:33:15,072 [V_sgd_lr2_m0.9_C1e+09_nodp seed=2223] r50/50 eps_t=inf z=0.0000 acc=0.3130 mF1=0.0954 cumEps=0.000 clip%=0.00 n/s=0.00 dL2=nan loss=nan
+2026-09-02 03:33:15,097 [done] V_sgd_lr2_m0.9_C1e+09_nodp seed=2223 VAL mF1=0.0954 | TEST mF1=0.0955  (cell 35/35, new 70)
+
+new runs executed: 70   already present: 0

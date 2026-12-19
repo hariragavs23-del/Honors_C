@@ -1,0 +1,7 @@
+stage,accuracy,d_accuracy,macro_f1,d_macro_f1,attributable_to
+"Centralized RandomForest (100 trees, full pool)",0.934702,,0.855764,,ceiling
+"Centralized MLP, tuned + converged (lr=3e-4, 158k steps)",0.865486,-0.069216,0.790204,-0.065560,model class (RF -> MLP)
+"Federated NoDP, unclipped, 10,000 steps",0.861705,-0.003781,0.791784,0.001580,federation itself
+"Federated NoDP, unclipped, 1,000 steps",0.838492,-0.023213,0.773120,-0.018664,training budget (10k -> 1k steps)
+"Federated NoDP, clipped at tuned C=8, 1,000 steps",0.793978,-0.044514,0.731979,-0.041141,clipping bias at the TUNED C
+"Federated DP, C=8, eps_t=1.0, 1,000 steps",0.753636,-0.040342,0.691060,-0.040919,Gaussian noise at eps_t=1.0

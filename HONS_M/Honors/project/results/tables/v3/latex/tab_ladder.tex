@@ -1,0 +1,20 @@
+\begin{table*}[t]
+\caption{Where the utility goes. Each row is a completed configuration (3 seeds);
+each $\Delta$ is the change from the row above. Both columns telescope exactly to
+the final row. The largest single loss is the model class; clipping bias and
+Gaussian noise are equal partners; federation itself costs almost nothing.}
+\label{tab:ladder}
+\small
+\begin{tabular}{lccccl}
+\toprule
+Configuration & Accuracy & $\Delta$acc & Macro-F1 & $\Delta$F1 & Attributable to \\
+\midrule
+Centralized RandomForest (100 trees, full pool) & 0.9347 & --- & 0.8558 & --- & ceiling \\
+Centralized MLP, tuned + converged ($lr{=}3\times10^{-4}$, 158k steps) & 0.8655 & -0.0692 & 0.7902 & -0.0656 & model class (RF $\to$ MLP) \\
+Federated NoDP, unclipped, 10,000 steps & 0.8617 & -0.0038 & 0.7918 & +0.0016 & federation itself \\
+Federated NoDP, unclipped, 1,000 steps & 0.8385 & -0.0232 & 0.7731 & -0.0187 & training budget (10k $\to$ 1k steps) \\
+Federated NoDP, clipped at tuned $C{=}8$, 1,000 steps & 0.7940 & -0.0445 & 0.7320 & -0.0411 & clipping bias at the tuned $C$ \\
+Federated DP, $C{=}8$, $\epsilon_t{=}1.0$, 1,000 steps & 0.7536 & -0.0403 & 0.6911 & -0.0409 & Gaussian noise at $\epsilon_t{=}1.0$ \\
+\bottomrule
+\end{tabular}
+\end{table*}

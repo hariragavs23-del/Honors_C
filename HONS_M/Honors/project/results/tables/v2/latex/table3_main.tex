@@ -1,0 +1,20 @@
+\begin{table}[t]
+\centering
+\caption{Edge-IIoTset privacy--utility under corrected DP-SGD FedAvg (mean$\pm$std over 5 seeds, 50 rounds, $\delta=10^{-5}$). Cumulative $\epsilon$ is the exact example-level R\'enyi-DP composition.}
+\label{tab:main}
+\begin{tabular}{lrrccc}
+\toprule
+Method & $\epsilon_t$ & Cum.\ $\epsilon$ & Accuracy & Macro-F1 & Weighted-F1 \\
+\midrule
+NoDP & -- & 0.00 & 0.7355$\pm$0.0117 & 0.6719$\pm$0.0134 & 0.7281$\pm$0.0119 \\
+Static-0.1 & 0.1 & 0.79 & 0.6570$\pm$0.0156 & 0.5254$\pm$0.0287 & 0.6490$\pm$0.0142 \\
+Static-0.2 & 0.2 & 1.53 & 0.7117$\pm$0.0046 & 0.6218$\pm$0.0127 & 0.7008$\pm$0.0066 \\
+Static-0.3 & 0.3 & 2.22 & 0.7206$\pm$0.0051 & 0.6505$\pm$0.0039 & 0.7095$\pm$0.0040 \\
+Static-0.5 & 0.5 & 3.48 & 0.7306$\pm$0.0096 & 0.6638$\pm$0.0118 & 0.7216$\pm$0.0103 \\
+Static-1.0 & 1 & 5.97 & 0.7363$\pm$0.0068 & 0.6690$\pm$0.0114 & 0.7279$\pm$0.0075 \\
+Static-2.0 & 2 & 9.97 & 0.7361$\pm$0.0069 & 0.6684$\pm$0.0089 & 0.7271$\pm$0.0073 \\
+Static-5.0 & 5 & 21.51 & 0.7382$\pm$0.0078 & 0.6720$\pm$0.0089 & 0.7292$\pm$0.0081 \\
+Static-10.0 & 10 & 39.89 & 0.7381$\pm$0.0072 & 0.6743$\pm$0.0087 & 0.7308$\pm$0.0078 \\
+\bottomrule
+\end{tabular}
+\end{table}

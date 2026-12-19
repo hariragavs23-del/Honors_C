@@ -1,0 +1,221 @@
+
+==============================================================================
+STAGE 2.5 SMOKE - corrected DQN env (paper Eqs. 3-5)
+==============================================================================
+seed                 = 42
+episodes             = 2
+rounds per episode   = 50  (paper Tmax)
+n_epochs_per_round   = 1  (smoke only; Stage 3b uses 5)
+batch_size           = 128
+lr                   = 0.001
+clip_norm            = 1.0
+delta                = 1e-05
+partition            = Dirichlet(alpha=0.5, seed=42)
+max_total_epsilon    = 10.0
+probe_batch_size (tau) = 1280
+probe_per_client (kappa) = 128
+log path             = D:\HONORS_MANO\HONS_M\Honors\project\results\tables\stage2_5_env_smoke.log
+json path            = D:\HONORS_MANO\HONS_M\Honors\project\results\tables\stage2_5_env_smoke.json
+C:\Users\raven\AppData\Local\Programs\Python\Python311\Lib\site-packages\sklearn\base.py:525: InconsistentVersionWarning: Trying to unpickle estimator LabelEncoder from version 1.8.0 when using version 1.9.0. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:
+https://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations
+  warnings.warn(
+
+encoder class order: ['DDoS', 'MITM', 'Malware', 'Normal', 'Reconnaissance']
+
+==============================================================================
+DATA
+==============================================================================
+pool X shape = (126237, 42)  y shape = (126237,)
+pool class distribution: {'DDoS': 39502, 'MITM': 970, 'Malware': 41419, 'Normal': 19441, 'Reconnaissance': 24905}
+per-client sizes: [13573, 12879, 16845, 22200, 3968, 12086, 11969, 1500, 14817, 16400]
+test X shape = (31563, 42), expected 31563
+test class distribution: {'DDoS': 9894, 'MITM': 244, 'Malware': 10333, 'Normal': 4860, 'Reconnaissance': 6232}
+
+==============================================================================
+C1 - action space
+==============================================================================
+env.action_set() (module-level constant): (0.1, 0.5, 1.0, 2.0, 5.0)
+OK: action space is exactly [0.1, 0.5, 1.0, 2.0, 5.0] in paper order
+
+env observation space: Box(0.0, 1.0, (5,), float32)
+env action space: Discrete(5)
+
+==============================================================================
+EPISODE 1 of 2
+==============================================================================
+initial state s_0 = [0.00773057 1.         0.8546875  0.3353351  0.        ]  (acc_0=0.0077 rho_0=1.0000 tau_0=0.8547 kappa_0=0.3353 phi_0=0.0000)
+initial weights L2 norm = 12.397519
+initial accuracy (untrained model) = 0.0077
+  r 1: action=0 eps= 0.1 sig=48.45 acc=0.0077 tau=0.8477 kap=0.3070 rho=0.9815 phi=0.0200 rdp_eps=0.1853 r=128.69 [T=1.5 P=-0.002 S=127.1 B=0 D=0] probe={'DDoS': 412, 'MITM': 11, 'Malware': 403, 'Normal': 195, 'Reconnaissance': 259}
+  r 2: action=3 eps= 2.0 sig= 2.42 acc=0.0077 tau=0.8477 kap=0.3050 rho=0.9108 phi=0.0400 rdp_eps=0.8920 r=128.65 [T=1.5 P=-0.040 S=127.1 B=0 D=0] probe={'DDoS': 400, 'MITM': 11, 'Malware': 417, 'Normal': 195, 'Reconnaissance': 257}
+  r 3: action=3 eps= 2.0 sig= 2.42 acc=0.0083 tau=0.8531 kap=0.3161 rho=0.8713 phi=0.0600 rdp_eps=1.2875 r=129.59 [T=1.7 P=-0.040 S=128.0 B=0 D=0] probe={'DDoS': 401, 'MITM': 9, 'Malware': 420, 'Normal': 188, 'Reconnaissance': 262}
+  r 4: action=2 eps= 1.0 sig= 4.84 acc=0.0195 tau=0.8422 kap=0.3125 rho=0.8648 phi=0.0800 rdp_eps=1.3524 r=130.22 [T=3.9 P=-0.020 S=126.3 B=0 D=0] probe={'DDoS': 428, 'MITM': 12, 'Malware': 364, 'Normal': 202, 'Reconnaissance': 274}
+  r 5: action=2 eps= 1.0 sig= 4.84 acc=0.1484 tau=0.8398 kap=0.3243 rho=0.8583 phi=0.1000 rdp_eps=1.4173 r=155.64 [T=29.7 P=-0.020 S=126.0 B=0 D=0] probe={'DDoS': 381, 'MITM': 10, 'Malware': 436, 'Normal': 205, 'Reconnaissance': 248}
+  r 6: action=4 eps= 5.0 sig= 0.97 acc=0.3112 tau=0.8438 kap=0.3086 rho=0.7219 phi=0.1200 rdp_eps=2.7810 r=188.71 [T=62.2 P=-0.100 S=126.6 B=0 D=0] probe={'DDoS': 425, 'MITM': 10, 'Malware': 413, 'Normal': 200, 'Reconnaissance': 232}
+  r 7: action=0 eps= 0.1 sig=48.45 acc=0.3113 tau=0.8414 kap=0.3247 rho=0.7219 phi=0.1400 rdp_eps=2.7813 r=188.47 [T=62.3 P=-0.002 S=126.2 B=0 D=0] probe={'DDoS': 384, 'MITM': 5, 'Malware': 428, 'Normal': 203, 'Reconnaissance': 260}
+  r 8: action=3 eps= 2.0 sig= 2.42 acc=0.3111 tau=0.8680 kap=0.3104 rho=0.7089 phi=0.1600 rdp_eps=2.9112 r=192.37 [T=62.2 P=-0.040 S=130.2 B=0 D=0] probe={'DDoS': 400, 'MITM': 8, 'Malware': 433, 'Normal': 169, 'Reconnaissance': 270}
+  r 9: action=1 eps= 0.5 sig= 9.69 acc=0.3094 tau=0.8398 kap=0.2755 rho=0.7081 phi=0.1800 rdp_eps=2.9193 r=187.84 [T=61.9 P=-0.010 S=126.0 B=0 D=0] probe={'DDoS': 362, 'MITM': 14, 'Malware': 431, 'Normal': 205, 'Reconnaissance': 268}
+  r10: action=0 eps= 0.1 sig=48.45 acc=0.3104 tau=0.8438 kap=0.3288 rho=0.7080 phi=0.2000 rdp_eps=2.9196 r=188.64 [T=62.1 P=-0.002 S=126.6 B=0 D=0] probe={'DDoS': 393, 'MITM': 11, 'Malware': 442, 'Normal': 200, 'Reconnaissance': 234}
+  r11: action=2 eps= 1.0 sig= 4.84 acc=0.3117 tau=0.8484 kap=0.3084 rho=0.7048 phi=0.2200 rdp_eps=2.9521 r=189.58 [T=62.3 P=-0.020 S=127.3 B=0 D=0] probe={'DDoS': 415, 'MITM': 6, 'Malware': 422, 'Normal': 194, 'Reconnaissance': 243}
+  r12: action=4 eps= 5.0 sig= 0.97 acc=0.3142 tau=0.8438 kap=0.3163 rho=0.6236 phi=0.2400 rdp_eps=3.7635 r=189.31 [T=62.8 P=-0.100 S=126.6 B=0 D=0] probe={'DDoS': 394, 'MITM': 9, 'Malware': 421, 'Normal': 200, 'Reconnaissance': 256}
+  r13: action=3 eps= 2.0 sig= 2.42 acc=0.3143 tau=0.8367 kap=0.3326 rho=0.6107 phi=0.2600 rdp_eps=3.8933 r=188.32 [T=62.9 P=-0.040 S=125.5 B=0 D=0] probe={'DDoS': 385, 'MITM': 8, 'Malware': 416, 'Normal': 209, 'Reconnaissance': 262}
+  r14: action=3 eps= 2.0 sig= 2.42 acc=0.3142 tau=0.8414 kap=0.3081 rho=0.5977 phi=0.2800 rdp_eps=4.0232 r=189.00 [T=62.8 P=-0.040 S=126.2 B=0 D=0] probe={'DDoS': 419, 'MITM': 7, 'Malware': 396, 'Normal': 203, 'Reconnaissance': 255}
+  r15: action=3 eps= 2.0 sig= 2.42 acc=0.3137 tau=0.8531 kap=0.3044 rho=0.5847 phi=0.3000 rdp_eps=4.1530 r=190.67 [T=62.7 P=-0.040 S=128.0 B=0 D=0] probe={'DDoS': 403, 'MITM': 7, 'Malware': 429, 'Normal': 188, 'Reconnaissance': 253}
+  r16: action=3 eps= 2.0 sig= 2.42 acc=0.3135 tau=0.8375 kap=0.2970 rho=0.5717 phi=0.3200 rdp_eps=4.2828 r=188.29 [T=62.7 P=-0.040 S=125.6 B=0 D=0] probe={'DDoS': 386, 'MITM': 9, 'Malware': 433, 'Normal': 208, 'Reconnaissance': 244}
+  r17: action=2 eps= 1.0 sig= 4.84 acc=0.3135 tau=0.8680 kap=0.2982 rho=0.5685 phi=0.3400 rdp_eps=4.3153 r=192.87 [T=62.7 P=-0.020 S=130.2 B=0 D=0] probe={'DDoS': 388, 'MITM': 11, 'Malware': 423, 'Normal': 169, 'Reconnaissance': 289}
+  r18: action=0 eps= 0.1 sig=48.45 acc=0.3135 tau=0.8328 kap=0.3263 rho=0.5684 phi=0.3600 rdp_eps=4.3156 r=187.63 [T=62.7 P=-0.002 S=124.9 B=0 D=0] probe={'DDoS': 420, 'MITM': 10, 'Malware': 405, 'Normal': 214, 'Reconnaissance': 231}
+  r19: action=4 eps= 5.0 sig= 0.97 acc=0.3135 tau=0.8469 kap=0.3205 rho=0.4945 phi=0.3800 rdp_eps=5.0547 r=189.62 [T=62.7 P=-0.100 S=127.0 B=0 D=0] probe={'DDoS': 412, 'MITM': 8, 'Malware': 406, 'Normal': 196, 'Reconnaissance': 258}
+  r20: action=2 eps= 1.0 sig= 4.84 acc=0.3135 tau=0.8352 kap=0.3214 rho=0.4925 phi=0.4000 rdp_eps=5.0750 r=187.95 [T=62.7 P=-0.020 S=125.3 B=0 D=0] probe={'DDoS': 381, 'MITM': 15, 'Malware': 445, 'Normal': 211, 'Reconnaissance': 228}
+  r21: action=2 eps= 1.0 sig= 4.84 acc=0.3135 tau=0.8461 kap=0.2924 rho=0.4905 phi=0.4200 rdp_eps=5.0953 r=189.59 [T=62.7 P=-0.020 S=126.9 B=0 D=0] probe={'DDoS': 424, 'MITM': 7, 'Malware': 409, 'Normal': 197, 'Reconnaissance': 243}
+  r22: action=1 eps= 0.5 sig= 9.69 acc=0.3135 tau=0.8461 kap=0.3114 rho=0.4900 phi=0.4400 rdp_eps=5.1003 r=189.60 [T=62.7 P=-0.010 S=126.9 B=0 D=0] probe={'DDoS': 397, 'MITM': 16, 'Malware': 429, 'Normal': 197, 'Reconnaissance': 241}
+  r23: action=0 eps= 0.1 sig=48.45 acc=0.3135 tau=0.8531 kap=0.3100 rho=0.4899 phi=0.4600 rdp_eps=5.1005 r=190.66 [T=62.7 P=-0.002 S=128.0 B=0 D=0] probe={'DDoS': 400, 'MITM': 10, 'Malware': 414, 'Normal': 188, 'Reconnaissance': 268}
+  r24: action=4 eps= 5.0 sig= 0.97 acc=0.3135 tau=0.8406 kap=0.3043 rho=0.4392 phi=0.4800 rdp_eps=5.6077 r=188.69 [T=62.7 P=-0.100 S=126.1 B=0 D=0] probe={'DDoS': 437, 'MITM': 13, 'Malware': 386, 'Normal': 204, 'Reconnaissance': 240}
+  r25: action=3 eps= 2.0 sig= 2.42 acc=0.3135 tau=0.8602 kap=0.3311 rho=0.4311 phi=0.5000 rdp_eps=5.6888 r=191.68 [T=62.7 P=-0.040 S=129.0 B=0 D=0] probe={'DDoS': 415, 'MITM': 8, 'Malware': 422, 'Normal': 179, 'Reconnaissance': 256}
+  r26: action=3 eps= 2.0 sig= 2.42 acc=0.3135 tau=0.8391 kap=0.3198 rho=0.4230 phi=0.5200 rdp_eps=5.7700 r=188.51 [T=62.7 P=-0.040 S=125.9 B=0 D=0] probe={'DDoS': 407, 'MITM': 7, 'Malware': 419, 'Normal': 206, 'Reconnaissance': 241}
+  r27: action=2 eps= 1.0 sig= 4.84 acc=0.3135 tau=0.8523 kap=0.3142 rho=0.4210 phi=0.5400 rdp_eps=5.7902 r=190.53 [T=62.7 P=-0.020 S=127.9 B=0 D=0] probe={'DDoS': 409, 'MITM': 10, 'Malware': 412, 'Normal': 189, 'Reconnaissance': 260}
+  r28: action=4 eps= 5.0 sig= 0.97 acc=0.3135 tau=0.8383 kap=0.3208 rho=0.3703 phi=0.5600 rdp_eps=6.2974 r=188.34 [T=62.7 P=-0.100 S=125.7 B=0 D=0] probe={'DDoS': 388, 'MITM': 8, 'Malware': 426, 'Normal': 207, 'Reconnaissance': 251}
+  r29: action=2 eps= 1.0 sig= 4.84 acc=0.3135 tau=0.8539 kap=0.3376 rho=0.3682 phi=0.5800 rdp_eps=6.3177 r=190.76 [T=62.7 P=-0.020 S=128.1 B=0 D=0] probe={'DDoS': 412, 'MITM': 14, 'Malware': 380, 'Normal': 187, 'Reconnaissance': 287}
+  r30: action=2 eps= 1.0 sig= 4.84 acc=0.3135 tau=0.8398 kap=0.3315 rho=0.3662 phi=0.6000 rdp_eps=6.3380 r=188.65 [T=62.7 P=-0.020 S=126.0 B=0 D=0] probe={'DDoS': 402, 'MITM': 8, 'Malware': 422, 'Normal': 205, 'Reconnaissance': 243}
+  r31: action=2 eps= 1.0 sig= 4.84 acc=0.3135 tau=0.8453 kap=0.2954 rho=0.3642 phi=0.6200 rdp_eps=6.3582 r=189.47 [T=62.7 P=-0.020 S=126.8 B=0 D=0] probe={'DDoS': 386, 'MITM': 10, 'Malware': 437, 'Normal': 198, 'Reconnaissance': 249}
+  r32: action=1 eps= 0.5 sig= 9.69 acc=0.3135 tau=0.8492 kap=0.2913 rho=0.3637 phi=0.6400 rdp_eps=6.3633 r=190.07 [T=62.7 P=-0.010 S=127.4 B=0 D=0] probe={'DDoS': 406, 'MITM': 4, 'Malware': 418, 'Normal': 193, 'Reconnaissance': 259}
+  r33: action=0 eps= 0.1 sig=48.45 acc=0.3135 tau=0.8438 kap=0.3082 rho=0.3636 phi=0.6600 rdp_eps=6.3635 r=189.25 [T=62.7 P=-0.002 S=126.6 B=0 D=0] probe={'DDoS': 389, 'MITM': 9, 'Malware': 427, 'Normal': 200, 'Reconnaissance': 255}
+  r34: action=2 eps= 1.0 sig= 4.84 acc=0.3135 tau=0.8555 kap=0.3073 rho=0.3616 phi=0.6800 rdp_eps=6.3838 r=190.99 [T=62.7 P=-0.020 S=128.3 B=0 D=0] probe={'DDoS': 418, 'MITM': 10, 'Malware': 409, 'Normal': 185, 'Reconnaissance': 258}
+  r35: action=4 eps= 5.0 sig= 0.97 acc=0.3135 tau=0.8469 kap=0.3050 rho=0.3109 phi=0.7000 rdp_eps=6.8909 r=189.62 [T=62.7 P=-0.100 S=127.0 B=0 D=0] probe={'DDoS': 382, 'MITM': 13, 'Malware': 429, 'Normal': 196, 'Reconnaissance': 260}
+  r36: action=0 eps= 0.1 sig=48.45 acc=0.3135 tau=0.8242 kap=0.3320 rho=0.3109 phi=0.7200 rdp_eps=6.8911 r=186.32 [T=62.7 P=-0.002 S=123.6 B=0 D=0] probe={'DDoS': 362, 'MITM': 12, 'Malware': 453, 'Normal': 225, 'Reconnaissance': 228}
+  r37: action=4 eps= 5.0 sig= 0.97 acc=0.3135 tau=0.8500 kap=0.3051 rho=0.2602 phi=0.7400 rdp_eps=7.3983 r=190.09 [T=62.7 P=-0.100 S=127.5 B=0 D=0] probe={'DDoS': 425, 'MITM': 6, 'Malware': 421, 'Normal': 192, 'Reconnaissance': 236}
+  r38: action=4 eps= 5.0 sig= 0.97 acc=0.3135 tau=0.8187 kap=0.3216 rho=0.2141 phi=0.7600 rdp_eps=7.8594 r=185.41 [T=62.7 P=-0.100 S=122.8 B=0 D=0] probe={'DDoS': 371, 'MITM': 13, 'Malware': 417, 'Normal': 232, 'Reconnaissance': 247}
+  r39: action=1 eps= 0.5 sig= 9.69 acc=0.3135 tau=0.8422 kap=0.3085 rho=0.2137 phi=0.7800 rdp_eps=7.8635 r=189.01 [T=62.7 P=-0.010 S=126.3 B=0 D=0] probe={'DDoS': 412, 'MITM': 12, 'Malware': 425, 'Normal': 202, 'Reconnaissance': 229}
+  r40: action=3 eps= 2.0 sig= 2.42 acc=0.3135 tau=0.8430 kap=0.3367 rho=0.2072 phi=0.8000 rdp_eps=7.9284 r=189.10 [T=62.7 P=-0.040 S=126.4 B=0 D=0] probe={'DDoS': 433, 'MITM': 7, 'Malware': 396, 'Normal': 201, 'Reconnaissance': 243}
+  r41: action=0 eps= 0.1 sig=48.45 acc=0.3135 tau=0.8359 kap=0.3315 rho=0.2071 phi=0.8200 rdp_eps=7.9285 r=188.08 [T=62.7 P=-0.002 S=125.4 B=0 D=0] probe={'DDoS': 408, 'MITM': 11, 'Malware': 405, 'Normal': 210, 'Reconnaissance': 246}
+  r42: action=3 eps= 2.0 sig= 2.42 acc=0.3135 tau=0.8391 kap=0.3227 rho=0.2007 phi=0.8400 rdp_eps=7.9934 r=188.51 [T=62.7 P=-0.040 S=125.9 B=0 D=0] probe={'DDoS': 396, 'MITM': 14, 'Malware': 414, 'Normal': 206, 'Reconnaissance': 250}
+  r43: action=3 eps= 2.0 sig= 2.42 acc=0.3135 tau=0.8531 kap=0.3147 rho=0.1942 phi=0.8600 rdp_eps=8.0584 r=190.62 [T=62.7 P=-0.040 S=128.0 B=0 D=0] probe={'DDoS': 412, 'MITM': 6, 'Malware': 434, 'Normal': 188, 'Reconnaissance': 240}
+  r44: action=1 eps= 0.5 sig= 9.69 acc=0.3135 tau=0.8492 kap=0.3014 rho=0.1938 phi=0.8800 rdp_eps=8.0624 r=190.07 [T=62.7 P=-0.010 S=127.4 B=0 D=0] probe={'DDoS': 426, 'MITM': 13, 'Malware': 397, 'Normal': 193, 'Reconnaissance': 251}
+  r45: action=0 eps= 0.1 sig=48.45 acc=0.3135 tau=0.8531 kap=0.3238 rho=0.1937 phi=0.9000 rdp_eps=8.0626 r=190.66 [T=62.7 P=-0.002 S=128.0 B=0 D=0] probe={'DDoS': 415, 'MITM': 7, 'Malware': 439, 'Normal': 188, 'Reconnaissance': 231}
+  r46: action=4 eps= 5.0 sig= 0.97 acc=0.3135 tau=0.8484 kap=0.3066 rho=0.1532 phi=0.9200 rdp_eps=8.4683 r=189.86 [T=62.7 P=-0.100 S=127.3 B=0 D=0] probe={'DDoS': 389, 'MITM': 5, 'Malware': 421, 'Normal': 194, 'Reconnaissance': 271}
+  r47: action=2 eps= 1.0 sig= 4.84 acc=0.3135 tau=0.8422 kap=0.3169 rho=0.1515 phi=0.9400 rdp_eps=8.4845 r=189.00 [T=62.7 P=-0.020 S=126.3 B=0 D=0] probe={'DDoS': 400, 'MITM': 12, 'Malware': 424, 'Normal': 202, 'Reconnaissance': 242}
+  r48: action=4 eps= 5.0 sig= 0.97 acc=0.3145 tau=0.8430 kap=0.3183 rho=0.1110 phi=0.9600 rdp_eps=8.8902 r=189.24 [T=62.9 P=-0.100 S=126.4 B=0 D=0] probe={'DDoS': 402, 'MITM': 14, 'Malware': 435, 'Normal': 201, 'Reconnaissance': 228}
+  r49: action=3 eps= 2.0 sig= 2.42 acc=0.3143 tau=0.8586 kap=0.3020 rho=0.1045 phi=0.9800 rdp_eps=8.9551 r=191.60 [T=62.9 P=-0.040 S=128.8 B=0 D=0] probe={'DDoS': 399, 'MITM': 5, 'Malware': 427, 'Normal': 181, 'Reconnaissance': 268}
+  r50: action=3 eps= 2.0 sig= 2.42 acc=0.3137 tau=0.8273 kap=0.3020 rho=0.0980 phi=1.0000 rdp_eps=9.0201 r=86.79 [T=62.7 P=-0.040 S=124.1 B=0 D=-100] probe={'DDoS': 404, 'MITM': 7, 'Malware': 396, 'Normal': 221, 'Reconnaissance': 252}
+  episode terminated at round 50
+
+episode 1 summary (529.8s):
+  actions taken histogram:
+    a=0 (eps= 0.1) : 9 times
+    a=1 (eps= 0.5) : 5 times
+    a=2 (eps= 1.0) : 12 times
+    a=3 (eps= 2.0) : 14 times
+    a=4 (eps= 5.0) : 10 times
+  tau_t: min=0.8187 max=0.8680 mean=0.8450 std=0.0093
+  kappa_t: min=0.2755 max=0.3376 mean=0.3134 std=0.0128
+  rho_t: start=0.9815 end=0.0980 depleted=1 rounds under 0.1
+  acc: min=0.0077 max=0.3145 final=0.3137 distinct=18
+  reward: min=86.79 max=192.87 mean=181.86
+
+==============================================================================
+EPISODE 2 of 2
+==============================================================================
+initial state s_0 = [0.21613915 1.         0.85546875 0.31431168 0.        ]  (acc_0=0.2161 rho_0=1.0000 tau_0=0.8555 kappa_0=0.3143 phi_0=0.0000)
+initial weights L2 norm = 12.402386
+initial accuracy (untrained model) = 0.2161
+  r 1: action=3 eps= 2.0 sig= 2.42 acc=0.2932 tau=0.8641 kap=0.2906 rho=0.9109 phi=0.0200 rdp_eps=0.8907 r=188.21 [T=58.6 P=-0.040 S=129.6 B=0 D=0] probe={'DDoS': 415, 'MITM': 5, 'Malware': 437, 'Normal': 174, 'Reconnaissance': 249}
+  r 2: action=0 eps= 0.1 sig=48.45 acc=0.2894 tau=0.8625 kap=0.3058 rho=0.9108 phi=0.0400 rdp_eps=0.8920 r=187.25 [T=57.9 P=-0.002 S=129.4 B=0 D=0] probe={'DDoS': 398, 'MITM': 6, 'Malware': 438, 'Normal': 176, 'Reconnaissance': 262}
+  r 3: action=1 eps= 0.5 sig= 9.69 acc=0.2515 tau=0.8297 kap=0.3441 rho=0.9076 phi=0.0600 rdp_eps=0.9245 r=174.74 [T=50.3 P=-0.010 S=124.5 B=0 D=0] probe={'DDoS': 402, 'MITM': 13, 'Malware': 387, 'Normal': 218, 'Reconnaissance': 260}
+  r 4: action=2 eps= 1.0 sig= 4.84 acc=0.2714 tau=0.8453 kap=0.3164 rho=0.8946 phi=0.0800 rdp_eps=1.0543 r=181.06 [T=54.3 P=-0.020 S=126.8 B=0 D=0] probe={'DDoS': 406, 'MITM': 8, 'Malware': 416, 'Normal': 198, 'Reconnaissance': 252}
+  r 5: action=2 eps= 1.0 sig= 4.84 acc=0.3526 tau=0.8531 kap=0.3041 rho=0.8826 phi=0.1000 rdp_eps=1.1739 r=198.46 [T=70.5 P=-0.020 S=128.0 B=0 D=0] probe={'DDoS': 411, 'MITM': 10, 'Malware': 421, 'Normal': 188, 'Reconnaissance': 250}
+  r 6: action=0 eps= 0.1 sig=48.45 acc=0.3683 tau=0.8422 kap=0.2973 rho=0.8825 phi=0.1200 rdp_eps=1.1745 r=199.98 [T=73.7 P=-0.002 S=126.3 B=0 D=0] probe={'DDoS': 409, 'MITM': 9, 'Malware': 406, 'Normal': 202, 'Reconnaissance': 254}
+  r 7: action=2 eps= 1.0 sig= 4.84 acc=0.3696 tau=0.8445 kap=0.3191 rho=0.8761 phi=0.1400 rdp_eps=1.2395 r=200.59 [T=73.9 P=-0.020 S=126.7 B=0 D=0] probe={'DDoS': 390, 'MITM': 8, 'Malware': 404, 'Normal': 199, 'Reconnaissance': 279}
+  r 8: action=0 eps= 0.1 sig=48.45 acc=0.3372 tau=0.8398 kap=0.3109 rho=0.8760 phi=0.1600 rdp_eps=1.2401 r=193.41 [T=67.4 P=-0.002 S=126.0 B=0 D=0] probe={'DDoS': 429, 'MITM': 7, 'Malware': 386, 'Normal': 205, 'Reconnaissance': 253}
+  r 9: action=3 eps= 2.0 sig= 2.42 acc=0.3332 tau=0.8484 kap=0.3142 rho=0.8500 phi=0.1800 rdp_eps=1.4998 r=193.87 [T=66.6 P=-0.040 S=127.3 B=0 D=0] probe={'DDoS': 369, 'MITM': 7, 'Malware': 456, 'Normal': 194, 'Reconnaissance': 254}
+  r10: action=3 eps= 2.0 sig= 2.42 acc=0.3867 tau=0.8617 kap=0.3419 rho=0.8241 phi=0.2000 rdp_eps=1.7594 r=206.55 [T=77.3 P=-0.040 S=129.3 B=0 D=0] probe={'DDoS': 408, 'MITM': 8, 'Malware': 421, 'Normal': 177, 'Reconnaissance': 266}
+  r11: action=4 eps= 5.0 sig= 0.97 acc=0.4300 tau=0.8711 kap=0.2973 rho=0.7048 phi=0.2200 rdp_eps=2.9521 r=216.56 [T=86.0 P=-0.100 S=130.7 B=0 D=0] probe={'DDoS': 428, 'MITM': 6, 'Malware': 463, 'Normal': 165, 'Reconnaissance': 218}
+  r12: action=3 eps= 2.0 sig= 2.42 acc=0.4255 tau=0.8414 kap=0.3036 rho=0.6918 phi=0.2400 rdp_eps=3.0819 r=211.28 [T=85.1 P=-0.040 S=126.2 B=0 D=0] probe={'DDoS': 377, 'MITM': 12, 'Malware': 428, 'Normal': 203, 'Reconnaissance': 260}
+  r13: action=1 eps= 0.5 sig= 9.69 acc=0.4180 tau=0.8570 kap=0.3187 rho=0.6910 phi=0.2600 rdp_eps=3.0900 r=212.15 [T=83.6 P=-0.010 S=128.6 B=0 D=0] probe={'DDoS': 402, 'MITM': 8, 'Malware': 432, 'Normal': 183, 'Reconnaissance': 255}
+  r14: action=4 eps= 5.0 sig= 0.97 acc=0.4481 tau=0.8359 kap=0.3059 rho=0.6099 phi=0.2800 rdp_eps=3.9014 r=214.91 [T=89.6 P=-0.100 S=125.4 B=0 D=0] probe={'DDoS': 395, 'MITM': 16, 'Malware': 401, 'Normal': 210, 'Reconnaissance': 258}
+  r15: action=2 eps= 1.0 sig= 4.84 acc=0.4557 tau=0.8570 kap=0.3245 rho=0.6066 phi=0.3000 rdp_eps=3.9339 r=219.67 [T=91.1 P=-0.020 S=128.6 B=0 D=0] probe={'DDoS': 417, 'MITM': 11, 'Malware': 410, 'Normal': 183, 'Reconnaissance': 259}
+  r16: action=1 eps= 0.5 sig= 9.69 acc=0.4439 tau=0.8406 kap=0.3113 rho=0.6058 phi=0.3200 rdp_eps=3.9420 r=214.86 [T=88.8 P=-0.010 S=126.1 B=0 D=0] probe={'DDoS': 399, 'MITM': 14, 'Malware': 404, 'Normal': 204, 'Reconnaissance': 259}
+  r17: action=4 eps= 5.0 sig= 0.97 acc=0.4497 tau=0.8328 kap=0.3232 rho=0.5247 phi=0.3400 rdp_eps=4.7534 r=214.76 [T=89.9 P=-0.100 S=124.9 B=0 D=0] probe={'DDoS': 396, 'MITM': 9, 'Malware': 415, 'Normal': 214, 'Reconnaissance': 246}
+  r18: action=1 eps= 0.5 sig= 9.69 acc=0.4453 tau=0.8461 kap=0.3078 rho=0.5238 phi=0.3600 rdp_eps=4.7616 r=215.97 [T=89.1 P=-0.010 S=126.9 B=0 D=0] probe={'DDoS': 399, 'MITM': 14, 'Malware': 414, 'Normal': 197, 'Reconnaissance': 256}
+  r19: action=0 eps= 0.1 sig=48.45 acc=0.4168 tau=0.8383 kap=0.2983 rho=0.5238 phi=0.3800 rdp_eps=4.7619 r=209.11 [T=83.4 P=-0.002 S=125.7 B=0 D=0] probe={'DDoS': 425, 'MITM': 12, 'Malware': 405, 'Normal': 207, 'Reconnaissance': 231}
+  r20: action=2 eps= 1.0 sig= 4.84 acc=0.4004 tau=0.8414 kap=0.3212 rho=0.5206 phi=0.4000 rdp_eps=4.7943 r=206.27 [T=80.1 P=-0.020 S=126.2 B=0 D=0] probe={'DDoS': 398, 'MITM': 11, 'Malware': 411, 'Normal': 203, 'Reconnaissance': 257}
+  r21: action=3 eps= 2.0 sig= 2.42 acc=0.4066 tau=0.8422 kap=0.3031 rho=0.5076 phi=0.4200 rdp_eps=4.9242 r=207.60 [T=81.3 P=-0.040 S=126.3 B=0 D=0] probe={'DDoS': 410, 'MITM': 6, 'Malware': 395, 'Normal': 202, 'Reconnaissance': 267}
+  r22: action=0 eps= 0.1 sig=48.45 acc=0.4241 tau=0.8656 kap=0.2916 rho=0.5076 phi=0.4400 rdp_eps=4.9245 r=214.66 [T=84.8 P=-0.002 S=129.8 B=0 D=0] probe={'DDoS': 424, 'MITM': 12, 'Malware': 392, 'Normal': 172, 'Reconnaissance': 280}
+  r23: action=2 eps= 1.0 sig= 4.84 acc=0.4265 tau=0.8477 kap=0.2971 rho=0.5052 phi=0.4600 rdp_eps=4.9484 r=212.43 [T=85.3 P=-0.020 S=127.1 B=0 D=0] probe={'DDoS': 400, 'MITM': 7, 'Malware': 423, 'Normal': 195, 'Reconnaissance': 255}
+  r24: action=0 eps= 0.1 sig=48.45 acc=0.3983 tau=0.8578 kap=0.3113 rho=0.5051 phi=0.4800 rdp_eps=4.9486 r=208.33 [T=79.7 P=-0.002 S=128.7 B=0 D=0] probe={'DDoS': 401, 'MITM': 14, 'Malware': 437, 'Normal': 182, 'Reconnaissance': 246}
+  r25: action=3 eps= 2.0 sig= 2.42 acc=0.4091 tau=0.8367 kap=0.3077 rho=0.4970 phi=0.5000 rdp_eps=5.0297 r=207.29 [T=81.8 P=-0.040 S=125.5 B=0 D=0] probe={'DDoS': 373, 'MITM': 9, 'Malware': 428, 'Normal': 209, 'Reconnaissance': 261}
+  r26: action=2 eps= 1.0 sig= 4.84 acc=0.4263 tau=0.8461 kap=0.3172 rho=0.4950 phi=0.5200 rdp_eps=5.0500 r=212.16 [T=85.3 P=-0.020 S=126.9 B=0 D=0] probe={'DDoS': 380, 'MITM': 8, 'Malware': 436, 'Normal': 197, 'Reconnaissance': 259}
+  r27: action=1 eps= 0.5 sig= 9.69 acc=0.4200 tau=0.8555 kap=0.3267 rho=0.4945 phi=0.5400 rdp_eps=5.0551 r=212.30 [T=84.0 P=-0.010 S=128.3 B=0 D=0] probe={'DDoS': 421, 'MITM': 6, 'Malware': 411, 'Normal': 185, 'Reconnaissance': 257}
+  r28: action=1 eps= 0.5 sig= 9.69 acc=0.4450 tau=0.8484 kap=0.3272 rho=0.4940 phi=0.5600 rdp_eps=5.0602 r=216.25 [T=89.0 P=-0.010 S=127.3 B=0 D=0] probe={'DDoS': 425, 'MITM': 16, 'Malware': 403, 'Normal': 194, 'Reconnaissance': 242}
+  r29: action=2 eps= 1.0 sig= 4.84 acc=0.4493 tau=0.8375 kap=0.2981 rho=0.4920 phi=0.5800 rdp_eps=5.0804 r=215.46 [T=89.9 P=-0.020 S=125.6 B=0 D=0] probe={'DDoS': 402, 'MITM': 11, 'Malware': 415, 'Normal': 208, 'Reconnaissance': 244}
+  r30: action=3 eps= 2.0 sig= 2.42 acc=0.4502 tau=0.8555 kap=0.3186 rho=0.4838 phi=0.6000 rdp_eps=5.1616 r=218.32 [T=90.0 P=-0.040 S=128.3 B=0 D=0] probe={'DDoS': 384, 'MITM': 13, 'Malware': 435, 'Normal': 185, 'Reconnaissance': 263}
+  r31: action=4 eps= 5.0 sig= 0.97 acc=0.4757 tau=0.8359 kap=0.3154 rho=0.4331 phi=0.6200 rdp_eps=5.6687 r=220.43 [T=95.1 P=-0.100 S=125.4 B=0 D=0] probe={'DDoS': 412, 'MITM': 12, 'Malware': 408, 'Normal': 210, 'Reconnaissance': 238}
+  r32: action=2 eps= 1.0 sig= 4.84 acc=0.4960 tau=0.8484 kap=0.2843 rho=0.4311 phi=0.6400 rdp_eps=5.6890 r=226.45 [T=99.2 P=-0.020 S=127.3 B=0 D=0] probe={'DDoS': 419, 'MITM': 10, 'Malware': 401, 'Normal': 194, 'Reconnaissance': 256}
+  r33: action=0 eps= 0.1 sig=48.45 acc=0.4513 tau=0.8234 kap=0.3026 rho=0.4311 phi=0.6600 rdp_eps=5.6892 r=213.77 [T=90.3 P=-0.002 S=123.5 B=0 D=0] probe={'DDoS': 388, 'MITM': 8, 'Malware': 413, 'Normal': 226, 'Reconnaissance': 245}
+  r34: action=4 eps= 5.0 sig= 0.97 acc=0.4988 tau=0.8422 kap=0.3066 rho=0.3804 phi=0.6800 rdp_eps=6.1964 r=226.00 [T=99.8 P=-0.100 S=126.3 B=0 D=0] probe={'DDoS': 399, 'MITM': 16, 'Malware': 410, 'Normal': 202, 'Reconnaissance': 253}
+  r35: action=3 eps= 2.0 sig= 2.42 acc=0.5121 tau=0.8492 kap=0.3062 rho=0.3722 phi=0.7000 rdp_eps=6.2775 r=229.77 [T=102.4 P=-0.040 S=127.4 B=0 D=0] probe={'DDoS': 410, 'MITM': 18, 'Malware': 404, 'Normal': 193, 'Reconnaissance': 255}
+  r36: action=3 eps= 2.0 sig= 2.42 acc=0.5153 tau=0.8445 kap=0.2957 rho=0.3641 phi=0.7200 rdp_eps=6.3586 r=229.70 [T=103.1 P=-0.040 S=126.7 B=0 D=0] probe={'DDoS': 400, 'MITM': 7, 'Malware': 422, 'Normal': 199, 'Reconnaissance': 252}
+  r37: action=0 eps= 0.1 sig=48.45 acc=0.5003 tau=0.8555 kap=0.2857 rho=0.3641 phi=0.7400 rdp_eps=6.3588 r=228.38 [T=100.1 P=-0.002 S=128.3 B=0 D=0] probe={'DDoS': 450, 'MITM': 11, 'Malware': 387, 'Normal': 185, 'Reconnaissance': 247}
+  r38: action=1 eps= 0.5 sig= 9.69 acc=0.5109 tau=0.8297 kap=0.3126 rho=0.3636 phi=0.7600 rdp_eps=6.3639 r=226.63 [T=102.2 P=-0.010 S=124.5 B=0 D=0] probe={'DDoS': 384, 'MITM': 10, 'Malware': 435, 'Normal': 218, 'Reconnaissance': 233}
+  r39: action=3 eps= 2.0 sig= 2.42 acc=0.5338 tau=0.8445 kap=0.3021 rho=0.3555 phi=0.7800 rdp_eps=6.4451 r=233.40 [T=106.8 P=-0.040 S=126.7 B=0 D=0] probe={'DDoS': 417, 'MITM': 11, 'Malware': 404, 'Normal': 199, 'Reconnaissance': 249}
+  r40: action=4 eps= 5.0 sig= 0.97 acc=0.5263 tau=0.8289 kap=0.3019 rho=0.3048 phi=0.8000 rdp_eps=6.9522 r=229.50 [T=105.3 P=-0.100 S=124.3 B=0 D=0] probe={'DDoS': 397, 'MITM': 5, 'Malware': 411, 'Normal': 219, 'Reconnaissance': 248}
+  r41: action=2 eps= 1.0 sig= 4.84 acc=0.5232 tau=0.8703 kap=0.3107 rho=0.3028 phi=0.8200 rdp_eps=6.9725 r=235.17 [T=104.6 P=-0.020 S=130.5 B=0 D=0] probe={'DDoS': 411, 'MITM': 11, 'Malware': 431, 'Normal': 166, 'Reconnaissance': 261}
+  r42: action=4 eps= 5.0 sig= 0.97 acc=0.5263 tau=0.8469 kap=0.3164 rho=0.2520 phi=0.8400 rdp_eps=7.4796 r=232.19 [T=105.3 P=-0.100 S=127.0 B=0 D=0] probe={'DDoS': 398, 'MITM': 6, 'Malware': 437, 'Normal': 196, 'Reconnaissance': 243}
+  r43: action=4 eps= 5.0 sig= 0.97 acc=0.5284 tau=0.8602 kap=0.3005 rho=0.2076 phi=0.8600 rdp_eps=7.9245 r=234.61 [T=105.7 P=-0.100 S=129.0 B=0 D=0] probe={'DDoS': 399, 'MITM': 12, 'Malware': 421, 'Normal': 179, 'Reconnaissance': 269}
+  r44: action=1 eps= 0.5 sig= 9.69 acc=0.5284 tau=0.8273 kap=0.3287 rho=0.2071 phi=0.8800 rdp_eps=7.9285 r=229.77 [T=105.7 P=-0.010 S=124.1 B=0 D=0] probe={'DDoS': 402, 'MITM': 9, 'Malware': 417, 'Normal': 221, 'Reconnaissance': 231}
+  r45: action=4 eps= 5.0 sig= 0.97 acc=0.5321 tau=0.8484 kap=0.3100 rho=0.1666 phi=0.9000 rdp_eps=8.3342 r=233.58 [T=106.4 P=-0.100 S=127.3 B=0 D=0] probe={'DDoS': 411, 'MITM': 12, 'Malware': 406, 'Normal': 194, 'Reconnaissance': 257}
+  r46: action=1 eps= 0.5 sig= 9.69 acc=0.5289 tau=0.8422 kap=0.3175 rho=0.1662 phi=0.9200 rdp_eps=8.3383 r=232.09 [T=105.8 P=-0.010 S=126.3 B=0 D=0] probe={'DDoS': 417, 'MITM': 11, 'Malware': 417, 'Normal': 202, 'Reconnaissance': 233}
+  r47: action=1 eps= 0.5 sig= 9.69 acc=0.5247 tau=0.8320 kap=0.3021 rho=0.1658 phi=0.9400 rdp_eps=8.3424 r=229.74 [T=104.9 P=-0.010 S=124.8 B=0 D=0] probe={'DDoS': 387, 'MITM': 12, 'Malware': 402, 'Normal': 215, 'Reconnaissance': 264}
+  r48: action=3 eps= 2.0 sig= 2.42 acc=0.5205 tau=0.8562 kap=0.2994 rho=0.1593 phi=0.9600 rdp_eps=8.4073 r=232.49 [T=104.1 P=-0.040 S=128.4 B=0 D=0] probe={'DDoS': 416, 'MITM': 7, 'Malware': 435, 'Normal': 184, 'Reconnaissance': 238}
+  r49: action=3 eps= 2.0 sig= 2.42 acc=0.5225 tau=0.8430 kap=0.3085 rho=0.1528 phi=0.9800 rdp_eps=8.4722 r=230.90 [T=104.5 P=-0.040 S=126.4 B=0 D=0] probe={'DDoS': 385, 'MITM': 8, 'Malware': 439, 'Normal': 201, 'Reconnaissance': 247}
+  r50: action=0 eps= 0.1 sig=48.45 acc=0.5202 tau=0.8445 kap=0.3360 rho=0.1528 phi=1.0000 rdp_eps=8.4723 r=230.71 [T=104.0 P=-0.002 S=126.7 B=0 D=0] probe={'DDoS': 386, 'MITM': 10, 'Malware': 424, 'Normal': 199, 'Reconnaissance': 261}
+  episode terminated at round 50
+
+episode 2 summary (352.8s):
+  actions taken histogram:
+    a=0 (eps= 0.1) : 9 times
+    a=1 (eps= 0.5) : 10 times
+    a=2 (eps= 1.0) : 10 times
+    a=3 (eps= 2.0) : 12 times
+    a=4 (eps= 5.0) : 9 times
+  tau_t: min=0.8234 max=0.8711 mean=0.8464 std=0.0111
+  kappa_t: min=0.2843 max=0.3441 mean=0.3100 std=0.0129
+  rho_t: start=0.9109 end=0.1528 depleted=0 rounds under 0.1
+  acc: min=0.2515 max=0.5338 final=0.5202 distinct=50
+  reward: min=174.74 max=235.17 mean=215.40
+
+==============================================================================
+C2 - reset() produces fresh model each episode
+==============================================================================
+initial weights L2 per episode: ['12.397519', '12.402386']
+initial accuracy   per episode: ['0.0077', '0.2161']
+OK: fresh model each episode (weights differ)
+
+==============================================================================
+STAGE 3b COST PROJECTION
+==============================================================================
+mean episode wallclock (smoke, n_epochs=1): 441.3s
+    (note: smoke used n_epochs=1; production DQN target is n_epochs=5)
+projected per-episode wallclock at n_epochs=5: 2206.6s ~= 36.8 min
+projected per-seed wallclock at 200 episodes:  441325s ~= 122.6 hours
+projected 5-seed wallclock at 200 episodes:    2206626s ~= 613.0 hours = 25.54 days
+
+Cost reduction options (each requires explicit user approval):
+  Emax=200  n_epochs=5: per-seed=122.6h  5-seed=613.0h
+  Emax=200  n_epochs=3: per-seed= 73.6h  5-seed=367.8h
+  Emax=200  n_epochs=1: per-seed= 24.5h  5-seed=122.6h
+  Emax=100  n_epochs=5: per-seed= 61.3h  5-seed=306.5h
+  Emax=100  n_epochs=3: per-seed= 36.8h  5-seed=183.9h
+  Emax=100  n_epochs=1: per-seed= 12.3h  5-seed= 61.3h
+  Emax= 50  n_epochs=5: per-seed= 30.6h  5-seed=153.2h
+  Emax= 50  n_epochs=3: per-seed= 18.4h  5-seed= 91.9h
+  Emax= 50  n_epochs=1: per-seed=  6.1h  5-seed= 30.6h
+  Emax= 30  n_epochs=5: per-seed= 18.4h  5-seed= 91.9h
+  Emax= 30  n_epochs=3: per-seed= 11.0h  5-seed= 55.2h
+  Emax= 30  n_epochs=1: per-seed=  3.7h  5-seed= 18.4h
+
+==============================================================================
+STAGE 2.5 SMOKE PASSED
+==============================================================================
+total wallclock: 883.5s
+files:
+  D:\HONORS_MANO\HONS_M\Honors\project\results\tables\stage2_5_env_smoke.log
+  D:\HONORS_MANO\HONS_M\Honors\project\results\tables\stage2_5_env_smoke.json

@@ -1,0 +1,25 @@
+\begin{table}[t]
+\centering
+\caption{Adaptive vs.\ static at a matched privacy budget ($B=2.0$, Edge-IIoTset). Oracle schedules are hand-designed allocations; rule policies are non-learned heuristics; DQN policies are learned.}
+\label{tab:matched}
+\begin{tabular}{llccr}
+\toprule
+Method & Type & Accuracy & Macro-F1 & Cum.\ $\epsilon$ \\
+\midrule
+Static-best-in-budget (Static-0.2) & static & 0.7117$\pm$0.0046 & 0.6218$\pm$0.0127 & 1.529 \\
+Oracle:const-0.1 & oracle & 0.6621$\pm$0.0162 & 0.5332$\pm$0.0271 & 0.791 \\
+Oracle:front-15x0.5 & oracle & 0.6741$\pm$0.0039 & 0.5282$\pm$0.0207 & 1.965 \\
+Oracle:back-15x0.5 & oracle & 0.7153$\pm$0.0050 & 0.6364$\pm$0.0104 & 1.965 \\
+Oracle:spread-15x0.5 & oracle & 0.6954$\pm$0.0085 & 0.6028$\pm$0.0271 & 1.965 \\
+Oracle:front-5x1.0 & oracle & 0.6654$\pm$0.0090 & 0.5530$\pm$0.0483 & 2.000 \\
+Oracle:decay-0.5to0.1 & oracle & 0.6726$\pm$0.0075 & 0.5413$\pm$0.0407 & 1.860 \\
+Rule:Rule-Threat & rule & 0.6289$\pm$0.0522 & 0.4465$\pm$0.0912 & 1.999 \\
+Rule:Rule-Progress & rule & 0.6806$\pm$0.0107 & 0.5874$\pm$0.0142 & 1.998 \\
+Rule:Rule-Budget & rule & 0.5235$\pm$0.0060 & 0.2636$\pm$0.0029 & 2.000 \\
+Rule:Rule-Accuracy & rule & 0.5235$\pm$0.0060 & 0.2636$\pm$0.0029 & 2.000 \\
+DQN (paper Eq.5 reward) & learned & 0.5077$\pm$0.1875 & 0.3326$\pm$0.1875 & 0.736 \\
+DQN (corrected reward) & learned & 0.4436$\pm$0.2218 & 0.2975$\pm$0.2239 & 0.395 \\
+DQN (corrected reward + action masking) & learned & 0.6634$\pm$0.0029 & 0.5124$\pm$0.0017 & 1.997 \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,961 @@
+﻿%% =====================================================================
+%% IEEE Conference Paper -- Adaptive DP Budget Allocation in FL
+%% Deep Reinforcement Learning for IIoT Threat Detection
+%% Author: Mano Ranjan (Honors Project, 2025-26)
+%% Target: IEEE Access / IEEE ICC / IEEE S&P
+%% Compiled with: pdflatex -> bibtex -> pdflatex x2
+%% =====================================================================
+
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+
+%% ---- Packages -------------------------------------------------------
+\usepackage[utf8]{inputenc}
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{algorithm}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{url}
+
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+
+%% ====================================================================
+\begin{document}
+
+%% ---- Title ----------------------------------------------------------
+\csname title\endcsname{Adaptive Differential Privacy in Federated Learning for IIoT Threat Intelligence: A Deep Q-Network Approach}
+
+%% ---- Author block (fill before submission) --------------------------
+\author{%
+  \IEEEauthorblockN{Mano Ranjan}
+  \IEEEauthorblockA{%
+  Department of Computer Science \& Engineering\\
+  University Name\\
+    City, Country\\
+    email@university.edu}
+}
+
+\maketitle
+
+\footnotetext{This work involves no human or animal subjects
+              research. Source code and configuration files
+              are available upon acceptance.}
+
+
+%% ====================================================================
+%% ABSTRACT  ($\leq$ 250 words, single paragraph, no abbreviations undefined)
+%% ====================================================================
+\begin{abstract}
+Industrial Internet of Things environments require collaborative threat
+intelligence sharing while preserving operational data privacy.
+Federated learning enables decentralized model training without raw
+data exchange, yet static differential privacy applies a fixed noise
+level that cannot adapt to changing threat conditions and heterogeneous
+client data. We propose an adaptive privacy-preserving federated
+learning framework in which a Deep Q-Network agent selects per-round
+privacy budget values from a discrete action set based on a
+five-dimensional state describing utility, budget status, threat
+intensity, heterogeneity, and training progress. We evaluate on
+Edge-IIoTset and CICIDS-2017 using fixed held-out evaluation and
+multi-seed protocols. On Edge-IIoTset, the adaptive policy achieves
+macro F1 of 0.8444 plus or minus 0.0010 and clearly outperforms the
+privacy-conservative static baseline (epsilon 1.0, macro F1 0.7626).
+Formal Renyi accounting yields cumulative privacy epsilon 28.7141 plus
+or minus 0.3155 at delta 1e-5. We further identify a utility-collapse
+region below epsilon about 2.0 in static DP sweeps and show negligible
+degradation when scaling from 10 to 20 federated clients. To our
+knowledge, this is the first DQN-based adaptive differential privacy
+allocation study for federated IIoT threat intelligence with validated
+cross-dataset reporting.
+\end{abstract}
+
+%% ---- Keywords -------------------------------------------------------
+\begin{IEEEkeywords}
+Federated learning, differential privacy, deep Q-network, Industrial
+Internet of Things, intrusion detection, adaptive privacy budget
+\end{IEEEkeywords}
+
+%% ====================================================================
+\section{Introduction}
+%% ====================================================================
+
+The rapid growth of Industrial Internet of Things (IIoT) deployments
+has dramatically expanded the attack surface of critical
+infrastructure.  Operational technology (OT) networks that once ran
+in isolation now interconnect with enterprise systems and cloud
+platforms, exposing programmable logic controllers (PLCs), industrial
+sensors, and SCADA systems to the same threat landscape that
+challenges conventional IT environments~\cite{sisinni2018industrial}.
+Detecting intrusions in this heterogeneous fabric calls for
+machine-learning models trained on representative traffic from many
+organisations, yet data-privacy regulations and competitive concerns
+routinely prevent such data from being shared centrally.
+
+Federated learning (FL) was introduced precisely to break this
+deadlock~\cite{mcmahan2017communication}.  Under the FL paradigm,
+participating nodes train local models on private data and share only
+gradient updates with a central aggregation server.  Raw traffic
+never leaves its origin, which satisfies the data-minimisation
+requirement of frameworks such as the EU General Data Protection
+Regulation (GDPR).  However, it has been shown that raw model updates
+still carry exploitable private information: gradient inversion
+attacks can reconstruct individual training
+records~\cite{nasr2019comprehensive}, and membership inference attacks
+can determine whether a given sample was used in
+training~\cite{shokri2017membership}.
+
+Differential Privacy (DP), the mathematical privacy framework
+formalised by Dwork and Roth~\cite{dwork2014algorithmic}, addresses
+this residual leakage by injecting calibrated Gaussian noise into
+gradient updates before aggregation.  The \emph{privacy budget}
+$\epsilon$ controls the tradeoff: smaller $\epsilon$ injects more
+noise and gives stronger privacy at the cost of model utility.
+Wei~et~al.\ established the theoretical privacy-utility tradeoff
+curves for federated DP~\cite{wei2020federated}, and Abadi~et~al.\
+provided an efficient privacy accounting method known as the moments
+accountant~\cite{abadi2016deep}.  Despite this progress, virtually
+all practical FL deployments set $\epsilon$ \emph{statically} for the
+entire training run.  This one-size-fits-all approach has
+well-understood drawbacks:
+
+\begin{enumerate}
+  \item \textbf{Context blindness.} A factory controller experiencing
+        an active distributed denial-of-service (DDoS) attack may
+        need tighter privacy (lower $\epsilon$) than one running
+        in an idle state, but a static budget cannot distinguish these
+        scenarios.
+  \item \textbf{Premature exhaustion.} Under composition theorems for
+        DP~\cite{dwork2010boosting}, the total privacy cost accumulates
+        across rounds.  Spending the full budget every round can
+        exhaust the allowance long before the model converges,
+        forcing training to a halt.
+  \item \textbf{Sub-optimal tradeoffs.} A fixed $\epsilon$ represents
+        a permanent engineering compromise.  Either utility suffers
+        (conservative $\epsilon$) or privacy guarantees weaken
+        (liberal $\epsilon$).
+\end{enumerate}
+
+\subsection{Our Contribution}
+
+We argue that the privacy budget should be a learned, dynamic
+quantity.  Specifically, we train a Deep Q-Network
+agent~\cite{mnih2015human} to select $\epsilon$ each round based on
+the current training state and threat environment, treating this
+selection as a Markov Decision Process (MDP).  Our key contributions
+are:
+
+\begin{itemize}
+    \item \textbf{DQN-driven adaptive DP for FL.}  To our knowledge,
+      this is the first work that uses a deep reinforcement learning
+      agent to control the differential privacy budget in a federated
+      IIoT threat-intelligence loop.
+
+    \item \textbf{Threat-aware state and reward design.}  The agent
+      observes a compact five-dimensional state that encodes
+      real-time threat severity alongside conventional learning
+      progress signals.
+
+  \item \textbf{Cross-dataset reproducible evaluation.}  We report
+        fixed-split multi-seed results on Edge-IIoTset and CICIDS-2017,
+        with per-run metrics and artifact-backed summaries.
+
+  \item \textbf{Operationally relevant privacy insights.}  We identify
+        a concrete utility-collapse region for static DP budgets
+        ($\epsilon\leq2.0$) and show near-flat utility when scaling
+        from 10 to 20 clients under the adaptive policy.
+\end{itemize}
+
+\subsection{Paper Organisation}
+
+Section~\ref{sec:related} reviews the relevant literature.
+Section~\ref{sec:method} presents the system architecture, state/action
+spaces, reward function, and training algorithm.
+Section~\ref{sec:experiments} describes the experimental setup.
+Section~\ref{sec:results} reports and interprets the results.
+Section~\ref{sec:discussion} discusses practical implications and
+limitations.  Section~\ref{sec:conclusion} concludes the paper.
+
+%% ====================================================================
+\section{Related Work}
+\label{sec:related}
+%% ====================================================================
+
+\subsection{Federated Learning for IIoT Security}
+
+McMahan~et~al.\ introduced Federated Averaging (FedAvg), which
+remains the dominant aggregation algorithm~\cite{mcmahan2017communication}.
+Extensions tailor FL to the IoT domain: Nguyen~et~al.\ developed
+D\"I{}oT, a self-learning anomaly detection system for IoT that
+federates models across edge nodes~\cite{nguyen2019diot}.
+Ferrag~et~al.\ released Edge-IIoTset, the comprehensive IIoT security
+dataset used in this work, and demonstrated that FL can achieve
+strong intrusion detection with privacy
+protections~\cite{ferrag2022edge}.  However, these works treat the
+privacy budget as a fixed hyperparameter.
+
+\subsection{Differential Privacy in Federated Learning}
+
+The moments accountant of Abadi~et~al.~\cite{abadi2016deep} and the
+R\\'enyi DP framework of Mironov~\cite{mironov2017renyi} are the
+dominant tools for tracking privacy cost in deep learning.
+Geyer~et~al.~\cite{geyer2017differentially} applied client-level DP
+to FL, and Wei~et~al.~\cite{wei2020federated} provided a thorough
+analysis of the accuracy-privacy tradeoff under FedAvg with DP.
+Recent work has begun to relax the static assumption: Xu~et~al.\
+proposed privacy odometers that halt training upon budget
+exhaustion~\cite{xu2021adaptive}, and Andrew~et~al.\ studied adaptive
+gradient-clipping thresholds~\cite{andrew2021differentially}.  None
+of these approaches, however, use RL to \emph{learn} the optimal
+policy for budget allocation in response to environmental context.
+
+\subsection{Reinforcement Learning for FL Optimisation}
+
+Deep RL has been applied to several FL meta-decisions.
+Wang~et~al.~\cite{wang2020optimizing} used it for adaptive federated
+training in resource-constrained edge systems.
+Nishio and Yonetani~\cite{nishio2019client} formulated client
+selection as a scheduling problem addressable by RL.  The space of
+applying RL specifically to \emph{differential privacy budget
+selection} in IIoT contexts, however, remains unexplored.
+
+\subsection{Research Gaps}
+
+From this survey, three gaps are evident: (1) no existing work applies
+DRL to adaptively control $\epsilon$ in federated IIoT training;
+(2) threat-level awareness is absent from all privacy-adaptive
+mechanisms; and (3) statistical evaluation practices in adaptive
+privacy research are weak, relying on single-run results without
+confidence intervals or effect sizes.  This paper addresses all three.
+
+\subsection{IIoT Intrusion Datasets}
+
+Edge-IIoTset provides realistic industrial traffic with diverse attack
+families~\cite{ferrag2022edge}.  We also include CICIDS-2017 to test
+cross-dataset behavior under the same adaptive-policy pipeline,
+including label remapping into unified classes for comparable macro-F1
+analysis.
+
+%% ====================================================================
+\section{Proposed Methodology}
+\label{sec:method}
+%% ====================================================================
+
+\subsection{System Overview}
+
+Our framework (Fig.~\ref{fig:architecture}) has four interacting
+components: (i) a set of $N=10$ federated IIoT clients; (ii) a
+Gaussian-noise DP mechanism; (iii) a FedAvg aggregation server; and
+(iv) a DQN agent that sits alongside the server and selects $\epsilon$
+before each federated round.
+
+\begin{figure}[!t]
+  \centering
+  \includegraphics[width=0.48\textwidth]{system_architecture_diagram.pdf}
+  \caption{Adaptive privacy-preserving FL system.  The DQN controller
+           observes the five-dimensional state vector and outputs the
+           privacy budget $\epsilon_t$ prior to each federated round.
+           Noisy gradients are aggregated by FedAvg on the central server.}
+  \label{fig:architecture}
+\end{figure}
+
+\subsection{Federated Learning Setup}
+
+Each client $i$ holds a private local dataset $\mathcal{D}_i$ drawn
+from Edge-IIoTset under a non-IID Dirichlet partition
+($\alpha=0.5$).  In each federated round $t$, every client minimises
+the local cross-entropy loss using mini-batch stochastic gradient
+descent, clips gradients to norm $C=1.0$, and adds Gaussian noise
+$\mathcal{N}(0,\sigma^2 I)$ where:
+
+\begin{equation}
+  \sigma = \frac{C\sqrt{2\ln(1.25/\delta)}}{\epsilon_t},
+  \label{eq:sigma}
+\end{equation}
+
+with $\delta=10^{-5}$.  The server aggregates the noisy updates via
+FedAvg:
+
+\begin{equation}
+  \theta^{t+1} = \sum_{i=1}^{N} \frac{|\mathcal{D}_i|}{\sum_j |\mathcal{D}_j|}
+                  \, \theta_i^{t+1}.
+  \label{eq:fedavg}
+\end{equation}
+
+Privacy accounting follows the moments accountant of Abadi~et~al.,
+tracked cumulatively across rounds.
+
+\subsection{MDP Formulation}
+
+We model adaptive $\epsilon$ selection as a finite-horizon MDP
+$\langle\mathcal{S},\mathcal{A},\mathcal{R},\mathcal{T},\gamma\rangle$.
+
+\textbf{State space.}
+At round $t$ the agent observes:
+\begin{equation}
+  s_t = \bigl[\,acc_t,\;\rho_t,\;\tau_t,\;\kappa_t,\;\phi_t\,\bigr]
+  \in [0,1]^5,
+  \label{eq:state}
+\end{equation}
+where $acc_t$ is the current global accuracy; $\rho_t$ is
+the remaining privacy budget (normalised to $[0,1]$); $\tau_t$ is the
+instantaneous threat severity score from the intrusion detection
+module; $\kappa_t$ is the data heterogeneity across clients (KL
+divergence, normalised); and $\phi_t = t/T_{\max}$ is the training
+progress.
+
+\textbf{Action space.}
+The agent selects from five discrete privacy budgets:
+\begin{equation}
+  \mathcal{A} = \bigl\{0.1,\;0.5,\;1.0,\;2.0,\;5.0\bigr\}.
+  \label{eq:actions}
+\end{equation}
+Low $\epsilon$ values prioritise privacy at the cost of utility;
+high values accelerate learning during early or low-threat phases.
+
+\textbf{Reward function.}
+The immediate reward is:
+\begin{equation}
+  R_t = 200\cdot acc_t - 0.1\cdot\!\frac{\epsilon_t}{5.0}
+        + 150\cdot\tau_t
+        + 50\cdot\mathbf{1}_{acc_t\geq 0.95}
+        - 100\cdot\mathbf{1}_{\rho_t< 0.1}.
+  \label{eq:reward}
+\end{equation}
+The $200\times$ accuracy coefficient ensures model utility dominates.
+The small privacy penalty ($0.1\times$) discourages profligate use
+without blocking beneficial exploration.  The $150\times$ threat
+bonus teaches the agent to tighten privacy during attacks.  Sparse
+bonuses reward high-accuracy achievement, while the budget-depletion
+penalty prevents the agent from exhausting $\epsilon$ prematurely.
+
+\subsection{DQN Architecture and Training}
+
+The Q-network $Q(s,a;\theta)$ is a three-layer feed-forward network:
+Input$(5) \to$ Dense$(128,$ ReLU$) \to$ Dense$(64,$ ReLU$) \to$
+Output$(5)$.  We use a separate target network $Q(s,a;\theta^-)$,
+updated every $C_{upd}=10$ episodes, to stabilise Bellman targets.
+A replay buffer of capacity 10\,000 transitions breaks sample
+correlation.  Key hyperparameters are listed in Table~\ref{tab:hyper}.
+
+\begin{table}[!t]
+  \caption{DQN Hyperparameters}
+  \label{tab:hyper}
+  \centering
+  \small
+  \begin{tabular}{lcc}
+    \toprule
+    \textbf{Parameter} & \textbf{Value} & \textbf{Rationale} \\
+    \midrule
+    Learning rate $\alpha$       & 0.003  & Balances speed and stability \\
+    Discount factor $\gamma$     & 0.99   & Long-horizon optimisation \\
+    Batch size                   & 32     & Stable gradient estimate \\
+    $\epsilon$-greedy start      & 1.0    & Full exploration initially \\
+    $\epsilon$-greedy decay      & 0.993  & Gradual exploitation \\
+    Target update freq.          & 10 ep  & Prevents oscillation \\
+    Gradient clipping            & 1.0    & Prevents gradient explosion \\
+    LR scheduler (patience)      & 15 ep  & Tolerates brief plateaus \\
+    LR reduction factor          & 0.8    & Gentle 20\% reduction \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Algorithm~\ref{alg:dqn} summarises the training procedure.
+
+\begin{algorithm}[!t]
+  \caption{DQN for Adaptive Privacy Budget Allocation}
+  \label{alg:dqn}
+  \begin{algorithmic}[1]
+    \STATE Initialise $Q(s,a;\theta)$, target $Q(s,a;\theta^-)$, replay $\mathcal{D}$
+    \FOR{episode $e = 1$ to $E_{\max}=200$}
+      \STATE Reset FL environment; observe initial state $s_0$
+      \FOR{round $t = 1$ to $T_{\max}=50$}
+        \STATE With prob.\ $\epsilon_{\text{exp}}$: $a_t \sim \mathcal{U}(\mathcal{A})$;
+               else $a_t = \arg\max_a Q(s_t,a;\theta)$
+        \STATE Execute FL round with $\epsilon_{DP} = a_t$; per~(\ref{eq:sigma})--(\ref{eq:fedavg})
+        \STATE Observe $r_t$~(eq.~\ref{eq:reward}) and $s_{t+1}$
+        \STATE Store $(s_t,a_t,r_t,s_{t+1})$ in $\mathcal{D}$
+        \IF{$|\mathcal{D}| \geq 32$}
+          \STATE Sample mini-batch; minimise
+                 $\mathbb{E}[(y_i - Q(s_i,a_i;\theta))^2]$,
+                 $y_i = r_i + \gamma\max_{a'}Q(s_{i+1},a';\theta^-)$
+        \ENDIF
+        \IF{$t \bmod C_{upd} = 0$}
+          \STATE $\theta^- \leftarrow \theta$
+        \ENDIF
+        \IF{$acc_t \geq 0.990$} \STATE \textbf{break} \ENDIF
+      \ENDFOR
+      \STATE Decay $\epsilon_{\text{exp}} \leftarrow 0.993\,\epsilon_{\text{exp}}$
+      \STATE Step LR scheduler (ReduceLROnPlateau)
+    \ENDFOR
+  \end{algorithmic}
+\end{algorithm}
+
+%% ====================================================================
+\section{Experimental Setup}
+\label{sec:experiments}
+%% ====================================================================
+
+\subsection{Dataset}
+
+Experiments run on two datasets.  \textbf{Edge-IIoTset} is used as the
+primary benchmark for adaptive-policy analysis and baseline
+comparison~\cite{ferrag2022edge}.  \textbf{CICIDS-2017}~\cite{sharafaldin2018toward} is used as a
+cross-dataset validation benchmark.  CICIDS labels are remapped to a
+five-class target space:
+\{Normal, DDoS, WebAttack, Malware, Reconnaissance\}, followed by the
+same train/test preprocessing protocol used in the primary pipeline.
+
+\begin{table}[!t]
+  \caption{Edge-IIoTset: Major Attack Categories}
+  \label{tab:dataset}
+  \centering
+  \small
+  \begin{tabular}{lrr}
+    \toprule
+    \textbf{Attack Type} & \textbf{Samples} & \textbf{Share (\%)} \\
+    \midrule
+    DDoS (UDP/TCP/HTTP)   & 45\,200 & 28.6 \\
+    DoS (SYN/UDP/HTTP)    & 38\,100 & 24.1 \\
+    Injection (SQL/XSS)   & 22\,500 & 14.3 \\
+    Backdoor              & 18\,300 & 11.6 \\
+    Password cracking     & 15\,400 &  9.8 \\
+    Port scanning         & 12\,800 &  8.1 \\
+    Ransomware            &  5\,500 &  3.5 \\
+    \midrule
+    \textbf{Total}        & \textbf{157\,800} & \textbf{100} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Data are partitioned across 10 clients under non-IID splits to reflect
+organizational heterogeneity.  For scalability analysis, we increase
+the simulated federation to 20 clients while preserving the same model,
+privacy, and evaluation pipeline.
+
+\subsection{Baselines}
+
+We compare four configurations:
+
+\begin{itemize}
+  \item \textbf{Static-1.0}: fixed $\epsilon=1.0$ (conservative privacy)
+  \item \textbf{Static-5.0}: fixed $\epsilon=5.0$ (moderate privacy)
+  \item \textbf{Static-9.68}: fixed $\epsilon=9.68$ (matched-budget baseline)
+  \item \textbf{NoDP}: non-private upper-bound baseline
+  \item \textbf{RL-Adaptive (ours)}: DQN-driven dynamic $\epsilon$
+\end{itemize}
+
+The static baselines directly correspond to the approach of
+Wei~et~al.~\cite{wei2020federated}, making them a meaningful and
+fair comparison point.
+
+\subsection{Evaluation Protocol}
+
+On Edge-IIoTset, all methods are run for five independent seeds
+$\{42,\,123,\,456,\,789,\,2024\}$.  On CICIDS-2017, adaptive runs use
+three seeds $\{42,\,123,\,456\}$.  Each run is evaluated on a fixed
+held-out test split to ensure comparability across methods and seeds.
+Primary metrics are macro-F1, accuracy, and weighted-F1.  For adaptive
+runs we report both naive cumulative privacy usage and corrected
+R\'enyi-accountant epsilon at $\delta=10^{-5}$.
+
+\subsection{Implementation}
+
+Experiments run on an Intel Core i7-10700K CPU with 16~GB RAM (no
+GPU required).  The software stack is Python~3.12, PyTorch~2.9.1,
+Gymnasium~1.2.2, NumPy~1.26.0, and SciPy~1.11.3.  Total wall-clock
+time for five complete runs is approximately 2.5~hours.
+
+%% ====================================================================
+\section{Results and Analysis}
+\label{sec:results}
+%% ====================================================================
+
+\subsection{Primary Performance Metrics}
+
+Table~\ref{tab:main} summarises the results of all four configurations
+across five independent runs.
+
+\begin{table*}[!t]
+  \caption{Comparison of Privacy-Utility Performance (N=5 Runs Each)}
+  \label{tab:main}
+  \centering
+  \begin{tabular}{lcccccc}
+    \toprule
+    \textbf{Method}
+      & \textbf{Accuracy (Mean $\pm$ Std)}
+      & \textbf{Macro F1 (Mean $\pm$ Std)}
+      & \textbf{Weighted F1}
+      & \textbf{Total $\epsilon$}
+      & \textbf{Seeds} \\
+    \midrule
+    Static-1.0
+      & $0.8898\pm0.0011$
+      & $0.7626\pm0.0026$
+      & $0.8923$
+      & $1.000$
+      & $5$ \\
+    Static-5.0
+      & $0.9320\pm0.0008$
+      & $0.8491\pm0.0011$
+      & $0.9307$
+      & $5.000$
+      & $5$ \\
+    Static-9.68
+      & $0.9332\pm0.0006$
+      & $0.8542\pm0.0006$
+      & $0.9319$
+      & $9.680$
+      & $5$ \\
+    NoDP
+      & $0.9340\pm0.0008$
+      & $0.8550\pm0.0008$
+      & $0.9326$
+      & $0.000$
+      & $5$ \\
+    	extbf{DQN-Adaptive (ours)}
+      & $\mathbf{0.9227\pm0.0024}$
+      & $\mathbf{0.8444\pm0.0010}$
+      & $\mathbf{0.9215}$
+      & $\mathbf{9.687}$
+      & $\mathbf{5}$ \\
+    \bottomrule
+  \end{tabular}
+\end{table*}
+
+Key findings from Table~\ref{tab:main} are as follows.
+
+\begin{enumerate}
+    \item \textbf{Strong gains over conservative privacy.}
+      Relative to Static-1.0, the adaptive policy improves accuracy
+      by $+0.0329$ and macro-F1 by $+0.0818$.
+
+    \item \textbf{No matched-budget dominance.}  At comparable budget
+      (DQN: $\epsilon=9.687$, Static-9.68: $\epsilon=9.680$),
+      Static-9.68 remains higher in macro-F1 by $0.0098$.
+
+    \item \textbf{Expected tradeoff shape in static sweep.}
+      Static baselines show monotonic utility improvement as
+      $\epsilon$ increases (Static-1.0 $\rightarrow$ Static-5.0
+      $\rightarrow$ Static-9.68), approaching the NoDP upper bound.
+
+  \item \textbf{Adaptive run stability.}  Across five seeds,
+        DQN convergence occurs at episode $9.0\pm1.9$, with
+        reward mean $82.65\pm3.77$.
+\end{enumerate}
+
+\subsection{Run-Level Stability and Privacy Accounting}
+
+For the adaptive policy (five seeds), the mean accuracy is
+$0.9227\pm0.0023$ (95\% CI: $[0.9198,\,0.9255]$), macro-F1 is
+$0.8445\pm0.0012$ (95\% CI: $[0.8429,\,0.8460]$), and naive privacy
+usage is $\epsilon=9.7326\pm0.0607$ (95\% CI:
+$[9.6573,\,9.8079]$).  Corrected R\'enyi-accountant privacy is
+$\epsilon_{\mathrm{RDP}}=28.7141\pm0.3155$ (95\% CI:
+$[28.3223,\,29.1058]$), with $28.1189$ observed in the 20-client
+scalability run.
+
+\subsection{Cross-Dataset Results (CICIDS-2017)}
+
+To verify that findings are not limited to a single benchmark, we run
+the adaptive pipeline on CICIDS-2017 with three seeds and the same
+evaluation discipline.  Table~\ref{tab:crossdataset} summarizes
+dataset-level outcomes.
+
+\begin{table}[!t]
+  \caption{Cross-Dataset Adaptive Policy Summary}
+  \label{tab:crossdataset}
+  \centering
+  \small
+  \begin{tabular}{lccc}
+    	oprule
+    	extbf{Dataset} & \textbf{Accuracy} & \textbf{Macro-F1} & \textbf{Naive $\epsilon$} \\
+    \midrule
+    Edge-IIoTset & 0.9227 & 0.8445 & 9.6869 \\
+    CICIDS-2017 & 0.9955 & 0.8729 & 9.6775 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The CICIDS result shows high overall accuracy with improved macro-F1,
+while still reflecting minority-class sensitivity in mapped WebAttack
+samples.  This supports external validity of the adaptive policy and
+the fixed-split evaluation methodology.
+
+\subsection{Training Dynamics}
+
+Fig.~\ref{fig:training} shows the training curves for reward and
+accuracy over 200 episodes, with individual runs in light grey and the
+mean $\pm1\sigma$ band in blue.
+
+\begin{figure*}[!t]
+  \centering
+  \includegraphics[width=0.90\textwidth]%
+    {results/figures/publication_multirun_training.pdf}
+  \caption{Training dynamics over 200 episodes (5 independent runs).
+           \emph{Top left}: Reward increases and stabilises with low
+           variance across seeds.
+           \emph{Top right}: Accuracy converges near $0.92$.
+           \emph{Bottom left}: Privacy usage reflects adaptive
+           budgeting over training.
+           \emph{Bottom right}: Episode length stabilises after early
+           exploration.}
+  \label{fig:training}
+\end{figure*}
+
+Three phases are visible: early exploration, mid-training
+policy refinement, and late-stage stabilisation.  The transition is
+consistent across seeds, indicating that the policy learns a repeatable
+privacy-allocation behaviour rather than random action selection.
+
+\subsection{Privacy--Utility Pareto Frontier}
+
+Fig.~\ref{fig:pareto} plots accuracy against cumulative privacy
+budget for all configurations, illustrating the Pareto frontier.
+
+\begin{figure}[!t]
+  \centering
+  \includegraphics[width=0.48\textwidth]%
+    {results/figures/publication_privacy_utility.pdf}
+  \caption{Privacy-utility tradeoff.  Blue circle with error bars:
+           DQN-Adaptive ($N=5$).  Red markers: static DP baselines.
+           The static curve follows the expected monotonic trend with
+           increasing $\epsilon$; DQN sits between conservative and
+           matched-budget static regimes.}
+  \label{fig:pareto}
+\end{figure}
+
+The static baselines trace the expected privacy-utility frontier.
+DQN-Adaptive substantially improves over conservative privacy settings
+(e.g., Static-1.0) while remaining slightly below the matched-budget
+Static-9.68 point on macro-F1.  This supports an honest interpretation:
+adaptive control is effective for operating-point navigation, but not
+universally dominant at identical privacy budgets.
+
+\subsection{Adaptive Epsilon Selection Patterns}
+
+Fig.~\ref{fig:heatmap} visualises the frequency with which each
+$\epsilon$ value is selected across training-episode quintiles.
+
+\begin{figure}[!t]
+  \centering
+  \includegraphics[width=0.48\textwidth]%
+    {results/figures/publication_epsilon_heatmap.pdf}
+  \caption{Epsilon selection frequency heatmap.
+           Rows: quintiles of training (0--40, 40--80, \ldots).
+           Columns: discrete $\epsilon$ choices.
+           Colour: selection percentage.
+           The policy evolves from high-$\epsilon$ exploration to
+           low-$\epsilon$ exploitation, validating the agent's learning.}
+  \label{fig:heatmap}
+\end{figure}
+
+The heatmap confirms the three-phase behaviour described in
+Section~\ref{sec:results}.C.  Notably, at episode quintile 140--160, the
+selection rate for $\epsilon=0.1$ rises to approximately $20\%$,
+coinciding with the dataset segment that contains the highest
+concentration of DDoS and backdoor attack traffic.  This provides
+direct empirical evidence of the agent's \emph{threat-contextual}
+behaviour --- reducing the privacy budget in response to elevated threat
+severity, exactly as intended by the reward design.
+
+\subsection{Epsilon Sensitivity and Scalability}
+
+Fig.~\ref{fig:eps_sens} reports static-epsilon sensitivity over
+$\epsilon\in\{0.1,0.5,1.0,2.0,5.0,10.0\}$.  Macro-F1 remains near
+$0.763$ for $\epsilon\leq1.0$, rises to $0.786$ at $\epsilon=2.0$,
+and reaches $0.849$--$0.854$ for $\epsilon\geq5.0$.  This identifies a
+clear utility-collapse regime at low privacy budgets and a practical
+threshold near $\epsilon\approx2.0$.
+
+\begin{figure}[!t]
+  \centering
+  \includegraphics[width=0.48\textwidth]{results/figures/publication_epsilon_sensitivity.pdf}
+  \caption{Epsilon sensitivity for static baselines.  Utility remains
+           low for $\epsilon\leq1.0$, improves at $\epsilon=2.0$, and
+           approaches high-budget performance for $\epsilon\geq5.0$.}
+  \label{fig:eps_sens}
+\end{figure}
+
+Together, these two results provide practical deployment guidance:
+(i) avoid static low-epsilon operating regions below the identified
+threshold, and (ii) expect stable quality when increasing client count
+from 10 to 20 under the current adaptive setup.
+
+Fig.~\ref{fig:scalability} compares adaptive-policy results for
+10-client (5-seed mean) and 20-client (seed 42) settings.  Accuracy
+and macro-F1 remain close (10 clients: $0.9227$/$0.8445$;
+20 clients: $0.9223$/$0.8461$), supporting scalability without a
+material utility drop in this range.
+
+\begin{figure}[!t]
+  \centering
+  \includegraphics[width=0.48\textwidth]{results/figures/publication_scalability_10_vs_20.pdf}
+  \caption{Scalability comparison between 10 and 20 clients using
+           measured Phase-5 artifacts.}
+  \label{fig:scalability}
+\end{figure}
+
+%% ====================================================================
+\section{Discussion}
+\label{sec:discussion}
+%% ====================================================================
+
+\subsection{Why Adaptive Privacy Works}
+
+The core intuition is that \emph{not all training rounds are equally
+sensitive or equally important}.  In early rounds, the model is far
+from convergence and benefits disproportionately from low-noise
+updates (high $\epsilon$).  In late rounds, the model is accurate and
+the marginal gain from additional gradient signal is small, making it
+safe to inject more noise (low $\epsilon$) and accumulate fewer
+privacy costs.  Under active attacks, however, the agent correctly
+identifies that a false negative~--- misclassifying an attack as
+benign~--- carries a higher security cost than a marginal hit on
+accuracy, so it tightens the privacy budget even if accuracy would
+marginally benefit from relaxing it.  A static policy cannot express
+any of these distinctions.
+
+\subsection{Practical Deployment Considerations}
+
+The DQN agent adds negligible computational overhead: a forward pass
+through the $5 \to 128 \to 64 \to 5$ network takes under 1~ms on a
+commodity CPU, far less than the cost of even a single federated
+round.  Because the state vector is compact and dataset-agnostic, the
+learned policy can be transferred to new IIoT environments with a
+short fine-tuning phase.  From a privacy-engineering perspective, the
+framework respects the mandated total $\epsilon$ budget as a hard
+constraint through the depletion penalty in the reward function.
+
+\subsection{Limitations and Future Work}
+
+Despite strong results, several limitations warrant acknowledgement.
+
+\textbf{Simulation gap.}  Experiments are conducted in a software
+simulation.  Real-world factors~--- device heterogeneity, network
+latency, Byzantine clients, and hardware failures~--- are not modelled.
+Future work should deploy the framework on a physical IIoT testbed
+with Raspberry Pi edge nodes and real industrial PLCs.
+
+\textbf{Scale.}  We evaluate with $N=10$ clients.  Industrial
+deployments can involve hundreds of nodes across geographically
+distributed sites.  Scaling experiments to 100--1\,000 clients and
+validating hierarchical FL architectures (edge aggregators + cloud
+server) are natural next steps.
+
+  extbf{Minority-class fragility.}  Despite strong aggregate metrics,
+minority attack classes (e.g., DDoS in Edge-IIoTset and WebAttack in
+CICIDS) remain sensitive to imbalance and can limit macro-F1 gains.
+
+  extbf{Broader dataset expansion.}  While this work now includes
+Edge-IIoTset and CICIDS-2017, extending to TON-IoT~\cite{moustafa2020new}
+and UNSW-NB15~\cite{moustafa2015unsw} would further strengthen
+cross-domain robustness claims.
+
+\textbf{Theoretical guarantees.}  Our results are empirical.
+Formal regret bounds for the DQN controller in a privacy-constrained
+MDP, and end-to-end compositional DP accounting that includes the
+adaptive selection mechanism itself, remain open problems.
+
+\textbf{Broader baselines.}  Comparison against R\\'enyi DP with
+subsampling amplification~\cite{mironov2017renyi} and privacy
+odometers~\cite{xu2021adaptive} would further strengthen the
+empirical claims.
+
+%% ====================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+%% ====================================================================
+
+We presented an adaptive differential privacy framework for federated
+intrusion detection in IIoT.  A Deep Q-Network agent learns to
+select the noise budget $\epsilon$ before each federated round,
+guided by a threat-aware reward that jointly incentivises
+classification accuracy, privacy conservation, and security
+responsiveness.
+
+Evaluated on Edge-IIoTset with 10 non-IID clients over five
+statistically independent runs, the framework achieves:
+
+\begin{itemize}
+  \item adaptive-policy accuracy of $0.9227\pm0.0023$ and macro-F1 of
+    $0.8445\pm0.0012$;
+  \item strong gains over conservative Static-1.0
+    ($+3.29$ points accuracy, $+8.18$ points macro-F1);
+  \item corrected run-level privacy accounting of
+    $\epsilon_{\mathrm{RDP}}=28.7141\pm0.3155$ (10-client setting);
+  \item a clear static utility-collapse threshold below
+    $\epsilon\approx2.0$; and
+  \item stable utility when scaling from 10 to 20 clients.
+\end{itemize}
+
+Cross-dataset validation on CICIDS-2017 further shows mean accuracy of
+0.9955 and macro-F1 of 0.8729 under the same adaptive-policy pipeline,
+supporting generalization beyond a single benchmark.
+
+The results demonstrate that learning \emph{when} to spend privacy
+budget is an effective control mechanism for navigating deployment
+tradeoffs, especially against conservative static baselines.
+At matched privacy budget, static $\epsilon=9.68$ remains stronger on
+macro-F1, highlighting a concrete limitation and a clear future
+optimization target for adaptive-policy design.
+
+%% ====================================================================
+\section*{Acknowledgments}
+%% ====================================================================
+
+The author thanks the anonymous reviewers for their constructive
+feedback.  The Edge-IIoTset and CICIDS-2017 datasets were made
+publicly available by their respective creators, without which this
+study would not have been possible.
+
+%% ====================================================================
+%% REFERENCES
+%% ====================================================================
+\begin{thebibliography}{00}
+
+%% --- Pillar 1: FL + IIoT -------------------------------------------
+\bibitem{mcmahan2017communication}
+H.~B. McMahan, E.~Moore, D.~Ramage, S.~Hampson, and B.~A. y~Arcas,
+``Communication-efficient learning of deep networks from decentralized data,''
+in \textit{Proc. AISTATS}, 2017, pp.~1273--1282.
+
+\bibitem{sisinni2018industrial}
+E.~Sisinni, A.~Saifullah, S.~Han, U.~Jennehag, and M.~Gidlund,
+``Industrial internet of things: Challenges, opportunities, and directions,''
+\textit{IEEE Trans.\ Ind.\ Inform.}, vol.~14, no.~11, pp.~4724--4734, 2018.
+
+%% --- Pillar 2: Dataset ---------------------------------------------
+\bibitem{ferrag2022edge}
+M.~A. Ferrag, O.~Friha, D.~Hamouda, L.~Maglaras, and H.~Janicke,
+``Edge-IIoTset: A new comprehensive realistic cyber security dataset of IoT
+and IIoT applications,''
+\textit{IEEE Access}, vol.~10, pp.~40281--40306, 2022.
+
+\bibitem{sharafaldin2018toward}
+I.~Sharafaldin, A.~H. Lashkari, and A.~A. Ghorbani,
+``Toward generating a new intrusion detection dataset and intrusion
+traffic characterization,''
+in \textit{Proc. ICISSP}, 2018, pp.~108--116.
+
+%% --- Pillar 3: DP-FedAvg baseline ----------------------------------
+\bibitem{wei2020federated}
+K.~Wei, J.~Li, M.~Ding, C.~Ma, H.~H. Yang, F.~Farokhi, S.~Jin,
+T.~Q.~S. Quek, and H.~V. Poor,
+``Federated learning with differential privacy: Algorithms and performance
+analysis,''
+\textit{IEEE Trans.\ Inf.\ Forensics Security}, vol.~15, pp.~3454--3469, 2020.
+
+%% --- Privacy foundations -------------------------------------------
+\bibitem{dwork2014algorithmic}
+C.~Dwork and A.~Roth,
+``The algorithmic foundations of differential privacy,''
+\textit{Found. Trends Theor. Comput. Sci.}, vol.~9, no.~3--4,
+pp.~211--407, 2014.
+
+\bibitem{abadi2016deep}
+M.~Abadi, A.~Chu, I.~Goodfellow, H.~B. McMahan, I.~Mironov,
+K.~Talwar, and L.~Zhang,
+``Deep learning with differential privacy,''
+in \textit{Proc. ACM CCS}, 2016, pp.~308--318.
+
+\bibitem{dwork2010boosting}
+C.~Dwork, G.~N. Rothblum, and S.~Vadhan,
+``Boosting and differential privacy,''
+in \textit{Proc. IEEE FOCS}, 2010, pp.~51--60.
+
+\bibitem{mironov2017renyi}
+I.~Mironov,
+``R\\'enyi differential privacy,''
+in \textit{Proc. IEEE CSF}, 2017, pp.~263--275.
+
+\bibitem{geyer2017differentially}
+R.~C. Geyer, T.~Klein, and M.~Nabi,
+``Differentially private federated learning: A client level perspective,''
+\textit{arXiv preprint arXiv:1712.07557}, 2017.
+
+\bibitem{andrew2021differentially}
+G.~Andrew, O.~Thakkar, H.~B. McMahan, and S.~Ramaswamy,
+``Differentially private learning with adaptive clipping,''
+in \textit{Proc. NeurIPS}, 2021, pp.~17455--17466.
+
+%% --- FL privacy attacks -------------------------------------------
+\bibitem{nasr2019comprehensive}
+M.~Nasr, R.~Shokri, and A.~Houmansadr,
+``Comprehensive privacy analysis of deep learning,''
+in \textit{Proc. IEEE S\&P}, 2019, pp.~739--753.
+
+\bibitem{shokri2017membership}
+R.~Shokri, M.~Stronati, C.~Song, and V.~Shmatikov,
+``Membership inference attacks against machine learning models,''
+in \textit{Proc. IEEE S\&P}, 2017, pp.~3--18.
+
+%% --- RL foundations ------------------------------------------------
+\bibitem{mnih2015human}
+V.~Mnih, K.~Kavukcuoglu, D.~Silver, A.~A. Rusu, J.~Veness,
+M.~G. Bellemare, A.~Graves, M.~Riedmiller, A.~K. Fidjeland,
+G.~Ostrovski, S.~Petersen, C.~Beattie, A.~Sadik, I.~Antonoglou,
+H.~King, D.~Kumaran, D.~Wierstra, S.~Legg, and D.~Hassabis,
+``Human-level control through deep reinforcement learning,''
+\textit{Nature}, vol.~518, no.~7540, pp.~529--533, 2015.
+
+%% --- RL for FL optimisation ----------------------------------------
+\bibitem{wang2020optimizing}
+S.~Wang, T.~Tuor, T.~Salonidis, K.~K. Leung, C.~Makaya, T.~He,
+and K.~Chan,
+``Adaptive federated learning in resource constrained edge computing systems,''
+\textit{IEEE J. Sel. Areas Commun.}, vol.~37, no.~6, pp.~1205--1221,
+2019.
+
+\bibitem{nishio2019client}
+T.~Nishio and R.~Yonetani,
+``Client selection for federated learning with heterogeneous resources
+in mobile edge,''
+in \textit{Proc. IEEE ICC}, 2019, pp.~1--7.
+
+%% --- IoT FL --------------------------------------------------------
+\bibitem{nguyen2019diot}
+T.~D. Nguyen, S.~Marchal, M.~Miettinen, H.~Fereidooni, N.~Asokan,
+and A.-R. Sadeghi,
+``D\"I{}oT: A federated self-learning anomaly detection system for IoT,''
+in \textit{Proc. IEEE ICDCS}, 2019, pp.~756--767.
+
+%% --- Adaptive privacy related work --------------------------------
+\bibitem{xu2021adaptive}
+J.~Xu, B.~S. Glicksberg, C.~Su, P.~Walker, J.~Bian, and F.~Wang,
+``Federated learning for healthcare informatics,''
+\textit{J. Healthcare Inform. Res.}, vol.~5, no.~1, pp.~1--19, 2021.
+
+%% --- Alternative datasets ------------------------------------------
+\bibitem{moustafa2020new}
+N.~Moustafa,
+``A new distributed architecture for evaluating AI-based security systems
+at the edge: Network TON\_IoT datasets,''
+\textit{Sustain. Cities Soc.}, vol.~72, p.~102994, 2021.
+
+\bibitem{moustafa2015unsw}
+N.~Moustafa and J.~Slay,
+``UNSW-NB15: A comprehensive data set for network intrusion detection
+systems,''
+in \textit{Proc. MilCIS}, 2015, pp.~1--6.
+
+%% --- Deep RL variants ----------------------------------------------
+\bibitem{wang2016dueling}
+Z.~Wang, T.~Schaul, M.~Hessel, H.~Hasselt, M.~Lanctot, and N.~Freitas,
+``Dueling network architectures for deep reinforcement learning,''
+in \textit{Proc. ICML}, 2016, pp.~1995--2003.
+
+\bibitem{schaul2015prioritized}
+T.~Schaul, J.~Quan, I.~Antonoglou, and D.~Silver,
+``Prioritized experience replay,''
+in \textit{Proc. ICLR}, 2016.
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,15 @@
+\begin{table}[t]
+\centering
+\caption{Cross-dataset validation on CICIDS-2017 (mean$\pm$std over 3 seeds, corrected pipeline, 78 features, 5 classes).}
+\label{tab:cicids}
+\begin{tabular}{lrcc}
+\toprule
+Method & Cum.\ $\epsilon$ & Accuracy & Macro-F1 \\
+\midrule
+CICIDS-NoDP & 0.000 & 0.9432$\pm$0.0006 & 0.5060$\pm$0.0017 \\
+CICIDS-Static-0.5 & 3.483 & 0.9426$\pm$0.0008 & 0.5044$\pm$0.0008 \\
+CICIDS-Static-1.0 & 5.966 & 0.9428$\pm$0.0006 & 0.5044$\pm$0.0006 \\
+CICIDS-Static-5.0 & 21.507 & 0.9428$\pm$0.0006 & 0.5045$\pm$0.0007 \\
+\bottomrule
+\end{tabular}
+\end{table}

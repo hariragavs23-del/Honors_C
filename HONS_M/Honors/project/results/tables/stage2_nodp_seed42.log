@@ -1,0 +1,279 @@
+
+==============================================================================
+STAGE 2 - NoDP full scale (seed=42, 50 rounds, Dirichlet alpha=0.5)
+==============================================================================
+train_seed          = 42
+partition_seed      = 42
+dirichlet_alpha     = 0.5
+n_clients           = 10
+n_rounds            = 50
+n_epochs_per_round  = 5
+batch_size          = 128
+lr                  = 0.001
+weight_decay        = 0.0001
+clip_norm (C)       = 1.0  (unchanged from Stage 1)
+delta               = 1e-05
+capture rounds      = [1, 10, 25, 40, 50] (first 5 steps each)
+log path            = D:\HONORS_MANO\HONS_M\Honors\project\results\tables\stage2_nodp_seed42.log
+json path           = D:\HONORS_MANO\HONS_M\Honors\project\results\tables\stage2_nodp_seed42.json
+C:\Users\raven\AppData\Local\Programs\Python\Python311\Lib\site-packages\sklearn\base.py:525: InconsistentVersionWarning: Trying to unpickle estimator LabelEncoder from version 1.8.0 when using version 1.9.0. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:
+https://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations
+  warnings.warn(
+
+encoder class order: ['DDoS', 'MITM', 'Malware', 'Normal', 'Reconnaissance']
+
+==============================================================================
+LOAD - full training pool
+==============================================================================
+pool X shape = (126237, 42)  y shape = (126237,)
+pool class distribution (encoder-labeled): {'DDoS': 39502, 'MITM': 970, 'Malware': 41419, 'Normal': 19441, 'Reconnaissance': 24905}
+pool load wallclock: 0.04s
+
+==============================================================================
+PARTITION - Dirichlet(alpha=0.5) over full pool
+==============================================================================
+partition wallclock: 0.05s
+per-client sizes: [13573, 12879, 16845, 22200, 3968, 12086, 11969, 1500, 14817, 16400]
+per-client size range: min=1500, max=22200, total=126237
+per-client class distribution (encoder order):
+  client 0: n= 13573  {'DDoS': 3404, 'MITM': 80, 'Malware': 8773, 'Normal': 632, 'Reconnaissance': 684}
+  client 1: n= 12879  {'DDoS': 635, 'MITM': 250, 'Malware': 2473, 'Normal': 4270, 'Reconnaissance': 5251}
+  client 2: n= 16845  {'DDoS': 8685, 'MITM': 106, 'Malware': 1984, 'Normal': 688, 'Reconnaissance': 5382}
+  client 3: n= 22200  {'DDoS': 8183, 'MITM': 116, 'Malware': 4102, 'Normal': 4447, 'Reconnaissance': 5352}
+  client 4: n=  3968  {'DDoS': 1428, 'MITM': 48, 'Malware': 1163, 'Normal': 1329, 'Reconnaissance': 0}
+  client 5: n= 12086  {'DDoS': 66, 'MITM': 34, 'Malware': 10444, 'Normal': 437, 'Reconnaissance': 1105}
+  client 6: n= 11969  {'DDoS': 5321, 'MITM': 36, 'Malware': 540, 'Normal': 6000, 'Reconnaissance': 72}
+  client 7: n=  1500  {'DDoS': 817, 'MITM': 10, 'Malware': 83, 'Normal': 406, 'Reconnaissance': 184}
+  client 8: n= 14817  {'DDoS': 10437, 'MITM': 100, 'Malware': 2547, 'Normal': 802, 'Reconnaissance': 931}
+  client 9: n= 16400  {'DDoS': 526, 'MITM': 190, 'Malware': 9310, 'Normal': 430, 'Reconnaissance': 5944}
+
+==============================================================================
+LOAD - full held-out test set (31,563 rows expected)
+==============================================================================
+test X shape = (31563, 42)  y shape = (31563,)
+test class distribution (encoder-labeled): {'DDoS': 9894, 'MITM': 244, 'Malware': 10333, 'Normal': 4860, 'Reconnaissance': 6232}
+
+==============================================================================
+INTEGRITY - row-overlap check on full training pool vs full test set
+==============================================================================
+2026-08-26 19:34:48,967 INFO stage2_nodp: [integrity] client 0: n_train=13573 unique=13136 rows_matching_test=491 unique_test_hashes_hit=61
+2026-08-26 19:34:48,981 INFO stage2_nodp: [integrity] client 1: n_train=12879 unique=12354 rows_matching_test=550 unique_test_hashes_hit=31
+2026-08-26 19:34:49,003 INFO stage2_nodp: [integrity] client 2: n_train=16845 unique=16434 rows_matching_test=456 unique_test_hashes_hit=78
+2026-08-26 19:34:49,032 INFO stage2_nodp: [integrity] client 3: n_train=22200 unique=21695 rows_matching_test=581 unique_test_hashes_hit=107
+2026-08-26 19:34:49,038 INFO stage2_nodp: [integrity] client 4: n_train=3968 unique=3892 rows_matching_test=107 unique_test_hashes_hit=32
+2026-08-26 19:34:49,054 INFO stage2_nodp: [integrity] client 5: n_train=12086 unique=11575 rows_matching_test=526 unique_test_hashes_hit=26
+2026-08-26 19:34:49,067 INFO stage2_nodp: [integrity] client 6: n_train=11969 unique=11886 rows_matching_test=125 unique_test_hashes_hit=56
+2026-08-26 19:34:49,070 INFO stage2_nodp: [integrity] client 7: n_train=1500 unique=1489 rows_matching_test=25 unique_test_hashes_hit=14
+2026-08-26 19:34:49,087 INFO stage2_nodp: [integrity] client 8: n_train=14817 unique=14534 rows_matching_test=349 unique_test_hashes_hit=116
+2026-08-26 19:34:49,105 INFO stage2_nodp: [integrity] client 9: n_train=16400 unique=15625 rows_matching_test=805 unique_test_hashes_hit=40
+2026-08-26 19:34:49,106 INFO stage2_nodp: [integrity] test set: n=31563 unique=30646 internal_duplicates=917
+2026-08-26 19:34:49,106 INFO stage2_nodp: [integrity] overall: 4015/126237 = 3.1805% of train rows are byte-identical to some test row
+row-overlap wallclock: 0.19s
+overall_overlap_frac = 0.031805
+n_test_rows          = 31563
+n_test_unique_hashes = 30646
+n_test_internal_duplicates = 917
+
+==============================================================================
+RUN - NoDP, 50 rounds
+==============================================================================
+expected total gradient steps: ~247750
+2026-08-26 19:34:49,109 INFO stage2_nodp: ========================================================================
+2026-08-26 19:34:49,109 INFO stage2_nodp: run_seed_config: seed=42 config=NoDP use_dp=False eps=None rounds=50
+2026-08-26 19:34:49,109 INFO stage2_nodp: ========================================================================
+2026-08-26 19:34:49,160 INFO stage2_nodp: [integrity] client 0: n_train=13573 unique=13136 rows_matching_test=491 unique_test_hashes_hit=61
+2026-08-26 19:34:49,175 INFO stage2_nodp: [integrity] client 1: n_train=12879 unique=12354 rows_matching_test=550 unique_test_hashes_hit=31
+2026-08-26 19:34:49,194 INFO stage2_nodp: [integrity] client 2: n_train=16845 unique=16434 rows_matching_test=456 unique_test_hashes_hit=78
+2026-08-26 19:34:49,220 INFO stage2_nodp: [integrity] client 3: n_train=22200 unique=21695 rows_matching_test=581 unique_test_hashes_hit=107
+2026-08-26 19:34:49,226 INFO stage2_nodp: [integrity] client 4: n_train=3968 unique=3892 rows_matching_test=107 unique_test_hashes_hit=32
+2026-08-26 19:34:49,241 INFO stage2_nodp: [integrity] client 5: n_train=12086 unique=11575 rows_matching_test=526 unique_test_hashes_hit=26
+2026-08-26 19:34:49,254 INFO stage2_nodp: [integrity] client 6: n_train=11969 unique=11886 rows_matching_test=125 unique_test_hashes_hit=56
+2026-08-26 19:34:49,257 INFO stage2_nodp: [integrity] client 7: n_train=1500 unique=1489 rows_matching_test=25 unique_test_hashes_hit=14
+2026-08-26 19:34:49,274 INFO stage2_nodp: [integrity] client 8: n_train=14817 unique=14534 rows_matching_test=349 unique_test_hashes_hit=116
+2026-08-26 19:34:49,294 INFO stage2_nodp: [integrity] client 9: n_train=16400 unique=15625 rows_matching_test=805 unique_test_hashes_hit=40
+2026-08-26 19:34:49,294 INFO stage2_nodp: [integrity] test set: n=31563 unique=30646 internal_duplicates=917
+2026-08-26 19:34:49,294 INFO stage2_nodp: [integrity] overall: 4015/126237 = 3.1805% of train rows are byte-identical to some test row
+2026-08-26 19:34:49,297 INFO stage2_nodp: [integrity] client 0 train class dist: {'DDoS': 3404, 'MITM': 80, 'Malware': 8773, 'Normal': 632, 'Reconnaissance': 684}
+2026-08-26 19:34:49,297 INFO stage2_nodp: [integrity] client 1 train class dist: {'DDoS': 635, 'MITM': 250, 'Malware': 2473, 'Normal': 4270, 'Reconnaissance': 5251}
+2026-08-26 19:34:49,297 INFO stage2_nodp: [integrity] client 2 train class dist: {'DDoS': 8685, 'MITM': 106, 'Malware': 1984, 'Normal': 688, 'Reconnaissance': 5382}
+2026-08-26 19:34:49,298 INFO stage2_nodp: [integrity] client 3 train class dist: {'DDoS': 8183, 'MITM': 116, 'Malware': 4102, 'Normal': 4447, 'Reconnaissance': 5352}
+2026-08-26 19:34:49,298 INFO stage2_nodp: [integrity] client 4 train class dist: {'DDoS': 1428, 'MITM': 48, 'Malware': 1163, 'Normal': 1329, 'Reconnaissance': 0}
+2026-08-26 19:34:49,298 INFO stage2_nodp: [integrity] client 5 train class dist: {'DDoS': 66, 'MITM': 34, 'Malware': 10444, 'Normal': 437, 'Reconnaissance': 1105}
+2026-08-26 19:34:49,298 INFO stage2_nodp: [integrity] client 6 train class dist: {'DDoS': 5321, 'MITM': 36, 'Malware': 540, 'Normal': 6000, 'Reconnaissance': 72}
+2026-08-26 19:34:49,298 INFO stage2_nodp: [integrity] client 7 train class dist: {'DDoS': 817, 'MITM': 10, 'Malware': 83, 'Normal': 406, 'Reconnaissance': 184}
+2026-08-26 19:34:49,299 INFO stage2_nodp: [integrity] client 8 train class dist: {'DDoS': 10437, 'MITM': 100, 'Malware': 2547, 'Normal': 802, 'Reconnaissance': 931}
+2026-08-26 19:34:49,299 INFO stage2_nodp: [integrity] client 9 train class dist: {'DDoS': 526, 'MITM': 190, 'Malware': 9310, 'Normal': 430, 'Reconnaissance': 5944}
+2026-08-26 19:34:49,299 INFO stage2_nodp: [integrity] global test class dist: {'DDoS': 9894, 'MITM': 244, 'Malware': 10333, 'Normal': 4860, 'Reconnaissance': 6232}
+2026-08-26 19:34:49,307 INFO stage2_nodp: [init] initial global weights L2 norm = 12.397519
+2026-08-26 19:35:05,720 INFO stage2_nodp: [seed=42 NoDP] round 1: eps=inf sigma=0.0000 acc=0.5947 macro_f1=0.5256 rdp_eps=0.0000 delta_l2=7.1754 steps=4955
+2026-08-26 19:35:20,484 INFO stage2_nodp: [seed=42 NoDP] round 2: eps=inf sigma=0.0000 acc=0.7311 macro_f1=0.6703 rdp_eps=0.0000 delta_l2=4.5886 steps=4955
+2026-08-26 19:35:36,518 INFO stage2_nodp: [seed=42 NoDP] round 3: eps=inf sigma=0.0000 acc=0.7540 macro_f1=0.6966 rdp_eps=0.0000 delta_l2=3.4737 steps=4955
+2026-08-26 19:35:55,327 INFO stage2_nodp: [seed=42 NoDP] round 4: eps=inf sigma=0.0000 acc=0.7658 macro_f1=0.7070 rdp_eps=0.0000 delta_l2=3.2399 steps=4955
+2026-08-26 19:36:15,017 INFO stage2_nodp: [seed=42 NoDP] round 5: eps=inf sigma=0.0000 acc=0.7672 macro_f1=0.7089 rdp_eps=0.0000 delta_l2=2.8935 steps=4955
+2026-08-26 19:36:34,020 INFO stage2_nodp: [seed=42 NoDP] round 6: eps=inf sigma=0.0000 acc=0.7863 macro_f1=0.7302 rdp_eps=0.0000 delta_l2=2.6519 steps=4955
+2026-08-26 19:36:52,789 INFO stage2_nodp: [seed=42 NoDP] round 7: eps=inf sigma=0.0000 acc=0.8060 macro_f1=0.7435 rdp_eps=0.0000 delta_l2=2.4025 steps=4955
+2026-08-26 19:37:11,945 INFO stage2_nodp: [seed=42 NoDP] round 8: eps=inf sigma=0.0000 acc=0.8234 macro_f1=0.7504 rdp_eps=0.0000 delta_l2=2.1452 steps=4955
+2026-08-26 19:37:30,790 INFO stage2_nodp: [seed=42 NoDP] round 9: eps=inf sigma=0.0000 acc=0.8307 macro_f1=0.7654 rdp_eps=0.0000 delta_l2=1.9356 steps=4955
+2026-08-26 19:37:58,540 INFO stage2_nodp: [seed=42 NoDP] round 10: eps=inf sigma=0.0000 acc=0.8335 macro_f1=0.7644 rdp_eps=0.0000 delta_l2=1.7962 steps=4955
+2026-08-26 19:38:31,402 INFO stage2_nodp: [seed=42 NoDP] round 11: eps=inf sigma=0.0000 acc=0.8343 macro_f1=0.7654 rdp_eps=0.0000 delta_l2=1.6864 steps=4955
+2026-08-26 19:39:02,768 INFO stage2_nodp: [seed=42 NoDP] round 12: eps=inf sigma=0.0000 acc=0.8386 macro_f1=0.7662 rdp_eps=0.0000 delta_l2=1.6111 steps=4955
+2026-08-26 19:39:28,556 INFO stage2_nodp: [seed=42 NoDP] round 13: eps=inf sigma=0.0000 acc=0.8437 macro_f1=0.7738 rdp_eps=0.0000 delta_l2=1.5344 steps=4955
+2026-08-26 19:39:54,356 INFO stage2_nodp: [seed=42 NoDP] round 14: eps=inf sigma=0.0000 acc=0.8451 macro_f1=0.7762 rdp_eps=0.0000 delta_l2=1.4988 steps=4955
+2026-08-26 19:40:21,193 INFO stage2_nodp: [seed=42 NoDP] round 15: eps=inf sigma=0.0000 acc=0.8434 macro_f1=0.7738 rdp_eps=0.0000 delta_l2=1.4226 steps=4955
+2026-08-26 19:40:53,260 INFO stage2_nodp: [seed=42 NoDP] round 16: eps=inf sigma=0.0000 acc=0.8451 macro_f1=0.7751 rdp_eps=0.0000 delta_l2=1.3875 steps=4955
+2026-08-26 19:41:21,728 INFO stage2_nodp: [seed=42 NoDP] round 17: eps=inf sigma=0.0000 acc=0.8442 macro_f1=0.7721 rdp_eps=0.0000 delta_l2=1.3634 steps=4955
+2026-08-26 19:41:52,204 INFO stage2_nodp: [seed=42 NoDP] round 18: eps=inf sigma=0.0000 acc=0.8456 macro_f1=0.7758 rdp_eps=0.0000 delta_l2=1.3086 steps=4955
+2026-08-26 19:42:16,041 INFO stage2_nodp: [seed=42 NoDP] round 19: eps=inf sigma=0.0000 acc=0.8447 macro_f1=0.7851 rdp_eps=0.0000 delta_l2=1.2747 steps=4955
+2026-08-26 19:42:34,382 INFO stage2_nodp: [seed=42 NoDP] round 20: eps=inf sigma=0.0000 acc=0.8482 macro_f1=0.7784 rdp_eps=0.0000 delta_l2=1.2743 steps=4955
+2026-08-26 19:42:52,448 INFO stage2_nodp: [seed=42 NoDP] round 21: eps=inf sigma=0.0000 acc=0.8518 macro_f1=0.7797 rdp_eps=0.0000 delta_l2=1.2543 steps=4955
+2026-08-26 19:43:15,047 INFO stage2_nodp: [seed=42 NoDP] round 22: eps=inf sigma=0.0000 acc=0.8523 macro_f1=0.7792 rdp_eps=0.0000 delta_l2=1.2530 steps=4955
+2026-08-26 19:43:44,505 INFO stage2_nodp: [seed=42 NoDP] round 23: eps=inf sigma=0.0000 acc=0.8520 macro_f1=0.7826 rdp_eps=0.0000 delta_l2=1.2323 steps=4955
+2026-08-26 19:44:08,856 INFO stage2_nodp: [seed=42 NoDP] round 24: eps=inf sigma=0.0000 acc=0.8520 macro_f1=0.7807 rdp_eps=0.0000 delta_l2=1.2090 steps=4955
+2026-08-26 19:44:31,005 INFO stage2_nodp: [seed=42 NoDP] round 25: eps=inf sigma=0.0000 acc=0.8546 macro_f1=0.7827 rdp_eps=0.0000 delta_l2=1.1933 steps=4955
+2026-08-26 19:44:53,881 INFO stage2_nodp: [seed=42 NoDP] round 26: eps=inf sigma=0.0000 acc=0.8550 macro_f1=0.7836 rdp_eps=0.0000 delta_l2=1.1950 steps=4955
+2026-08-26 19:45:17,580 INFO stage2_nodp: [seed=42 NoDP] round 27: eps=inf sigma=0.0000 acc=0.8538 macro_f1=0.7816 rdp_eps=0.0000 delta_l2=1.1612 steps=4955
+2026-08-26 19:45:44,267 INFO stage2_nodp: [seed=42 NoDP] round 28: eps=inf sigma=0.0000 acc=0.8538 macro_f1=0.7817 rdp_eps=0.0000 delta_l2=1.1555 steps=4955
+2026-08-26 19:46:08,658 INFO stage2_nodp: [seed=42 NoDP] round 29: eps=inf sigma=0.0000 acc=0.8547 macro_f1=0.7812 rdp_eps=0.0000 delta_l2=1.1946 steps=4955
+2026-08-26 19:46:29,593 INFO stage2_nodp: [seed=42 NoDP] round 30: eps=inf sigma=0.0000 acc=0.8551 macro_f1=0.7843 rdp_eps=0.0000 delta_l2=1.1756 steps=4955
+2026-08-26 19:46:50,327 INFO stage2_nodp: [seed=42 NoDP] round 31: eps=inf sigma=0.0000 acc=0.8567 macro_f1=0.7835 rdp_eps=0.0000 delta_l2=1.1564 steps=4955
+2026-08-26 19:47:09,347 INFO stage2_nodp: [seed=42 NoDP] round 32: eps=inf sigma=0.0000 acc=0.8566 macro_f1=0.7824 rdp_eps=0.0000 delta_l2=1.1463 steps=4955
+2026-08-26 19:47:27,690 INFO stage2_nodp: [seed=42 NoDP] round 33: eps=inf sigma=0.0000 acc=0.8559 macro_f1=0.7847 rdp_eps=0.0000 delta_l2=1.1456 steps=4955
+2026-08-26 19:47:46,140 INFO stage2_nodp: [seed=42 NoDP] round 34: eps=inf sigma=0.0000 acc=0.8564 macro_f1=0.7832 rdp_eps=0.0000 delta_l2=1.1313 steps=4955
+2026-08-26 19:48:04,615 INFO stage2_nodp: [seed=42 NoDP] round 35: eps=inf sigma=0.0000 acc=0.8560 macro_f1=0.7829 rdp_eps=0.0000 delta_l2=1.1275 steps=4955
+2026-08-26 19:48:23,125 INFO stage2_nodp: [seed=42 NoDP] round 36: eps=inf sigma=0.0000 acc=0.8569 macro_f1=0.7849 rdp_eps=0.0000 delta_l2=1.1277 steps=4955
+2026-08-26 19:48:41,706 INFO stage2_nodp: [seed=42 NoDP] round 37: eps=inf sigma=0.0000 acc=0.8575 macro_f1=0.7852 rdp_eps=0.0000 delta_l2=1.1225 steps=4955
+2026-08-26 19:49:07,442 INFO stage2_nodp: [seed=42 NoDP] round 38: eps=inf sigma=0.0000 acc=0.8558 macro_f1=0.7834 rdp_eps=0.0000 delta_l2=1.1336 steps=4955
+2026-08-26 19:49:40,882 INFO stage2_nodp: [seed=42 NoDP] round 39: eps=inf sigma=0.0000 acc=0.8575 macro_f1=0.7861 rdp_eps=0.0000 delta_l2=1.1526 steps=4955
+2026-08-26 19:50:07,645 INFO stage2_nodp: [seed=42 NoDP] round 40: eps=inf sigma=0.0000 acc=0.8573 macro_f1=0.7843 rdp_eps=0.0000 delta_l2=1.1456 steps=4955
+2026-08-26 19:50:32,746 INFO stage2_nodp: [seed=42 NoDP] round 41: eps=inf sigma=0.0000 acc=0.8569 macro_f1=0.7847 rdp_eps=0.0000 delta_l2=1.1558 steps=4955
+2026-08-26 19:50:53,815 INFO stage2_nodp: [seed=42 NoDP] round 42: eps=inf sigma=0.0000 acc=0.8572 macro_f1=0.7841 rdp_eps=0.0000 delta_l2=1.1337 steps=4955
+2026-08-26 19:51:15,100 INFO stage2_nodp: [seed=42 NoDP] round 43: eps=inf sigma=0.0000 acc=0.8582 macro_f1=0.7849 rdp_eps=0.0000 delta_l2=1.1254 steps=4955
+2026-08-26 19:51:39,783 INFO stage2_nodp: [seed=42 NoDP] round 44: eps=inf sigma=0.0000 acc=0.8573 macro_f1=0.7857 rdp_eps=0.0000 delta_l2=1.1262 steps=4955
+2026-08-26 19:52:01,446 INFO stage2_nodp: [seed=42 NoDP] round 45: eps=inf sigma=0.0000 acc=0.8576 macro_f1=0.7836 rdp_eps=0.0000 delta_l2=1.1058 steps=4955
+2026-08-26 19:52:21,297 INFO stage2_nodp: [seed=42 NoDP] round 46: eps=inf sigma=0.0000 acc=0.8585 macro_f1=0.7851 rdp_eps=0.0000 delta_l2=1.0956 steps=4955
+2026-08-26 19:52:39,777 INFO stage2_nodp: [seed=42 NoDP] round 47: eps=inf sigma=0.0000 acc=0.8575 macro_f1=0.7851 rdp_eps=0.0000 delta_l2=1.1046 steps=4955
+2026-08-26 19:52:58,565 INFO stage2_nodp: [seed=42 NoDP] round 48: eps=inf sigma=0.0000 acc=0.8588 macro_f1=0.7856 rdp_eps=0.0000 delta_l2=1.0921 steps=4955
+2026-08-26 19:53:19,445 INFO stage2_nodp: [seed=42 NoDP] round 49: eps=inf sigma=0.0000 acc=0.8567 macro_f1=0.7840 rdp_eps=0.0000 delta_l2=1.0990 steps=4955
+2026-08-26 19:53:39,859 INFO stage2_nodp: [seed=42 NoDP] round 50: eps=inf sigma=0.0000 acc=0.8588 macro_f1=0.7874 rdp_eps=0.0000 delta_l2=1.1029 steps=4955
+
+==============================================================================
+POST-HOC ANALYSIS
+==============================================================================
+distinct accuracy values across 50 rounds:  47
+distinct macro-F1 values across 50 rounds:  50
+consecutive-round identical-accuracy pairs (potential flatline): 0
+
+==============================================================================
+PER-ROUND TRACE (full 50 rounds)
+==============================================================================
+round |     acc | macro_f1 | weighted_f1 |  delta_l2 |   DDoS |   MITM | Malware | Normal |  Recon
+    1 |  0.5947 |   0.5256 |      0.5719 |    7.1754 | 0.7527 | 0.4508 |  0.5716 | 0.5322 | 0.3209
+    2 |  0.7311 |   0.6703 |      0.7220 |    4.5886 | 0.8296 | 0.5164 |  0.7223 | 0.7343 | 0.5490
+    3 |  0.7540 |   0.6966 |      0.7447 |    3.4737 | 0.8283 | 0.5322 |  0.7466 | 0.8080 | 0.5681
+    4 |  0.7658 |   0.7070 |      0.7573 |    3.2399 | 0.8330 | 0.5304 |  0.7610 | 0.8190 | 0.5917
+    5 |  0.7672 |   0.7089 |      0.7584 |    2.8935 | 0.8314 | 0.5339 |  0.7631 | 0.8248 | 0.5914
+    6 |  0.7863 |   0.7302 |      0.7826 |    2.6519 | 0.8567 | 0.5363 |  0.7669 | 0.8200 | 0.6713
+    7 |  0.8060 |   0.7435 |      0.8029 |    2.4025 | 0.8805 | 0.5196 |  0.7772 | 0.8199 | 0.7203
+    8 |  0.8234 |   0.7504 |      0.8197 |    2.1452 | 0.8884 | 0.4831 |  0.8040 | 0.8508 | 0.7258
+    9 |  0.8307 |   0.7654 |      0.8280 |    1.9356 | 0.8898 | 0.5212 |  0.8095 | 0.8549 | 0.7514
+   10 |  0.8335 |   0.7644 |      0.8307 |    1.7962 | 0.8959 | 0.5074 |  0.8122 | 0.8548 | 0.7517
+   11 |  0.8343 |   0.7654 |      0.8312 |    1.6864 | 0.8969 | 0.5104 |  0.8126 | 0.8566 | 0.7504
+   12 |  0.8386 |   0.7662 |      0.8355 |    1.6111 | 0.8973 | 0.4986 |  0.8226 | 0.8583 | 0.7539
+   13 |  0.8437 |   0.7738 |      0.8408 |    1.5344 | 0.8999 | 0.5119 |  0.8271 | 0.8720 | 0.7581
+   14 |  0.8451 |   0.7762 |      0.8419 |    1.4988 | 0.8988 | 0.5165 |  0.8284 | 0.8804 | 0.7570
+   15 |  0.8434 |   0.7738 |      0.8405 |    1.4226 | 0.8985 | 0.5104 |  0.8258 | 0.8765 | 0.7577
+   16 |  0.8451 |   0.7751 |      0.8423 |    1.3875 | 0.8993 | 0.5089 |  0.8272 | 0.8778 | 0.7623
+   17 |  0.8442 |   0.7721 |      0.8412 |    1.3634 | 0.8975 | 0.4986 |  0.8276 | 0.8773 | 0.7595
+   18 |  0.8456 |   0.7758 |      0.8428 |    1.3086 | 0.8999 | 0.5119 |  0.8290 | 0.8773 | 0.7609
+   19 |  0.8447 |   0.7851 |      0.8444 |    1.2747 | 0.8986 | 0.5471 |  0.8275 | 0.8887 | 0.7638
+   20 |  0.8482 |   0.7784 |      0.8451 |    1.2743 | 0.8987 | 0.5119 |  0.8318 | 0.8869 | 0.7626
+   21 |  0.8518 |   0.7797 |      0.8487 |    1.2543 | 0.9008 | 0.5044 |  0.8380 | 0.8924 | 0.7631
+   22 |  0.8523 |   0.7792 |      0.8489 |    1.2530 | 0.8996 | 0.4986 |  0.8382 | 0.8972 | 0.7623
+   23 |  0.8520 |   0.7826 |      0.8488 |    1.2323 | 0.9003 | 0.5165 |  0.8370 | 0.8971 | 0.7618
+   24 |  0.8520 |   0.7807 |      0.8488 |    1.2090 | 0.8990 | 0.5059 |  0.8376 | 0.8992 | 0.7617
+   25 |  0.8546 |   0.7827 |      0.8514 |    1.1933 | 0.9006 | 0.5059 |  0.8420 | 0.9028 | 0.7621
+   26 |  0.8550 |   0.7836 |      0.8517 |    1.1950 | 0.9005 | 0.5089 |  0.8423 | 0.9025 | 0.7638
+   27 |  0.8538 |   0.7816 |      0.8504 |    1.1612 | 0.9003 | 0.5059 |  0.8421 | 0.8991 | 0.7605
+   28 |  0.8538 |   0.7817 |      0.8503 |    1.1555 | 0.9006 | 0.5074 |  0.8417 | 0.8980 | 0.7608
+   29 |  0.8547 |   0.7812 |      0.8513 |    1.1946 | 0.9005 | 0.4986 |  0.8421 | 0.9028 | 0.7621
+   30 |  0.8551 |   0.7843 |      0.8517 |    1.1756 | 0.9002 | 0.5119 |  0.8413 | 0.9046 | 0.7636
+   31 |  0.8567 |   0.7835 |      0.8534 |    1.1564 | 0.9028 | 0.5029 |  0.8450 | 0.9027 | 0.7644
+   32 |  0.8566 |   0.7824 |      0.8529 |    1.1463 | 0.9012 | 0.4986 |  0.8456 | 0.9064 | 0.7604
+   33 |  0.8559 |   0.7847 |      0.8526 |    1.1456 | 0.9012 | 0.5119 |  0.8439 | 0.9017 | 0.7647
+   34 |  0.8564 |   0.7832 |      0.8528 |    1.1313 | 0.9003 | 0.5029 |  0.8460 | 0.9057 | 0.7611
+   35 |  0.8560 |   0.7829 |      0.8525 |    1.1275 | 0.9012 | 0.5029 |  0.8446 | 0.9034 | 0.7625
+   36 |  0.8569 |   0.7849 |      0.8529 |    1.1277 | 0.9003 | 0.5119 |  0.8474 | 0.9075 | 0.7574
+   37 |  0.8575 |   0.7852 |      0.8536 |    1.1225 | 0.9011 | 0.5104 |  0.8475 | 0.9068 | 0.7602
+   38 |  0.8558 |   0.7834 |      0.8515 |    1.1336 | 0.9013 | 0.5119 |  0.8467 | 0.9049 | 0.7522
+   39 |  0.8575 |   0.7861 |      0.8538 |    1.1526 | 0.9010 | 0.5119 |  0.8455 | 0.9095 | 0.7627
+   40 |  0.8573 |   0.7843 |      0.8537 |    1.1456 | 0.9009 | 0.5044 |  0.8464 | 0.9072 | 0.7627
+   41 |  0.8569 |   0.7847 |      0.8529 |    1.1558 | 0.9007 | 0.5119 |  0.8478 | 0.9050 | 0.7582
+   42 |  0.8572 |   0.7841 |      0.8534 |    1.1337 | 0.9017 | 0.5059 |  0.8467 | 0.9048 | 0.7614
+   43 |  0.8582 |   0.7849 |      0.8547 |    1.1254 | 0.9013 | 0.5015 |  0.8463 | 0.9101 | 0.7652
+   44 |  0.8573 |   0.7857 |      0.8535 |    1.1262 | 0.8997 | 0.5119 |  0.8470 | 0.9084 | 0.7614
+   45 |  0.8576 |   0.7836 |      0.8542 |    1.1058 | 0.9008 | 0.4985 |  0.8467 | 0.9056 | 0.7664
+   46 |  0.8585 |   0.7851 |      0.8551 |    1.0956 | 0.9006 | 0.5015 |  0.8480 | 0.9086 | 0.7668
+   47 |  0.8575 |   0.7851 |      0.8538 |    1.1046 | 0.8995 | 0.5074 |  0.8473 | 0.9071 | 0.7641
+   48 |  0.8588 |   0.7856 |      0.8551 |    1.0921 | 0.9025 | 0.5044 |  0.8473 | 0.9096 | 0.7643
+   49 |  0.8567 |   0.7840 |      0.8532 |    1.0990 | 0.8987 | 0.5030 |  0.8453 | 0.9072 | 0.7658
+   50 |  0.8588 |   0.7874 |      0.8554 |    1.1029 | 0.9020 | 0.5119 |  0.8472 | 0.9102 | 0.7659
+
+==============================================================================
+GRADIENT DIAGNOSTICS (client 0, first 5 steps of selected rounds)
+==============================================================================
+Purpose: track pre-clip norm across training to see whether clip binds.
+
+Round 1:
+  step | pre_clip_norm | post_clip_norm | post_noise_norm | clip_coef | sigma | loss
+     0 |      0.732952 |       0.732952 |        0.732952 |  1.000000 | 0.000 | 1.698201
+     1 |      0.718372 |       0.718372 |        0.718372 |  1.000000 | 0.000 | 1.664561
+     2 |      0.663128 |       0.663128 |        0.663128 |  1.000000 | 0.000 | 1.650451
+     3 |      0.765944 |       0.765944 |        0.765944 |  1.000000 | 0.000 | 1.618476
+     4 |      0.756091 |       0.756091 |        0.756091 |  1.000000 | 0.000 | 1.574426
+
+Round 10:
+  step | pre_clip_norm | post_clip_norm | post_noise_norm | clip_coef | sigma | loss
+     0 |      1.363276 |       1.363276 |        1.363276 |  1.000000 | 0.000 | 0.331968
+     1 |      1.783247 |       1.783247 |        1.783247 |  1.000000 | 0.000 | 0.282047
+     2 |      1.402878 |       1.402878 |        1.402878 |  1.000000 | 0.000 | 0.330928
+     3 |      1.951630 |       1.951630 |        1.951630 |  1.000000 | 0.000 | 0.302861
+     4 |      0.964550 |       0.964550 |        0.964550 |  1.000000 | 0.000 | 0.221692
+
+Round 25:
+  step | pre_clip_norm | post_clip_norm | post_noise_norm | clip_coef | sigma | loss
+     0 |      0.997378 |       0.997378 |        0.997378 |  1.000000 | 0.000 | 0.328082
+     1 |      1.236656 |       1.236656 |        1.236656 |  1.000000 | 0.000 | 0.329702
+     2 |      1.432669 |       1.432669 |        1.432669 |  1.000000 | 0.000 | 0.318292
+     3 |      1.011848 |       1.011848 |        1.011848 |  1.000000 | 0.000 | 0.241193
+     4 |      0.841215 |       0.841215 |        0.841215 |  1.000000 | 0.000 | 0.155955
+
+Round 40:
+  step | pre_clip_norm | post_clip_norm | post_noise_norm | clip_coef | sigma | loss
+     0 |      1.331666 |       1.331666 |        1.331666 |  1.000000 | 0.000 | 0.334721
+     1 |      1.349801 |       1.349801 |        1.349801 |  1.000000 | 0.000 | 0.281011
+     2 |      1.695324 |       1.695324 |        1.695324 |  1.000000 | 0.000 | 0.286064
+     3 |      1.394523 |       1.394523 |        1.394523 |  1.000000 | 0.000 | 0.292866
+     4 |      0.729463 |       0.729463 |        0.729463 |  1.000000 | 0.000 | 0.236539
+
+Round 50:
+  step | pre_clip_norm | post_clip_norm | post_noise_norm | clip_coef | sigma | loss
+     0 |      1.216584 |       1.216584 |        1.216584 |  1.000000 | 0.000 | 0.253472
+     1 |      1.615379 |       1.615379 |        1.615379 |  1.000000 | 0.000 | 0.328993
+     2 |      2.630875 |       2.630875 |        2.630875 |  1.000000 | 0.000 | 0.223942
+     3 |      1.447792 |       1.447792 |        1.447792 |  1.000000 | 0.000 | 0.209805
+     4 |      1.918556 |       1.918556 |        1.918556 |  1.000000 | 0.000 | 0.239919
+
+==============================================================================
+WALL-CLOCK REPORT
+==============================================================================
+training wallclock (50 rounds, 1 seed, NoDP, full data): 1130.8s  = 00:18:50
+total wallclock including setup+integrity+partition:    1131.1s
+
+PROJECTED Stage 3 cost (5 configs x 5 seeds x this-run wallclock):
+  ~28269s  = ~07:51:08  = ~7.9 hours
+  (linear projection; DQN-Adaptive will be slower per-seed due to
+   additional agent training; treat this as a LOWER bound)
+
+==============================================================================
+STAGE 2 DONE - stop and report
+==============================================================================

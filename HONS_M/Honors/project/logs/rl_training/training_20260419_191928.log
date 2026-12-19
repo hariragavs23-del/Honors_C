@@ -1,0 +1,27 @@
+2026-04-19 19:19:28,894 - reinforcement.train_rl - INFO - ============================================================
+2026-04-19 19:19:28,903 - reinforcement.train_rl - INFO - Starting RL Agent Training
+2026-04-19 19:19:28,903 - reinforcement.train_rl - INFO - ============================================================
+2026-04-19 19:19:28,903 - reinforcement.train_rl - INFO - Configuration:
+2026-04-19 19:19:28,903 - reinforcement.train_rl - INFO -   Episodes: 5
+2026-04-19 19:19:28,903 - reinforcement.train_rl - INFO -   Max rounds per episode: 50
+2026-04-19 19:19:28,903 - reinforcement.train_rl - INFO -   Learning rate: 0.003
+2026-04-19 19:19:28,903 - reinforcement.train_rl - INFO -   Gamma: 0.95
+2026-04-19 19:19:28,903 - reinforcement.train_rl - INFO -   Batch size: 32
+2026-04-19 19:19:28,903 - reinforcement.train_rl - INFO -   Save directory: results\models\rl_agent_run1
+2026-04-19 19:19:28,903 - reinforcement.train_rl - INFO -   Log directory: D:\Honors\project\logs\rl_training
+2026-04-19 19:19:30,925 - reinforcement.train_rl - INFO - Environment and agent initialized
+2026-04-19 19:19:30,925 - reinforcement.train_rl - INFO - Agent backend: PyTorch
+2026-04-19 19:19:30,936 - reinforcement.train_rl - INFO - New best model saved (avg reward: 158.71)
+2026-04-19 19:19:30,980 - reinforcement.train_rl - INFO - New best model saved (avg reward: 159.99)
+2026-04-19 19:19:31,095 - reinforcement.train_rl - INFO - New best model saved (avg reward: 165.63)
+2026-04-19 19:19:31,103 - reinforcement.train_rl - INFO - Final model saved: results\models\rl_agent_run1\final_model.pth
+2026-04-19 19:19:31,105 - reinforcement.train_rl - INFO - Training history saved: results\models\rl_agent_run1\training_history.json
+2026-04-19 19:19:31,105 - reinforcement.train_rl - INFO - Generating training curves...
+2026-04-19 19:19:35,273 - reinforcement.train_rl - INFO - Training curves saved: D:\Honors\project\results\figures\training_curves_20260419_191932.png
+2026-04-19 19:19:37,685 - reinforcement.train_rl - INFO - Training curves saved (PDF): D:\Honors\project\results\figures\training_curves_20260419_191932.pdf
+2026-04-19 19:19:37,685 - reinforcement.train_rl - INFO - ============================================================
+2026-04-19 19:19:37,693 - reinforcement.train_rl - INFO - Training completed successfully!
+2026-04-19 19:19:37,693 - reinforcement.train_rl - INFO - Best average reward: 165.63
+2026-04-19 19:19:37,693 - reinforcement.train_rl - INFO - Final epsilon: 0.965
+2026-04-19 19:19:37,693 - reinforcement.train_rl - INFO - Total training steps: 21
+2026-04-19 19:19:37,693 - reinforcement.train_rl - INFO - ============================================================

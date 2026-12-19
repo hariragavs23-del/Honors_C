@@ -1,0 +1,124 @@
+\relax 
+\providecommand\hyper@newdestlabel[2]{}
+\providecommand\HyField@AuxAddToFields[1]{}
+\providecommand\HyField@AuxAddToCoFields[2]{}
+\citation{sisinni2018}
+\citation{mcmahan2017}
+\citation{dwork2014}
+\citation{shokri2017}
+\citation{abadi2016}
+\citation{andrew2021}
+\citation{ranaweera2025}
+\citation{cui2025}
+\citation{de2022}
+\@writefile{toc}{\contentsline {section}{Abstract}{1}{section*.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {1}Introduction}{1}{section.1}\protected@file@percent }
+\citation{abadi2016}
+\citation{mironov2017}
+\citation{mironov2019}
+\citation{yousefpour2021}
+\citation{goodfellow2015}
+\citation{mcmahan2017}
+\citation{geyer2017}
+\citation{wei2020}
+\citation{andrew2021}
+\citation{ranaweera2025}
+\citation{cui2025}
+\citation{de2022}
+\citation{papernot2022}
+\citation{ferrag2022}
+\citation{galal2026}
+\citation{geyer2017}
+\@writefile{toc}{\contentsline {section}{\numberline {2}Background and Related Work}{2}{section.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {3}Method}{2}{section.3}\protected@file@percent }
+\newlabel{sec:method}{{3}{2}{Method}{section.3}{}}
+\newlabel{eq:fedavg}{{1}{2}{Method}{equation.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.1}Example-Level DP-SGD with Accountant-Calibrated Noise}{2}{subsection.3.1}\protected@file@percent }
+\newlabel{eq:dpsgd}{{2}{2}{Example-Level DP-SGD with Accountant-Calibrated Noise}{equation.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.2}Client-Level Differential Privacy at Cross-Silo Scale}{2}{subsection.3.2}\protected@file@percent }
+\newlabel{sec:clientlevel}{{3.2}{2}{Client-Level Differential Privacy at Cross-Silo Scale}{subsection.3.2}{}}
+\newlabel{eq:clientnoise}{{3}{2}{Client-Level Differential Privacy at Cross-Silo Scale}{equation.3}{}}
+\citation{wilcoxon1945}
+\citation{holm1979}
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces The measured pipeline. Each round, every client Poisson-samples its disjoint non-IID shard, computes exact per-example gradient norms, clips to $C$, adds Gaussian noise scaled by $zC$, and takes $T$ optimizer steps; the server aggregates with dataset-size weighting and the R\'enyi accountant composes the cost as a maximum over clients. Selection uses the validation shard only.}}{3}{figure.caption.5}\protected@file@percent }
+\providecommand*\caption@xref[2]{\@setref\relax\@undefined{#1}}
+\newlabel{fig:arch}{{1}{3}{The measured pipeline. Each round, every client Poisson-samples its disjoint non-IID shard, computes exact per-example gradient norms, clips to $C$, adds Gaussian noise scaled by $zC$, and takes $T$ optimizer steps; the server aggregates with dataset-size weighting and the R\'enyi accountant composes the cost as a maximum over clients. Selection uses the validation shard only}{figure.caption.5}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {4}Experimental Setup}{3}{section.4}\protected@file@percent }
+\newlabel{sec:setup}{{4}{3}{Experimental Setup}{section.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.1}Data Regimes and Validation of the Selection Procedure}{3}{subsection.4.1}\protected@file@percent }
+\newlabel{sec:regimes}{{4.1}{3}{Data Regimes and Validation of the Selection Procedure}{subsection.4.1}{}}
+\newlabel{sec:selection}{{4.1}{3}{Data Regimes and Validation of the Selection Procedure}{subsection.4.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.2}Choice of the Privacy Parameter $\delta $}{3}{subsection.4.2}\protected@file@percent }
+\newlabel{sec:delta}{{4.2}{3}{Choice of the Privacy Parameter $\delta $}{subsection.4.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.3}Seeds, Pairing and Statistical Power}{3}{subsection.4.3}\protected@file@percent }
+\newlabel{sec:power}{{4.3}{3}{Seeds, Pairing and Statistical Power}{subsection.4.3}{}}
+\citation{goodfellow2015}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.4}Separability and Unresolved Comparisons}{4}{subsection.4.4}\protected@file@percent }
+\newlabel{sec:separability}{{4.4}{4}{Separability and Unresolved Comparisons}{subsection.4.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.5}Numerical Verification of the Privacy Primitives}{4}{subsection.4.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {5}Results}{4}{section.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.1}Sensitivity of Utility to the Clipping Norm}{4}{subsection.5.1}\protected@file@percent }
+\newlabel{sec:sweep}{{5.1}{4}{Sensitivity of Utility to the Clipping Norm}{subsection.5.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.2}Sign Reversal of the Clipping-Norm Effect}{4}{subsection.5.2}\protected@file@percent }
+\newlabel{sec:reversal}{{5.2}{4}{Sign Reversal of the Clipping-Norm Effect}{subsection.5.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.3}Interaction Between Optimizer and Clipping Norm}{4}{subsection.5.3}\protected@file@percent }
+\newlabel{sec:optimizer}{{5.3}{4}{Interaction Between Optimizer and Clipping Norm}{subsection.5.3}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces The two interactions. (a) Macro-F1 against the clipping norm $C$ at four privacy levels: the non-private curve rises to a plateau while the private curves turn down. (b) The effect of raising $C$ from the declared $8$ to $64$ and to $128$: positive without privacy, negative at every private budget. The four $C{=}8{\to }64$ comparisons are asserted claims and are Holm-corrected over the single family of 14{} in Table\nonbreakingspace \ref {tab:audit}; the four to $C{=}128$ are reported without being asserted and carry uncorrected $p$. (c) The Adam-versus-SGD ranking belongs to the pair $(\text  {optimizer}, C)$; solid lines are $C{=}8$, dashed $C{=}1$.}}{5}{figure.caption.6}\protected@file@percent }
+\newlabel{fig:main}{{2}{5}{The two interactions. (a) Macro-F1 against the clipping norm $C$ at four privacy levels: the non-private curve rises to a plateau while the private curves turn down. (b) The effect of raising $C$ from the declared $8$ to $64$ and to $128$: positive without privacy, negative at every private budget. The four $C{=}8{\to }64$ comparisons are asserted claims and are Holm-corrected over the single family of \nfam {} in Table~\ref {tab:audit}; the four to $C{=}128$ are reported without being asserted and carry uncorrected $p$. (c) The Adam-versus-SGD ranking belongs to the pair $(\text {optimizer}, C)$; solid lines are $C{=}8$, dashed $C{=}1$}{figure.caption.6}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Optimizer comparison at two clipping norms and unclipped. Macro-F1, held-out test set, 12 seeds, 85\%-data regime; Adam at $\beta _2{=}0.999$, SGD at momentum $m{=}0.9$. ``div.'' marks a cell whose every seed reached a non-finite update norm, so it has no utility value; the degenerate majority-class predictor it settles at scores macro-F1 0.0955 (Section\nonbreakingspace \ref {sec:clipopt}). SGD $2.0$ diverges unclipped but trains at $C{=}8$. The unclipped arm is the non-private reference and was run without privacy only.}}{5}{table.caption.7}\protected@file@percent }
+\newlabel{tab:optimizer}{{1}{5}{Optimizer comparison at two clipping norms and unclipped. Macro-F1, held-out test set, 12 seeds, 85\%-data regime; Adam at $\beta _2{=}0.999$, SGD at momentum $m{=}0.9$. ``div.'' marks a cell whose every seed reached a non-finite update norm, so it has no utility value; the degenerate majority-class predictor it settles at scores macro-F1 0.0955 (Section~\ref {sec:clipopt}). SGD $2.0$ diverges unclipped but trains at $C{=}8$. The unclipped arm is the non-private reference and was run without privacy only}{table.caption.7}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.4}Clipping as an Optimization Mechanism}{5}{subsection.5.4}\protected@file@percent }
+\newlabel{sec:clipopt}{{5.4}{5}{Clipping as an Optimization Mechanism}{subsection.5.4}{}}
+\citation{andrew2021,cui2025}
+\citation{papernot2022}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.5}The Per-Example Gradient-Norm Distribution}{6}{subsection.5.5}\protected@file@percent }
+\newlabel{sec:gradnorms}{{5.5}{6}{The Per-Example Gradient-Norm Distribution}{subsection.5.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.6}Effect on Rare Attack Classes}{6}{subsection.5.6}\protected@file@percent }
+\newlabel{sec:rare}{{5.6}{6}{Effect on Rare Attack Classes}{subsection.5.6}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.7}Privacy Accounting Beyond the Single Run}{6}{subsection.5.7}\protected@file@percent }
+\newlabel{sec:searchpriv}{{5.7}{6}{Privacy Accounting Beyond the Single Run}{subsection.5.7}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.8}Register of Asserted Claims}{6}{subsection.5.8}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces What $C$ is compared against, and who pays for getting it wrong. (a,\nonbreakingspace b) Per-example gradient norms over training, log scale, non-private, three seeds, 100\%-data regime. Under clipping at $C{=}1$ the median falls by a factor of $20$ while the mean does not follow it down, so the mean-to-median ratio grows from $5.7$ to $93.6$; unclipped it grows only from $1.4$ to $4.9$. (c) Per-class F1 against $C$ at $\epsilon _t{=}0.1$, twelve{} seeds, 85\%-data regime, test-scored. The rare MITM class is the only one that moves materially; Section\nonbreakingspace \ref {sec:rare} gives its values and tests.}}{7}{figure.caption.8}\protected@file@percent }
+\newlabel{fig:diag}{{3}{7}{What $C$ is compared against, and who pays for getting it wrong. (a,~b) Per-example gradient norms over training, log scale, non-private, three seeds, 100\%-data regime. Under clipping at $C{=}1$ the median falls by a factor of $20$ while the mean does not follow it down, so the mean-to-median ratio grows from $5.7$ to $93.6$; unclipped it grows only from $1.4$ to $4.9$. (c) Per-class F1 against $C$ at $\epsilon _t{=}0.1$, \nsdw {} seeds, 85\%-data regime, test-scored. The rare MITM class is the only one that moves materially; Section~\ref {sec:rare} gives its values and tests}{figure.caption.8}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Every claim this paper asserts, with its paired test: exact two-sided Wilcoxon, test-scored, Holm-corrected across this family of 14 and no other. $d_z$ is the paired effect size, and ``signs'' counts the seeds on which $\Delta $ came out positive: a claim of a positive effect is unanimous at 12/12 and a claim of a negative effect at 0/12, so the two SGD $2.0$ rows read 1/12 and 0/12 because their $\Delta $ is negative. A bracketed prefix gives the clipping norm the comparison was run at, which Section\nonbreakingspace \ref {sec:optimizer} shows is not incidental.}}{7}{table.caption.9}\protected@file@percent }
+\newlabel{tab:audit}{{2}{7}{Every claim this paper asserts, with its paired test: exact two-sided Wilcoxon, test-scored, Holm-corrected across this family of 14 and no other. $d_z$ is the paired effect size, and ``signs'' counts the seeds on which $\Delta $ came out positive: a claim of a positive effect is unanimous at 12/12 and a claim of a negative effect at 0/12, so the two SGD $2.0$ rows read 1/12 and 0/12 because their $\Delta $ is negative. A bracketed prefix gives the clipping norm the comparison was run at, which Section~\ref {sec:optimizer} shows is not incidental}{table.caption.9}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {6}Discussion}{7}{section.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.1}Interactions Misread as Main Effects}{7}{subsection.6.1}\protected@file@percent }
+\newlabel{sec:ownerror}{{6.1}{7}{Interactions Misread as Main Effects}{subsection.6.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.2}Implications for Practice}{7}{subsection.6.2}\protected@file@percent }
+\bibstyle{ACM-Reference-Format}
+\bibdata{references}
+\bibcite{abadi2016}{{1}{2016}{{Abadi et~al\mbox  {.}}}{{}}}
+\bibcite{andrew2021}{{2}{2021}{{Andrew et~al\mbox  {.}}}{{}}}
+\bibcite{cui2025}{{3}{2025}{{Cui and Wu}}{{}}}
+\bibcite{de2022}{{4}{2022}{{De et~al\mbox  {.}}}{{}}}
+\bibcite{dwork2014}{{5}{2014}{{Dwork and Roth}}{{}}}
+\bibcite{ferrag2022}{{6}{2022}{{Ferrag et~al\mbox  {.}}}{{}}}
+\bibcite{galal2026}{{7}{2026}{{Galal}}{{}}}
+\bibcite{geyer2017}{{8}{2017}{{Geyer et~al\mbox  {.}}}{{}}}
+\bibcite{goodfellow2015}{{9}{2015}{{Goodfellow}}{{}}}
+\bibcite{holm1979}{{10}{1979}{{Holm}}{{}}}
+\bibcite{mcmahan2017}{{11}{2017}{{McMahan et~al\mbox  {.}}}{{}}}
+\bibcite{mironov2017}{{12}{2017}{{Mironov}}{{}}}
+\bibcite{mironov2019}{{13}{2019}{{Mironov et~al\mbox  {.}}}{{}}}
+\bibcite{papernot2022}{{14}{2022}{{Papernot and Steinke}}{{}}}
+\bibcite{ranaweera2025}{{15}{2025}{{Ranaweera et~al\mbox  {.}}}{{}}}
+\bibcite{shokri2017}{{16}{2017}{{Shokri et~al\mbox  {.}}}{{}}}
+\bibcite{sisinni2018}{{17}{2018}{{Sisinni et~al\mbox  {.}}}{{}}}
+\bibcite{wei2020}{{18}{2020}{{Wei et~al\mbox  {.}}}{{}}}
+\bibcite{wilcoxon1945}{{19}{1945}{{Wilcoxon}}{{}}}
+\bibcite{yousefpour2021}{{20}{2021}{{Yousefpour et~al\mbox  {.}}}{{}}}
+\newlabel{tocindent-1}{0pt}
+\newlabel{tocindent0}{0pt}
+\newlabel{tocindent1}{4.185pt}
+\newlabel{tocindent2}{10.34999pt}
+\newlabel{tocindent3}{0pt}
+\newlabel{tocindent4}{0pt}
+\newlabel{tocindent5}{0pt}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.3}Scope and Limitations}{8}{subsection.6.3}\protected@file@percent }
+\newlabel{sec:limits}{{6.3}{8}{Scope and Limitations}{subsection.6.3}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {7}Released Artifacts}{8}{section.7}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {8}Conclusion}{8}{section.8}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{References}{8}{section*.11}\protected@file@percent }
+\newlabel{TotPages}{{8}{8}{}{page.8}{}}
+\gdef \@abspage@last{8}

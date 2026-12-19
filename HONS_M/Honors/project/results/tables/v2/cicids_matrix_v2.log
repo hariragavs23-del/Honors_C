@@ -1,0 +1,129 @@
+
+==============================================================================
+CICIDS-2017 cross-dataset matrix (corrected pipeline)
+==============================================================================
+train (480000, 78) test (120000, 78)
+train dist: {'Normal': 385308, 'DDoS': 64695, 'WebAttack': 351, 'Malware': 2719, 'Reconnaissance': 26927}
+test  dist: {'Normal': 96326, 'DDoS': 16174, 'WebAttack': 88, 'Malware': 680, 'Reconnaissance': 6732}
+per-client sizes: [68751, 54069, 58747, 19492, 15224, 29412, 47892, 115878, 60020, 10515]
+row overlap: 24492/480000 = 5.1025%
+  eps_t=0.5  -> z=2.2414
+  eps_t=1    -> z=1.5202
+  eps_t=5    -> z=0.7628
+
++--- NoDP seed=42 (1/12) ---+
+2026-08-31 15:35:40,484 run: CICIDS-NoDP seed=42 rounds=50 q=0.0500 steps/round=20 local_epochs=1.00 opt=sgd lr=0.5 C=1.00 delta=1e-05 dp=False backend=ghost
+2026-08-31 15:37:01,624 [CICIDS-NoDP seed=42] r10/50 eps_t=inf z=0.0000 acc=0.9386 mF1=0.5042 cumEps=0.000 clip%=0.07 n/s=0.00 dL2=0.2084 loss=0.2543
+2026-08-31 15:38:02,156 [CICIDS-NoDP seed=42] r20/50 eps_t=inf z=0.0000 acc=0.9412 mF1=0.5065 cumEps=0.000 clip%=0.06 n/s=0.00 dL2=0.1482 loss=0.2059
+2026-08-31 15:38:58,679 [CICIDS-NoDP seed=42] r30/50 eps_t=inf z=0.0000 acc=0.9433 mF1=0.5087 cumEps=0.000 clip%=0.06 n/s=0.00 dL2=0.1427 loss=0.1946
+2026-08-31 15:40:09,881 [CICIDS-NoDP seed=42] r40/50 eps_t=inf z=0.0000 acc=0.9432 mF1=0.5056 cumEps=0.000 clip%=0.06 n/s=0.00 dL2=0.1164 loss=0.1686
+2026-08-31 15:41:29,004 [CICIDS-NoDP seed=42] r50/50 eps_t=inf z=0.0000 acc=0.9436 mF1=0.5056 cumEps=0.000 clip%=0.05 n/s=0.00 dL2=0.1170 loss=0.1559
+2026-08-31 15:41:29,086 [done] CICIDS NoDP seed=42 acc=0.9436 mF1=0.5056 cumEps=0.000 349s | 1/12
+
++--- NoDP seed=123 (2/12) ---+
+2026-08-31 15:41:29,094 run: CICIDS-NoDP seed=123 rounds=50 q=0.0500 steps/round=20 local_epochs=1.00 opt=sgd lr=0.5 C=1.00 delta=1e-05 dp=False backend=ghost
+2026-08-31 15:42:52,341 [CICIDS-NoDP seed=123] r10/50 eps_t=inf z=0.0000 acc=0.9204 mF1=0.4797 cumEps=0.000 clip%=0.07 n/s=0.00 dL2=0.2513 loss=0.2261
+2026-08-31 15:44:09,598 [CICIDS-NoDP seed=123] r20/50 eps_t=inf z=0.0000 acc=0.9371 mF1=0.4981 cumEps=0.000 clip%=0.06 n/s=0.00 dL2=0.1828 loss=0.1777
+2026-08-31 15:45:28,952 [CICIDS-NoDP seed=123] r30/50 eps_t=inf z=0.0000 acc=0.9384 mF1=0.5008 cumEps=0.000 clip%=0.06 n/s=0.00 dL2=0.1762 loss=0.1640
+2026-08-31 15:46:44,458 [CICIDS-NoDP seed=123] r40/50 eps_t=inf z=0.0000 acc=0.9426 mF1=0.5062 cumEps=0.000 clip%=0.05 n/s=0.00 dL2=0.1351 loss=0.1555
+2026-08-31 15:47:48,947 [CICIDS-NoDP seed=123] r50/50 eps_t=inf z=0.0000 acc=0.9436 mF1=0.5082 cumEps=0.000 clip%=0.05 n/s=0.00 dL2=0.1414 loss=0.1544
+2026-08-31 15:47:49,031 [done] CICIDS NoDP seed=123 acc=0.9436 mF1=0.5082 cumEps=0.000 380s | 2/12
+
++--- NoDP seed=456 (3/12) ---+
+2026-08-31 15:47:49,038 run: CICIDS-NoDP seed=456 rounds=50 q=0.0500 steps/round=20 local_epochs=1.00 opt=sgd lr=0.5 C=1.00 delta=1e-05 dp=False backend=ghost
+2026-08-31 15:48:52,876 [CICIDS-NoDP seed=456] r10/50 eps_t=inf z=0.0000 acc=0.9374 mF1=0.5017 cumEps=0.000 clip%=0.07 n/s=0.00 dL2=0.1636 loss=0.2562
+2026-08-31 15:50:10,138 [CICIDS-NoDP seed=456] r20/50 eps_t=inf z=0.0000 acc=0.9387 mF1=0.5033 cumEps=0.000 clip%=0.06 n/s=0.00 dL2=0.1631 loss=0.1996
+2026-08-31 15:51:14,596 [CICIDS-NoDP seed=456] r30/50 eps_t=inf z=0.0000 acc=0.9394 mF1=0.5018 cumEps=0.000 clip%=0.06 n/s=0.00 dL2=0.1674 loss=0.1735
+2026-08-31 15:52:28,003 [CICIDS-NoDP seed=456] r40/50 eps_t=inf z=0.0000 acc=0.9417 mF1=0.5037 cumEps=0.000 clip%=0.05 n/s=0.00 dL2=0.1433 loss=0.1615
+2026-08-31 15:53:41,675 [CICIDS-NoDP seed=456] r50/50 eps_t=inf z=0.0000 acc=0.9424 mF1=0.5040 cumEps=0.000 clip%=0.05 n/s=0.00 dL2=0.1453 loss=0.1471
+2026-08-31 15:53:41,766 [done] CICIDS NoDP seed=456 acc=0.9424 mF1=0.5040 cumEps=0.000 353s | 3/12
+
++--- Static-0.5 seed=42 (4/12) ---+
+2026-08-31 15:53:41,773 run: CICIDS-Static-0.5 seed=42 rounds=50 q=0.0500 steps/round=20 local_epochs=1.00 opt=sgd lr=0.5 C=1.00 delta=1e-05 dp=True backend=ghost
+2026-08-31 15:55:09,931 [CICIDS-Static-0.5 seed=42] r10/50 eps_t=0.5 z=2.2414 acc=0.9384 mF1=0.5034 cumEps=1.481 clip%=0.08 n/s=27.28 dL2=1.0779 loss=0.2588
+2026-08-31 15:56:32,464 [CICIDS-Static-0.5 seed=42] r20/50 eps_t=0.5 z=2.2414 acc=0.9403 mF1=0.5039 cumEps=2.124 clip%=0.07 n/s=29.05 dL2=1.0735 loss=0.2124
+2026-08-31 15:58:06,696 [CICIDS-Static-0.5 seed=42] r30/50 eps_t=0.5 z=2.2414 acc=0.9431 mF1=0.5087 cumEps=2.632 clip%=0.06 n/s=35.31 dL2=1.0676 loss=0.1800
+2026-08-31 15:59:55,356 [CICIDS-Static-0.5 seed=42] r40/50 eps_t=0.5 z=2.2414 acc=0.9433 mF1=0.5058 cumEps=3.074 clip%=0.06 n/s=35.09 dL2=1.0704 loss=0.1722
+2026-08-31 16:01:42,249 [CICIDS-Static-0.5 seed=42] r50/50 eps_t=0.5 z=2.2414 acc=0.9438 mF1=0.5055 cumEps=3.483 clip%=0.05 n/s=35.28 dL2=1.0643 loss=0.1548
+2026-08-31 16:01:42,352 [done] CICIDS Static-0.5 seed=42 acc=0.9438 mF1=0.5055 cumEps=3.483 480s | 4/12
+
++--- Static-0.5 seed=123 (5/12) ---+
+2026-08-31 16:01:42,360 run: CICIDS-Static-0.5 seed=123 rounds=50 q=0.0500 steps/round=20 local_epochs=1.00 opt=sgd lr=0.5 C=1.00 delta=1e-05 dp=True backend=ghost
+2026-08-31 16:03:15,601 [CICIDS-Static-0.5 seed=123] r10/50 eps_t=0.5 z=2.2414 acc=0.9164 mF1=0.4757 cumEps=1.481 clip%=0.07 n/s=25.91 dL2=1.0848 loss=0.2322
+2026-08-31 16:04:38,898 [CICIDS-Static-0.5 seed=123] r20/50 eps_t=0.5 z=2.2414 acc=0.9406 mF1=0.5059 cumEps=2.124 clip%=0.06 n/s=30.70 dL2=1.0751 loss=0.1901
+2026-08-31 16:06:07,606 [CICIDS-Static-0.5 seed=123] r30/50 eps_t=0.5 z=2.2414 acc=0.9397 mF1=0.5016 cumEps=2.632 clip%=0.06 n/s=34.03 dL2=1.0718 loss=0.1654
+2026-08-31 16:07:22,856 [CICIDS-Static-0.5 seed=123] r40/50 eps_t=0.5 z=2.2414 acc=0.9422 mF1=0.5047 cumEps=3.074 clip%=0.05 n/s=34.34 dL2=1.0699 loss=0.1585
+2026-08-31 16:08:41,057 [CICIDS-Static-0.5 seed=123] r50/50 eps_t=0.5 z=2.2414 acc=0.9420 mF1=0.5040 cumEps=3.483 clip%=0.05 n/s=34.80 dL2=1.0706 loss=0.1553
+2026-08-31 16:08:41,127 [done] CICIDS Static-0.5 seed=123 acc=0.9420 mF1=0.5040 cumEps=3.483 419s | 5/12
+
++--- Static-0.5 seed=456 (6/12) ---+
+2026-08-31 16:08:41,132 run: CICIDS-Static-0.5 seed=456 rounds=50 q=0.0500 steps/round=20 local_epochs=1.00 opt=sgd lr=0.5 C=1.00 delta=1e-05 dp=True backend=ghost
+2026-08-31 16:10:05,974 [CICIDS-Static-0.5 seed=456] r10/50 eps_t=0.5 z=2.2414 acc=0.9371 mF1=0.5002 cumEps=1.481 clip%=0.07 n/s=28.50 dL2=1.0730 loss=0.2507
+2026-08-31 16:11:27,753 [CICIDS-Static-0.5 seed=456] r20/50 eps_t=0.5 z=2.2414 acc=0.9389 mF1=0.5042 cumEps=2.124 clip%=0.06 n/s=34.17 dL2=1.0795 loss=0.1956
+2026-08-31 16:12:51,491 [CICIDS-Static-0.5 seed=456] r30/50 eps_t=0.5 z=2.2414 acc=0.9407 mF1=0.5044 cumEps=2.632 clip%=0.06 n/s=35.58 dL2=1.0722 loss=0.1692
+2026-08-31 16:14:29,832 [CICIDS-Static-0.5 seed=456] r40/50 eps_t=0.5 z=2.2414 acc=0.9425 mF1=0.5065 cumEps=3.074 clip%=0.06 n/s=34.16 dL2=1.0637 loss=0.1633
+2026-08-31 16:15:56,371 [CICIDS-Static-0.5 seed=456] r50/50 eps_t=0.5 z=2.2414 acc=0.9421 mF1=0.5036 cumEps=3.483 clip%=0.05 n/s=39.32 dL2=1.0702 loss=0.1438
+2026-08-31 16:15:56,442 [done] CICIDS Static-0.5 seed=456 acc=0.9421 mF1=0.5036 cumEps=3.483 435s | 6/12
+
++--- Static-1.0 seed=42 (7/12) ---+
+2026-08-31 16:15:56,449 run: CICIDS-Static-1.0 seed=42 rounds=50 q=0.0500 steps/round=20 local_epochs=1.00 opt=sgd lr=0.5 C=1.00 delta=1e-05 dp=True backend=ghost
+2026-08-31 16:17:25,693 [CICIDS-Static-1.0 seed=42] r10/50 eps_t=1 z=1.5202 acc=0.9383 mF1=0.5032 cumEps=2.557 clip%=0.08 n/s=18.49 dL2=0.7473 loss=0.2618
+2026-08-31 16:18:45,332 [CICIDS-Static-1.0 seed=42] r20/50 eps_t=1 z=1.5202 acc=0.9399 mF1=0.5032 cumEps=3.615 clip%=0.07 n/s=20.38 dL2=0.7366 loss=0.2097
+2026-08-31 16:19:54,801 [CICIDS-Static-1.0 seed=42] r30/50 eps_t=1 z=1.5202 acc=0.9430 mF1=0.5082 cumEps=4.486 clip%=0.06 n/s=24.25 dL2=0.7300 loss=0.1792
+2026-08-31 16:21:14,374 [CICIDS-Static-1.0 seed=42] r40/50 eps_t=1 z=1.5202 acc=0.9433 mF1=0.5060 cumEps=5.230 clip%=0.06 n/s=24.71 dL2=0.7315 loss=0.1714
+2026-08-31 16:22:50,334 [CICIDS-Static-1.0 seed=42] r50/50 eps_t=1 z=1.5202 acc=0.9436 mF1=0.5053 cumEps=5.966 clip%=0.05 n/s=24.42 dL2=0.7272 loss=0.1554
+2026-08-31 16:22:50,455 [done] CICIDS Static-1.0 seed=42 acc=0.9436 mF1=0.5053 cumEps=5.966 414s | 7/12
+
++--- Static-1.0 seed=123 (8/12) ---+
+2026-08-31 16:22:50,470 run: CICIDS-Static-1.0 seed=123 rounds=50 q=0.0500 steps/round=20 local_epochs=1.00 opt=sgd lr=0.5 C=1.00 delta=1e-05 dp=True backend=ghost
+2026-08-31 16:24:40,967 [CICIDS-Static-1.0 seed=123] r10/50 eps_t=1 z=1.5202 acc=0.9152 mF1=0.4735 cumEps=2.557 clip%=0.07 n/s=18.00 dL2=0.7589 loss=0.2311
+2026-08-31 16:26:08,099 [CICIDS-Static-1.0 seed=123] r20/50 eps_t=1 z=1.5202 acc=0.9399 mF1=0.5045 cumEps=3.615 clip%=0.06 n/s=21.45 dL2=0.7392 loss=0.1889
+2026-08-31 16:28:40,062 [CICIDS-Static-1.0 seed=123] r30/50 eps_t=1 z=1.5202 acc=0.9404 mF1=0.5020 cumEps=4.486 clip%=0.06 n/s=23.69 dL2=0.7366 loss=0.1634
+2026-08-31 16:31:16,469 [CICIDS-Static-1.0 seed=123] r40/50 eps_t=1 z=1.5202 acc=0.9420 mF1=0.5039 cumEps=5.230 clip%=0.05 n/s=23.45 dL2=0.7327 loss=0.1567
+2026-08-31 16:34:21,419 [CICIDS-Static-1.0 seed=123] r50/50 eps_t=1 z=1.5202 acc=0.9421 mF1=0.5039 cumEps=5.966 clip%=0.05 n/s=24.00 dL2=0.7323 loss=0.1543
+2026-08-31 16:34:21,481 [done] CICIDS Static-1.0 seed=123 acc=0.9421 mF1=0.5039 cumEps=5.966 691s | 8/12
+
++--- Static-1.0 seed=456 (9/12) ---+
+2026-08-31 16:34:21,487 run: CICIDS-Static-1.0 seed=456 rounds=50 q=0.0500 steps/round=20 local_epochs=1.00 opt=sgd lr=0.5 C=1.00 delta=1e-05 dp=True backend=ghost
+2026-08-31 16:35:54,532 [CICIDS-Static-1.0 seed=456] r10/50 eps_t=1 z=1.5202 acc=0.9349 mF1=0.4972 cumEps=2.557 clip%=0.07 n/s=19.05 dL2=0.7412 loss=0.2492
+2026-08-31 16:37:15,838 [CICIDS-Static-1.0 seed=456] r20/50 eps_t=1 z=1.5202 acc=0.9382 mF1=0.5030 cumEps=3.615 clip%=0.06 n/s=23.39 dL2=0.7438 loss=0.1966
+2026-08-31 16:38:40,138 [CICIDS-Static-1.0 seed=456] r30/50 eps_t=1 z=1.5202 acc=0.9406 mF1=0.5041 cumEps=4.486 clip%=0.06 n/s=24.41 dL2=0.7377 loss=0.1698
+2026-08-31 16:40:01,091 [CICIDS-Static-1.0 seed=456] r40/50 eps_t=1 z=1.5202 acc=0.9425 mF1=0.5068 cumEps=5.230 clip%=0.05 n/s=23.97 dL2=0.7278 loss=0.1619
+2026-08-31 16:41:19,772 [CICIDS-Static-1.0 seed=456] r50/50 eps_t=1 z=1.5202 acc=0.9426 mF1=0.5041 cumEps=5.966 clip%=0.05 n/s=26.79 dL2=0.7347 loss=0.1456
+2026-08-31 16:41:19,840 [done] CICIDS Static-1.0 seed=456 acc=0.9426 mF1=0.5041 cumEps=5.966 418s | 9/12
+
++--- Static-5.0 seed=42 (10/12) ---+
+2026-08-31 16:41:19,846 run: CICIDS-Static-5.0 seed=42 rounds=50 q=0.0500 steps/round=20 local_epochs=1.00 opt=sgd lr=0.5 C=1.00 delta=1e-05 dp=True backend=ghost
+2026-08-31 16:42:46,621 [CICIDS-Static-5.0 seed=42] r10/50 eps_t=5 z=0.7628 acc=0.9380 mF1=0.5025 cumEps=10.079 clip%=0.08 n/s=9.42 dL2=0.4149 loss=0.2610
+2026-08-31 16:44:16,811 [CICIDS-Static-5.0 seed=42] r20/50 eps_t=5 z=0.7628 acc=0.9399 mF1=0.5033 cumEps=14.679 clip%=0.06 n/s=10.55 dL2=0.3928 loss=0.2075
+2026-08-31 16:45:41,825 [CICIDS-Static-5.0 seed=42] r30/50 eps_t=5 z=0.7628 acc=0.9430 mF1=0.5085 cumEps=16.955 clip%=0.06 n/s=12.28 dL2=0.3826 loss=0.1804
+2026-08-31 16:46:59,845 [CICIDS-Static-5.0 seed=42] r40/50 eps_t=5 z=0.7628 acc=0.9435 mF1=0.5065 cumEps=19.231 clip%=0.06 n/s=12.74 dL2=0.3829 loss=0.1714
+2026-08-31 16:48:17,458 [CICIDS-Static-5.0 seed=42] r50/50 eps_t=5 z=0.7628 acc=0.9436 mF1=0.5054 cumEps=21.507 clip%=0.05 n/s=12.55 dL2=0.3798 loss=0.1557
+2026-08-31 16:48:17,513 [done] CICIDS Static-5.0 seed=42 acc=0.9436 mF1=0.5054 cumEps=21.507 418s | 10/12
+
++--- Static-5.0 seed=123 (11/12) ---+
+2026-08-31 16:48:17,520 run: CICIDS-Static-5.0 seed=123 rounds=50 q=0.0500 steps/round=20 local_epochs=1.00 opt=sgd lr=0.5 C=1.00 delta=1e-05 dp=True backend=ghost
+2026-08-31 16:49:43,244 [CICIDS-Static-5.0 seed=123] r10/50 eps_t=5 z=0.7628 acc=0.9147 mF1=0.4729 cumEps=10.079 clip%=0.07 n/s=9.27 dL2=0.4466 loss=0.2293
+2026-08-31 16:50:52,770 [CICIDS-Static-5.0 seed=123] r20/50 eps_t=5 z=0.7628 acc=0.9386 mF1=0.5021 cumEps=14.679 clip%=0.06 n/s=11.12 dL2=0.3979 loss=0.1869
+2026-08-31 16:51:58,235 [CICIDS-Static-5.0 seed=123] r30/50 eps_t=5 z=0.7628 acc=0.9405 mF1=0.5020 cumEps=16.955 clip%=0.06 n/s=12.22 dL2=0.3937 loss=0.1619
+2026-08-31 16:53:08,808 [CICIDS-Static-5.0 seed=123] r40/50 eps_t=5 z=0.7628 acc=0.9419 mF1=0.5035 cumEps=19.231 clip%=0.05 n/s=11.91 dL2=0.3865 loss=0.1542
+2026-08-31 16:54:23,300 [CICIDS-Static-5.0 seed=123] r50/50 eps_t=5 z=0.7628 acc=0.9422 mF1=0.5040 cumEps=21.507 clip%=0.05 n/s=12.16 dL2=0.3833 loss=0.1537
+2026-08-31 16:54:23,336 [done] CICIDS Static-5.0 seed=123 acc=0.9422 mF1=0.5040 cumEps=21.507 366s | 11/12
+
++--- Static-5.0 seed=456 (12/12) ---+
+2026-08-31 16:54:23,340 run: CICIDS-Static-5.0 seed=456 rounds=50 q=0.0500 steps/round=20 local_epochs=1.00 opt=sgd lr=0.5 C=1.00 delta=1e-05 dp=True backend=ghost
+2026-08-31 16:55:45,549 [CICIDS-Static-5.0 seed=456] r10/50 eps_t=5 z=0.7628 acc=0.9372 mF1=0.5002 cumEps=10.079 clip%=0.07 n/s=9.64 dL2=0.3956 loss=0.2552
+2026-08-31 16:57:04,243 [CICIDS-Static-5.0 seed=456] r20/50 eps_t=5 z=0.7628 acc=0.9378 mF1=0.5019 cumEps=14.679 clip%=0.06 n/s=11.81 dL2=0.4033 loss=0.1977
+2026-08-31 16:58:25,371 [CICIDS-Static-5.0 seed=456] r30/50 eps_t=5 z=0.7628 acc=0.9399 mF1=0.5030 cumEps=16.955 clip%=0.06 n/s=12.37 dL2=0.3981 loss=0.1719
+2026-08-31 16:59:56,336 [CICIDS-Static-5.0 seed=456] r40/50 eps_t=5 z=0.7628 acc=0.9428 mF1=0.5075 cumEps=19.231 clip%=0.05 n/s=12.35 dL2=0.3830 loss=0.1633
+2026-08-31 17:01:16,944 [CICIDS-Static-5.0 seed=456] r50/50 eps_t=5 z=0.7628 acc=0.9425 mF1=0.5041 cumEps=21.507 clip%=0.05 n/s=13.50 dL2=0.3925 loss=0.1456
+2026-08-31 17:01:17,013 [done] CICIDS Static-5.0 seed=456 acc=0.9425 mF1=0.5041 cumEps=21.507 414s | 12/12
+
+==============================================================================
+CICIDS matrix done in 85.6 min
+row,epsilon_t,n_seeds,accuracy_mean,accuracy_std,macro_f1_mean,macro_f1_std,weighted_f1_mean,weighted_f1_std,cumulative_epsilon_mean,Normal_f1_mean,DDoS_f1_mean,WebAttack_f1_mean,Malware_f1_mean,Reconnaissance_f1_mean
+NoDP,,3,0.943233,0.000560,0.505957,0.001733,0.935683,0.000762,0.000000,0.966584,0.916262,0.000000,0.000000,0.646937
+Static-0.5,0.5,3,0.942619,0.000806,0.504356,0.000823,0.934873,0.000872,3.482574,0.966236,0.914974,0.000000,0.000000,0.640572
+Static-1.0,1,3,0.942758,0.000608,0.504447,0.000628,0.935013,0.000665,5.965792,0.966318,0.915650,0.000000,0.000000,0.640267
+Static-5.0,5,3,0.942783,0.000582,0.504502,0.000664,0.935044,0.000647,21.506605,0.966332,0.915718,0.000000,0.000000,0.640462
+

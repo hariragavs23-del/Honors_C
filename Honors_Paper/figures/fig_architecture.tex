@@ -1,0 +1,91 @@
+% Full-width pipeline diagram for the short submission.
+%
+% Laid out as two horizontal rows on a common 3.1cm column grid -- the local
+% round on top, the server below -- rather than the four stacked stages of the
+% single-column version this replaces. The wide, low-profile shape is what lets
+% a full-width figure* carry a MUCH larger picture without costing much height:
+% the natural width is ~17.7cm, so the enclosing \resizebox{\textwidth} scales
+% by about 1.0 and the type is set at \scriptsize rather than \tiny.
+%
+% Everything is in explicit centimetre coordinates. If a label is retyped,
+% check it still fits its box: the boxes are 2.7cm wide on 3.1cm centres, so
+% each line of text has about 2.6cm to live in.
+\begin{tikzpicture}[
+  x=1cm, y=1cm, font=\scriptsize,
+  box/.style={draw, rounded corners=1.5pt, align=center, inner sep=2.5pt,
+              line width=0.4pt},
+  client/.style={box, fill=black!4, minimum width=1.75cm, minimum height=0.40cm},
+  % NB: do NOT name this style `step' -- /tikz/step is the built-in grid key
+  % and reusing the name makes every \node[step] demand a value.
+  pstep/.style={box, fill=blue!6, minimum width=2.70cm, minimum height=0.72cm},
+  server/.style={box, fill=black!8, minimum width=2.70cm, minimum height=0.72cm},
+  acct/.style={box, fill=red!6, minimum width=2.70cm, minimum height=0.72cm},
+  eval/.style={box, fill=green!7, minimum width=2.70cm, minimum height=0.72cm},
+  ar/.style={-latex, line width=0.4pt},
+  dim/.style={-latex, line width=0.4pt, densely dashed, black!55},
+]
+
+% ---------- the swept axis, called out above everything
+\node[draw, rounded corners=1.5pt, fill=yellow!14, align=center, inner sep=3pt,
+      line width=0.45pt] (callout) at (10.1,0.30)
+     {$\sigma = zC$: one constant sets \emph{both} the clipping bias and the
+      noise scale};
+
+% ---------- clients
+\node[client] (c1) at (1.05,-0.72) {client $1$};
+\node[client] (c2) at (1.05,-1.17) {client $2$};
+\node             at (1.05,-1.52) {$\vdots$};
+\node[client] (cn) at (1.05,-1.92) {client $10$};
+\node[align=center, black!65] at (1.05,-2.48)
+     {disjoint shards\\ Dirichlet $\alpha{=}0.5$};
+
+% ---------- local round: one horizontal chain on the 3.1cm grid
+\node[pstep] (samp)  at (3.90,-1.32) {Poisson sample\\ at rate $q{=}0.05$};
+\node[pstep] (ghost) at (7.00,-1.32) {per-example norms\\ (exact, closed form)};
+\node[pstep] (clip)  at (10.10,-1.32) {clip to $C$\\ \emph{(swept here)}};
+\node[pstep] (noise) at (13.20,-1.32) {add noise\\ $\mathcal{N}(0,z^2C^2I)$};
+\node[pstep] (opt)   at (16.30,-1.32) {optimizer step\\ ($T{=}20$)};
+\node[draw, dashed, rounded corners=2pt, black!45, line width=0.4pt,
+      fit=(samp)(opt), inner sep=4pt] (localbox) {};
+\node[anchor=south west, black!65] at (localbox.north west) {local round};
+
+% ---------- server, same grid one row down
+\node[server] (agg)  at (3.90,-3.05) {weighted \textsc{FedAvg}\\ (size-weighted)};
+\node[server] (glob) at (7.00,-3.05) {global model\\ $\theta^{t}$};
+\node[eval]   (ev)   at (10.10,-3.05) {evaluate: val $18{,}912$\\
+                                       / test $31{,}563$ rows};
+\node[acct]   (cal)  at (13.20,-3.05) {calibrate $z$ so the\\
+                                       round costs $\epsilon_t$};
+\node[acct]   (acc)  at (16.30,-3.05) {R\'enyi accountant\\
+                                       (max over clients)};
+\node[align=center, black!65] at (10.10,-3.72) {selection uses validation only};
+
+% ---------- arrows
+\draw[ar] (c1.east) -- (localbox.west |- c1.east);
+\draw[ar] (c2.east) -- (localbox.west |- c2.east);
+\draw[ar] (cn.east) -- (localbox.west |- cn.east);
+\draw[ar] (samp)  -- (ghost);
+\draw[ar] (ghost) -- (clip);
+\draw[ar] (clip)  -- (noise);
+\draw[ar] (noise) -- (opt);
+\draw[ar] (agg)  -- (glob);
+\draw[ar] (glob) -- (ev);
+% The accountant is the oracle the calibration search queries, so it feeds the
+% calibration step -- not the other way round. Section 3.1: there is no closed
+% form for z under composition, so z is binary-searched AGAINST the accountant.
+\draw[ar] (acc)  -- (cal);
+% ... and the z it returns is what the noise step uses, so this dependency runs
+% backwards up into the local round and must be drawn, and labelled: the round
+% cannot add noise until z has been solved.
+\draw[ar] (cal.north) -- node[right, black!60, pos=0.55]
+     {$z$ solved first} (noise.south);
+% local round hands the updated client models to the server
+\draw[ar] (localbox.south -| agg.north) -- (agg.north);
+% the callout sits directly over the clip step, so it points straight down
+\draw[ar, black!70] (callout.south) -- (localbox.north -| callout.south);
+
+% feedback: the server broadcasts the global model back for the next round
+\draw[dim] (glob.north) -- node[right, black!60, pos=0.45]
+     {broadcast, $R{=}50$ rounds} (localbox.south -| glob.north);
+
+\end{tikzpicture}

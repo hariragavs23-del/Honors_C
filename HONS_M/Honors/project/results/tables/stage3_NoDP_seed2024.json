@@ -1,0 +1,4599 @@
+{
+  "seed": 2024,
+  "config": {
+    "name": "NoDP",
+    "use_dp": false,
+    "static_epsilon": null,
+    "clip_norm": 1.0,
+    "delta": 1e-05
+  },
+  "training_config": {
+    "n_rounds": 50,
+    "n_epochs_per_round": 5,
+    "batch_size": 128,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "input_dim": 42,
+    "n_classes": 5
+  },
+  "integrity": {
+    "encoder_class_order": [
+      "DDoS",
+      "MITM",
+      "Malware",
+      "Normal",
+      "Reconnaissance"
+    ],
+    "row_overlap": {
+      "n_test_rows": 31563,
+      "n_test_unique_hashes": 30646,
+      "n_test_internal_duplicates": 917,
+      "total_train_rows": 126237,
+      "total_train_rows_matching_test": 4015,
+      "overall_overlap_frac": 0.0318052551945943,
+      "per_client": [
+        {
+          "client_id": 0,
+          "n_train_rows": 13573,
+          "unique_train_hashes": 13136,
+          "train_rows_matching_a_test_row": 491,
+          "unique_test_hashes_hit": 61
+        },
+        {
+          "client_id": 1,
+          "n_train_rows": 12879,
+          "unique_train_hashes": 12354,
+          "train_rows_matching_a_test_row": 550,
+          "unique_test_hashes_hit": 31
+        },
+        {
+          "client_id": 2,
+          "n_train_rows": 16845,
+          "unique_train_hashes": 16434,
+          "train_rows_matching_a_test_row": 456,
+          "unique_test_hashes_hit": 78
+        },
+        {
+          "client_id": 3,
+          "n_train_rows": 22200,
+          "unique_train_hashes": 21695,
+          "train_rows_matching_a_test_row": 581,
+          "unique_test_hashes_hit": 107
+        },
+        {
+          "client_id": 4,
+          "n_train_rows": 3968,
+          "unique_train_hashes": 3892,
+          "train_rows_matching_a_test_row": 107,
+          "unique_test_hashes_hit": 32
+        },
+        {
+          "client_id": 5,
+          "n_train_rows": 12086,
+          "unique_train_hashes": 11575,
+          "train_rows_matching_a_test_row": 526,
+          "unique_test_hashes_hit": 26
+        },
+        {
+          "client_id": 6,
+          "n_train_rows": 11969,
+          "unique_train_hashes": 11886,
+          "train_rows_matching_a_test_row": 125,
+          "unique_test_hashes_hit": 56
+        },
+        {
+          "client_id": 7,
+          "n_train_rows": 1500,
+          "unique_train_hashes": 1489,
+          "train_rows_matching_a_test_row": 25,
+          "unique_test_hashes_hit": 14
+        },
+        {
+          "client_id": 8,
+          "n_train_rows": 14817,
+          "unique_train_hashes": 14534,
+          "train_rows_matching_a_test_row": 349,
+          "unique_test_hashes_hit": 116
+        },
+        {
+          "client_id": 9,
+          "n_train_rows": 16400,
+          "unique_train_hashes": 15625,
+          "train_rows_matching_a_test_row": 805,
+          "unique_test_hashes_hit": 40
+        }
+      ]
+    },
+    "client_class_dists": [
+      {
+        "DDoS": 3404,
+        "MITM": 80,
+        "Malware": 8773,
+        "Normal": 632,
+        "Reconnaissance": 684
+      },
+      {
+        "DDoS": 635,
+        "MITM": 250,
+        "Malware": 2473,
+        "Normal": 4270,
+        "Reconnaissance": 5251
+      },
+      {
+        "DDoS": 8685,
+        "MITM": 106,
+        "Malware": 1984,
+        "Normal": 688,
+        "Reconnaissance": 5382
+      },
+      {
+        "DDoS": 8183,
+        "MITM": 116,
+        "Malware": 4102,
+        "Normal": 4447,
+        "Reconnaissance": 5352
+      },
+      {
+        "DDoS": 1428,
+        "MITM": 48,
+        "Malware": 1163,
+        "Normal": 1329,
+        "Reconnaissance": 0
+      },
+      {
+        "DDoS": 66,
+        "MITM": 34,
+        "Malware": 10444,
+        "Normal": 437,
+        "Reconnaissance": 1105
+      },
+      {
+        "DDoS": 5321,
+        "MITM": 36,
+        "Malware": 540,
+        "Normal": 6000,
+        "Reconnaissance": 72
+      },
+      {
+        "DDoS": 817,
+        "MITM": 10,
+        "Malware": 83,
+        "Normal": 406,
+        "Reconnaissance": 184
+      },
+      {
+        "DDoS": 10437,
+        "MITM": 100,
+        "Malware": 2547,
+        "Normal": 802,
+        "Reconnaissance": 931
+      },
+      {
+        "DDoS": 526,
+        "MITM": 190,
+        "Malware": 9310,
+        "Normal": 430,
+        "Reconnaissance": 5944
+      }
+    ],
+    "global_test_class_dist": {
+      "DDoS": 9894,
+      "MITM": 244,
+      "Malware": 10333,
+      "Normal": 4860,
+      "Reconnaissance": 6232
+    }
+  },
+  "per_round": [
+    {
+      "round": 1,
+      "epsilon_this_round": null,
+      "sigma_this_round": 0.0,
+      "gradient_steps_total": 4955,
+      "global_weight_delta_l2": 7.122848057857241,
+      "accuracy": 0.6240217976744923,
+      "macro_f1": 0.5076657697215518,
+      "weighted_f1": 0.556499815677346,
+      "per_class_f1": {
+        "DDoS": 0.7616867010112573,
+        "MITM": 0.49846153846153846,
+        "Malware": 0.6678181177299964,
+        "Normal": 0.5811172083860983,
+        "Reconnaissance": 0.029245283018867925
+      },
+      "cumulative_rdp_epsilon": 0.0,
+      "per_client": [
+        {
+          "client_id": 0,
+          "n_train": 13573,
+          "n_steps": 535,
+          "avg_loss": 0.5590169906894737
+        },
+        {
+          "client_id": 1,
+          "n_train": 12879,
+          "n_steps": 505,
+          "avg_loss": 0.7806214717355104
+        },
+        {
+          "client_id": 2,
+          "n_train": 16845,
+          "n_steps": 660,
+          "avg_loss": 0.6763809362595732
+        },
+        {
+          "client_id": 3,
+          "n_train": 22200,
+          "n_steps": 870,
+          "avg_loss": 0.7428574776855008
+        },
+        {
+          "client_id": 4,
+          "n_train": 3968,
+          "n_steps": 155,
+          "avg_loss": 0.7499804919765841
+        },
+        {
+          "client_id": 5,
+          "n_train": 12086,
+          "n_steps": 475,
+          "avg_loss": 0.41512972565073714
+        },
+        {
+          "client_id": 6,
+          "n_train": 11969,
+          "n_steps": 470,
+          "avg_loss": 0.40954478639871517
+        },
+        {
+          "client_id": 7,
+          "n_train": 1500,
+          "n_steps": 60,
+          "avg_loss": 0.9862064798672994
+        },
+        {
+          "client_id": 8,
+          "n_train": 14817,
+          "n_steps": 580,
+          "avg_loss": 0.5707923258173054
+        },
+        {
+          "client_id": 9,
+          "n_train": 16400,
+          "n_steps": 645,
+          "avg_loss": 0.6218115321425505
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "epsilon_this_round": null,
+      "sigma_this_round": 0.0,
+      "gradient_steps_total": 4955,
+      "global_weight_delta_l2": 4.6775077841279415,
+      "accuracy": 0.7215727275607515,
+      "macro_f1": 0.6623245006758038,
+      "weighted_f1": 0.7121331275853001,
+      "per_class_f1": {
+        "DDoS": 0.8208917455336808,
+        "MITM": 0.5269978401727862,
+        "Malware": 0.7204452869761626,
+        "Normal": 0.7040540540540541,
+        "Reconnaissance": 0.5392335766423357
+      },
+      "cumulative_rdp_epsilon": 0.0,
+      "per_client": [
+        {
+          "client_id": 0,
+          "n_train": 13573,
+          "n_steps": 535,
+          "avg_loss": 0.4523893082531813
+        },
+        {
+          "client_id": 1,
+          "n_train": 12879,
+          "n_steps": 505,
+          "avg_loss": 0.6495347172316939
+        },
+        {
+          "client_id": 2,
+          "n_train": 16845,
+          "n_steps": 660,
+          "avg_loss": 0.5774216357957233
+        },
+        {
+          "client_id": 3,
+          "n_train": 22200,
+          "n_steps": 870,
+          "avg_loss": 0.6417894898474902
+        },
+        {
+          "client_id": 4,
+          "n_train": 3968,
+          "n_steps": 155,
+          "avg_loss": 0.5085442264233866
+        },
+        {
+          "client_id": 5,
+          "n_train": 12086,
+          "n_steps": 475,
+          "avg_loss": 0.3129758804095419
+        },
+        {
+          "client_id": 6,
+          "n_train": 11969,
+          "n_steps": 470,
+          "avg_loss": 0.30136356201577696
+        },
+        {
+          "client_id": 7,
+          "n_train": 1500,
+          "n_steps": 60,
+          "avg_loss": 0.5503946845730145
+        },
+        {
+          "client_id": 8,
+          "n_train": 14817,
+          "n_steps": 580,
+          "avg_loss": 0.4612445436674973
+        },
+        {
+          "client_id": 9,
+          "n_train": 16400,
+          "n_steps": 645,
+          "avg_loss": 0.5300204261790874
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "epsilon_this_round": null,
+      "sigma_this_round": 0.0,
+      "gradient_steps_total": 4955,
+      "global_weight_delta_l2": 3.524292291026922,
+      "accuracy": 0.7510692899914457,
+      "macro_f1": 0.6925543749932153,
+      "weighted_f1": 0.7417787831011226,
+      "per_class_f1": {
+        "DDoS": 0.8210976478973628,
+        "MITM": 0.5252960172228203,
+        "Malware": 0.75070099413714,
+        "Normal": 0.8070279928528886,
+        "Reconnaissance": 0.5586492228558649
+      },
+      "cumulative_rdp_epsilon": 0.0,
+      "per_client": [
+        {
+          "client_id": 0,
+          "n_train": 13573,
+          "n_steps": 535,
+          "avg_loss": 0.41482661135285814
+        },
+        {
+          "client_id": 1,
+          "n_train": 12879,
+          "n_steps": 505,
+          "avg_loss": 0.5687403818758408
+        },
+        {
+          "client_id": 2,
+          "n_train": 16845,
+          "n_steps": 660,
+          "avg_loss": 0.5305918944604469
+        },
+        {
+          "client_id": 3,
+          "n_train": 22200,
+          "n_steps": 870,
+          "avg_loss": 0.5748374483023567
+        },
+        {
+          "client_id": 4,
+          "n_train": 3968,
+          "n_steps": 155,
+          "avg_loss": 0.44155882404696556
+        },
+        {
+          "client_id": 5,
+          "n_train": 12086,
+          "n_steps": 475,
+          "avg_loss": 0.2844236850111108
+        },
+        {
+          "client_id": 6,
+          "n_train": 11969,
+          "n_steps": 470,
+          "avg_loss": 0.2526802027796177
+        },
+        {
+          "client_id": 7,
+          "n_train": 1500,
+          "n_steps": 60,
+          "avg_loss": 0.4463063766558965
+        },
+        {
+          "client_id": 8,
+          "n_train": 14817,
+          "n_steps": 580,
+          "avg_loss": 0.4177800866550413
+        },
+        {
+          "client_id": 9,
+          "n_train": 16400,
+          "n_steps": 645,
+          "avg_loss": 0.49399518088776934
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "epsilon_this_round": null,
+      "sigma_this_round": 0.0,
+      "gradient_steps_total": 4955,
+      "global_weight_delta_l2": 3.2296376740687385,
+      "accuracy": 0.7665621138675031,
+      "macro_f1": 0.7082794410479615,
+      "weighted_f1": 0.758858443907645,
+      "per_class_f1": {
+        "DDoS": 0.8339827776975994,
+        "MITM": 0.5275675675675676,
+        "Malware": 0.75849963045085,
+        "Normal": 0.8190347228938969,
+        "Reconnaissance": 0.6023125066298929
+      },
+      "cumulative_rdp_epsilon": 0.0,
+      "per_client": [
+        {
+          "client_id": 0,
+          "n_train": 13573,
+          "n_steps": 535,
+          "avg_loss": 0.3880930490722166
+        },
+        {
+          "client_id": 1,
+          "n_train": 12879,
+          "n_steps": 505,
+          "avg_loss": 0.5038768752966777
+        },
+        {
+          "client_id": 2,
+          "n_train": 16845,
+          "n_steps": 660,
+          "avg_loss": 0.49362545641082706
+        },
+        {
+          "client_id": 3,
+          "n_train": 22200,
+          "n_steps": 870,
+          "avg_loss": 0.5225929664469313
+        },
+        {
+          "client_id": 4,
+          "n_train": 3968,
+          "n_steps": 155,
+          "avg_loss": 0.3794133944857505
+        },
+        {
+          "client_id": 5,
+          "n_train": 12086,
+          "n_steps": 475,
+          "avg_loss": 0.2661732328565497
+        },
+        {
+          "client_id": 6,
+          "n_train": 11969,
+          "n_steps": 470,
+          "avg_loss": 0.21240810919156733
+        },
+        {
+          "client_id": 7,
+          "n_train": 1500,
+          "n_steps": 60,
+          "avg_loss": 0.40297656059265136
+        },
+        {
+          "client_id": 8,
+          "n_train": 14817,
+          "n_steps": 580,
+          "avg_loss": 0.38735752367767795
+        },
+        {
+          "client_id": 9,
+          "n_train": 16400,
+          "n_steps": 645,
+          "avg_loss": 0.469465759835502
+        }
+      ]
+    },
+    {
+      "round": 5,
+      "epsilon_this_round": null,
+      "sigma_this_round": 0.0,
+      "gradient_steps_total": 4955,
+      "global_weight_delta_l2": 2.9318035958717146,
+      "accuracy": 0.779963881760289,
+      "macro_f1": 0.7230853126197573,
+      "weighted_f1": 0.7755063809623799,
+      "per_class_f1": {
+        "DDoS": 0.851215812906698,
+        "MITM": 0.5269978401727862,
+        "Malware": 0.759223120527832,
+        "Normal": 0.8229545890017245,
+        "Reconnaissance": 0.655035200489746
+      },
+      "cumulative_rdp_epsilon": 0.0,
+      "per_client": [
+        {
+          "client_id": 0,
+          "n_train": 13573,
+          "n_steps": 535,
+          "avg_loss": 0.3639563444618867
+        },
+        {
+          "client_id": 1,
+          "n_train": 12879,
+          "n_steps": 505,
+          "avg_loss": 0.4591407336220883
+        },
+        {
+          "client_id": 2,
+          "n_train": 16845,
+          "n_steps": 660,
+          "avg_loss": 0.45236756521644017
+        },
+        {
+          "client_id": 3,
+          "n_train": 22200,
+          "n_steps": 870,
+          "avg_loss": 0.47943345328857156
+        },
+        {
+          "client_id": 4,
+          "n_train": 3968,
+          "n_steps": 155,
+          "avg_loss": 0.3264945435908533
+        },
+        {
+          "client_id": 5,
+          "n_train": 12086,
+          "n_steps": 475,
+          "avg_loss": 0.24656087213440944
+        },
+        {
+          "client_id": 6,
+          "n_train": 11969,
+          "n_steps": 470,
+          "avg_loss": 0.1873867504774256
+        },
+        {
+          "client_id": 7,
+          "n_train": 1500,
+          "n_steps": 60,
+          "avg_loss": 0.3547738989194234
+        },
+        {
+          "client_id": 8,
+          "n_train": 14817,
+          "n_steps": 580,
+          "avg_loss": 0.36531146387087887
+        },
+        {
+          "client_id": 9,
+          "n_train": 16400,
+          "n_steps": 645,
+          "avg_loss": 0.44518497267434765
+        }
+      ]
+    },
+    {
+      "round": 6,
+      "epsilon_this_round": null,
+      "sigma_this_round": 0.0,
+      "gradient_steps_total": 4955,
+      "global_weight_delta_l2": 2.666376092447979,
+      "accuracy": 0.7873459430345658,
+      "macro_f1": 0.7298229494713775,
+      "weighted_f1": 0.7818121278848632,
+      "per_class_f1": {
+        "DDoS": 0.8514373058527686,
+        "MITM": 0.535675082327113,
+        "Malware": 0.7742962858882488,
+        "Normal": 0.8386858619416759,
+        "Reconnaissance": 0.6490202113470811
+      },
+      "cumulative_rdp_epsilon": 0.0,
+      "per_client": [
+        {
+          "client_id": 0,
+          "n_train": 13573,
+          "n_steps": 535,
+          "avg_loss": 0.33896722094477894
+        },
+        {
+          "client_id": 1,
+          "n_train": 12879,
+          "n_steps": 505,
+          "avg_loss": 0.43522701499485733
+        },
+        {
+          "client_id": 2,
+          "n_train": 16845,
+          "n_steps": 660,
+          "avg_loss": 0.4194032568145882
+        },
+        {
+          "client_id": 3,
+          "n_train": 22200,
+          "n_steps": 870,
+          "avg_loss": 0.4489617051064283
+        },
+        {
+          "client_id": 4,
+          "n_train": 3968,
+          "n_steps": 155,
+          "avg_loss": 0.2935634309245694
+        },
+        {
+          "client_id": 5,
+          "n_train": 12086,
+          "n_steps": 475,
+          "avg_loss": 0.234052102189315
+        },
+        {
+          "client_id": 6,
+          "n_train": 11969,
+          "n_steps": 470,
+          "avg_loss": 0.17761674853874013
+        },
+        {
+          "client_id": 7,
+          "n_train": 1500,
+          "n_steps": 60,
+          "avg_loss": 0.3274217888712883
+        },
+        {
+          "client_id": 8,
+          "n_train": 14817,
+          "n_steps": 580,
+          "avg_loss": 0.34363102753614555
+        },
+        {
+          "client_id": 9,
+          "n_train": 16400,
+          "n_steps": 645,
+          "avg_loss": 0.4318656040716541
+        }
+      ]
+    },
+    {
+      "round": 7,
+      "epsilon_this_round": null,
+      "sigma_this_round": 0.0,
+      "gradient_steps_total": 4955,
+      "global_weight_delta_l2": 2.3920215148907835,
+      "accuracy": 0.8143395748186167,
+      "macro_f1": 0.756033748572479,
+      "weighted_f1": 0.8132907883242059,
+      "per_class_f1": {
+        "DDoS": 0.882962962962963,
+        "MITM": 0.5315904139433552,
+        "Malware": 0.7863466363679401,
+        "Normal": 0.8477908025247971,
+        "Reconnaissance": 0.7314779270633397
+      },
+      "cumulative_rdp_epsilon": 0.0,
+      "per_client": [
+        {
+          "client_id": 0,
+          "n_train": 13573,
+          "n_steps": 535,
+          "avg_loss": 0.3266177827931906
+        },
+        {
+          "client_id": 1,
+          "n_train": 12879,
+          "n_steps": 505,
+          "avg_loss": 0.41527032610213405
+        },
+        {
+          "client_id": 2,
+          "n_train": 16845,
+          "n_steps": 660,
+          "avg_loss": 0.3964947549231125
+        },
+        {
+          "client_id": 3,
+          "n_train": 22200,
+          "n_steps": 870,
+          "avg_loss": 0.428769559010692
+        },
+        {
+          "client_id": 4,
+          "n_train": 3968,
+          "n_steps": 155,
+          "avg_loss": 0.27777261147575993
+        },
+        {
+          "client_id": 5,
+          "n_train": 12086,
+          "n_steps": 475,
+          "avg_loss": 0.22510080977490074
+        },
+        {
+          "client_id": 6,
+          "n_train": 11969,
+          "n_steps": 470,
+          "avg_loss": 0.16605514914114425
+        },
+        {
+          "client_id": 7,
+          "n_train": 1500,
+          "n_steps": 60,
+          "avg_loss": 0.2934784539043903
+        },
+        {
+          "client_id": 8,
+          "n_train": 14817,
+          "n_steps": 580,
+          "avg_loss": 0.32546608170558666
+        },
+        {
+          "client_id": 9,
+          "n_train": 16400,
+          "n_steps": 645,
+          "avg_loss": 0.4114101352502209
+        }
+      ]
+    },
+    {
+      "round": 8,
+      "epsilon_this_round": null,
+      "sigma_this_round": 0.0,
+      "gradient_steps_total": 4955,
+      "global_weight_delta_l2": 2.1596410831180877,
+      "accuracy": 0.8212463960966955,
+      "macro_f1": 0.7624097764866544,
+      "weighted_f1": 0.820797047906941,
+      "per_class_f1": {
+        "DDoS": 0.8898632963631674,
+        "MITM": 0.5362637362637362,
+        "Malware": 0.7964485366655706,
+        "Normal": 0.8481333816600217,
+        "Reconnaissance": 0.7413399314807766
+      },
+      "cumulative_rdp_epsilon": 0.0,
+      "per_client": [
+        {
+          "client_id": 0,
+          "n_train": 13573,
+          "n_steps": 535,
+          "avg_loss": 0.310834215490896
+        },
+        {
+          "client_id": 1,
+          "n_train": 12879,
+          "n_steps": 505,
+          "avg_loss": 0.403237784498989
+        },
+        {
+          "client_id": 2,
+          "n_train": 16845,
+          "n_steps": 660,
+          "avg_loss": 0.3826306911354715
+        },
+        {
+          "client_id": 3,
+          "n_train": 22200,
+          "n_steps": 870,
+          "avg_loss": 0.4149208688187873
+        },
+        {
+          "client_id": 4,
+          "n_train": 3968,
+          "n_steps": 155,
+          "avg_loss": 0.26454947850396554
+        },
+        {
+          "client_id": 5,
+          "n_train": 12086,
+          "n_steps": 475,
+          "avg_loss": 0.21586686051205584
+        },
+        {
+          "client_id": 6,
+          "n_train": 11969,
+          "n_steps": 470,
+          "avg_loss": 0.1610205694795289
+        },
+        {
+          "client_id": 7,
+          "n_train": 1500,
+          "n_steps": 60,
+          "avg_loss": 0.27688364386558534
+        },
+        {
+          "client_id": 8,
+          "n_train": 14817,
+          "n_steps": 580,
+          "avg_loss": 0.31257177159704014
+        },
+        {
+          "client_id": 9,
+          "n_train": 16400,
+          "n_steps": 645,
+          "avg_loss": 0.39857740051062535
+        }
+      ]
+    },
+    {
+      "round": 9,
+      "epsilon_this_round": null,
+      "sigma_this_round": 0.0,
+      "gradient_steps_total": 4955,
+      "global_weight_delta_l2": 1.9367016723977908,
+      "accuracy": 0.8240661534074708,
+      "macro_f1": 0.7643273660918712,
+      "weighted_f1": 0.8238673408172449,
+      "per_class_f1": {
+        "DDoS": 0.8918599269810253,
+        "MITM": 0.5350877192982456,
+        "Malware": 0.8012189404594467,
+        "Normal": 0.8457729690078856,
+        "Reconnaissance": 0.7476972747127528
+      },
+      "cumulative_rdp_epsilon": 0.0,
+      "per_client": [
+        {
+          "client_id": 0,
+          "n_train": 13573,
+          "n_steps": 535,
+          "avg_loss": 0.30383352314200357
+        },
+        {
+          "client_id": 1,
+          "n_train": 12879,
+          "n_steps": 505,
+          "avg_loss": 0.39345915273274523
+        },
+        {
+          "client_id": 2,
+          "n_train": 16845,
+          "n_steps": 660,
+          "avg_loss": 0.37356864209427976
+        },
+        {
+          "client_id": 3,
+          "n_train": 22200,
+          "n_steps": 870,
+          "avg_loss": 0.40409248262301256
+        },
+        {
+          "client_id": 4,
+          "n_train": 3968,
+          "n_steps": 155,
+          "avg_loss": 0.2586818861865228
+        },
+        {
+          "client_id": 5,
+          "n_train": 12086,
+          "n_steps": 475,
+          "avg_loss": 0.21055950476150764
+        },
+        {
+          "client_id": 6,
+          "n_train": 11969,
+          "n_steps": 470,
+          "avg_loss": 0.155825684497014
+        },
+        {
+          "client_id": 7,
+          "n_train": 1500,
+          "n_steps": 60,
+          "avg_loss": 0.25869367147485417
+        },
+        {
+          "client_id": 8,
+          "n_train": 14817,
+          "n_steps": 580,
+          "avg_loss": 0.3024733718870015
+        },
+        {
+          "client_id": 9,
+          "n_train": 16400,
+          "n_steps": 645,
+          "avg_loss": 0.3921954909036326
+        }
+      ]
+    },
+    {
+      "round": 10,
+      "epsilon_this_round": null,
+      "sigma_this_round": 0.0,
+      "gradient_steps_total": 4955,
+      "global_weight_delta_l2": 1.7916677969685395,
+      "accuracy": 0.8366124893071001,
+      "macro_f1": 0.7624507443714971,
+      "weighted_f1": 0.8339047818176316,
+      "per_class_f1": {
+        "DDoS": 0.896015649130032,
+        "MITM": 0.48450704225352115,
+        "Malware": 0.8191508419921175,
+        "Normal": 0.8576875417024116,
+        "Reconnaissance": 0.7548926467794034
+      },
+      "cumulative_rdp_epsilon": 0.0,
+      "per_client": [
+        {
+          "client_id": 0,
+          "n_train": 13573,
+          "n_steps": 535,
+          "avg_loss": 0.2907781933199301
+        },
+        {
+          "client_id": 1,
+          "n_train": 12879,
+          "n_steps": 505,
+          "avg_loss": 0.386502335508271
+        },
+        {
+          "client_id": 2,
+          "n_train": 16845,
+          "n_steps": 660,
+          "avg_loss": 0.36564880616285583
+        },
+        {
+          "client_id": 3,
+          "n_train": 22200,
+          "n_steps": 870,
+          "avg_loss": 0.39755786095542467
+        },
+        {
+          "client_id": 4,
+          "n_train": 3968,
+          "n_steps": 155,
+          "avg_loss": 0.25098756311401244
+        },
+        {
+          "client_id": 5,
+          "n_train": 12086,
+          "n_steps": 475,
+          "avg_loss": 0.2056437420531323
+        },
+        {
+          "client_id": 6,
+          "n_train": 11969,
+          "n_steps": 470,
+          "avg_loss": 0.1586993415146432
+        },
+        {
+          "client_id": 7,
+          "n_train": 1500,
+          "n_steps": 60,
+          "avg_loss": 0.2519453100860119
+        },
+        {
+          "client_id": 8,
+          "n_train": 14817,
+          "n_steps": 580,
+          "avg_loss": 0.29710722712093385
+        },
+        {
+          "client_id": 9,
+          "n_train": 16400,
+          "n_steps": 645,
+          "avg_loss": 0.38172433119873667
+        }
+      ]
+    },
+    {
+      "round": 11,
+      "epsilon_this_round": null,
+      "sigma_this_round": 0.0,
+      "gradient_steps_total": 4955,
+      "global_weight_delta_l2": 1.7292743149329344,
+      "accuracy": 0.8310046573519627,
+      "macro_f1": 0.7693415082606159,
+      "weighted_f1": 0.8310512973749778,
+      "per_class_f1": {
+        "DDoS": 0.9006128702757916,
+        "MITM": 0.5333333333333333,
+        "Malware": 0.8077651515151515,
+        "Normal": 0.8449697636063771,
+        "Reconnaissance": 0.7600264225724261
+      },
+      "cumulative_rdp_epsilon": 0.0,
+      "per_client": [
+        {
+          "client_id": 0,
+          "n_train": 13573,
+          "n_steps": 535,
+          "avg_loss": 0.28935435877016213
+        },
+        {
+          "client_id": 1,
+          "n_train": 12879,
+          "n_steps": 505,
+          "avg_loss": 0.3807909340256512
+        },
+        {
+          "client_id": 2,
+          "n_train": 16845,
+          "n_steps": 660,
+          "avg_loss": 0.35933983465938857
+        },
+        {
+          "client_id": 3,
+          "n_train": 22200,
+          "n_steps": 870,
+          "avg_loss": 0.39160890553531974
+        },
+        {
+          "client_id": 4,
+          "n_train": 3968,
+          "n_steps": 155,
+          "avg_loss": 0.24085049009130846
+        },
+        {
+          "client_id": 5,
+          "n_train": 12086,
+          "n_steps": 475,
+          "avg_loss": 0.20025674769752905
+        },
+        {
+          "client_id": 6,
+          "n_train": 11969,
+          "n_steps": 470,
+          "avg_loss": 0.14960319542504372
+        },
+        {
+          "client_id": 7,
+          "n_train": 1500,
+          "n_steps": 60,
+          "avg_loss": 0.25195471892754234
+        },
+        {
+          "client_id": 8,
+          "n_train": 14817,
+          "n_steps": 580,
+          "avg_loss": 0.2919509415225736
+        },
+        {
+          "client_id": 9,
+          "n_train": 16400,
+          "n_steps": 645,
+          "avg_loss": 0.3775358184132465
+        }
+      ]
+    },
+    {
+      "round": 12,
+      "epsilon_this_round": null,
+      "sigma_this_round": 0.0,
+      "gradient_steps_total": 4955,
+      "global_weight_delta_l2": 1.5968204954004224,
+      "accuracy": 0.8399708519468998,
+      "macro_f1": 0.7639506163112265,
+      "weighted_f1": 0.8369756149160792,
+      "per_class_f1": {
+        "DDoS": 0.9000868809730669,
+        "MITM": 0.48044692737430167,
+        "Malware": 0.8232170978627672,
+        "Normal": 0.8618477740545716,
+        "Reconnaissance": 0.7541544012914253
+      },
+      "cumulative_rdp_epsilon": 0.0,
+      "per_client": [
+        {
+          "client_id": 0,
+          "n_train": 13573,
+          "n_steps": 535,
+          "avg_loss": 0.28316542827306646
+        },
+        {
+          "client_id": 1,
+          "n_train": 12879,
+          "n_steps": 505,
+          "avg_loss": 0.3750009130428333
+        },
+        {
+          "client_id": 2,
+          "n_train": 16845,
+          "n_steps": 660,
+          "avg_loss": 0.3551921470598741
+        },
+        {
+          "client_id": 3,
+          "n_train": 22200,
+          "n_steps": 870,
+          "avg_loss": 0.3868474645689986
+        },
+        {
+          "client_id": 4,
+          "n_train": 3968,
+          "n_steps": 155,
+          "avg_loss": 0.24017312017179304
+        },
+        {
+          "client_id": 5,
+          "n_train": 12086,
+          "n_steps": 475,
+          "avg_loss": 0.19802236939731396
+        },
+        {
+          "client_id": 6,
+          "n_train": 11969,
+          "n_steps": 470,
+          "avg_loss": 0.14814988016448122
+        },
+        {
+          "client_id": 7,
+          "n_train": 1500,
+          "n_steps": 60,
+          "avg_loss": 0.24297554679214955
+        },
+        {
+          "client_id": 8,
+          "n_train": 14817,
+          "n_steps": 580,
+          "avg_loss": 0.2879715591925999
+        },
+        {
+          "client_id": 9,
+          "n_train": 16400,
+          "n_steps": 645,
+          "avg_loss": 0.37142967480097633
+        }
+      ]
+    },
+    {
+      "round": 13,
+      "epsilon_this_round": null,
+      "sigma_this_round": 0.0,
+      "gradient_steps_total": 4955,
+      "global_weight_delta_l2": 1.5447468656273464,
+      "accuracy": 0.8459588758989957,
+      "macro_f1": 0.7680805990338769,
+      "weighted_f1": 0.8429828622433297,
+      "per_class_f1": {
+        "DDoS": 0.9020190632366506,
+        "MITM": 0.47645429362880887,
+        "Malware": 0.8333772045275072,
+        "Normal": 0.8704,
+        "Reconnaissance": 0.7581524337764177
+      },
+      "cumulative_rdp_epsilon": 0.0,
+      "per_client": [
+        {
+          "client_id": 0,
+          "n_train": 13573,
+          "n_steps": 535,
+          "avg_loss": 0.27817792176643263
+        },
+        {
+          "client_id": 1,
+          "n_train": 12879,
+          "n_steps": 505,
+          "avg_loss": 0.3735937656447439
+        },
+        {
+          "client_id": 2,
+          "n_train": 16845,
+          "n_steps": 660,
+          "avg_loss": 0.3514980221562313
+        },
+        {
+          "client_id": 3,
+          "n_train": 22200,
+          "n_steps": 870,
+          "avg_loss": 0.38278972602438655
+        },
+        {
+          "client_id": 4,
+          "n_train": 3968,
+          "n_steps": 155,
+          "avg_loss": 0.23204405057814814
+        },
+        {
+          "client_id": 5,
+          "n_train": 12086,
+          "n_steps": 475,
+          "avg_loss": 0.1928071932808349
+        },
+        {
+          "client_id": 6,
+          "n_train": 11969,
+          "n_steps": 470,
+          "avg_loss": 0.14653916712454024
+        },
+        {
+          "client_id": 7,
+          "n_train": 1500,
+          "n_steps": 60,
+          "avg_loss": 0.23746393024921417
+        },
+        {
+          "client_id": 8,
+          "n_train": 14817,
+          "n_steps": 580,
+          "avg_loss": 0.28556206336823003
+        },
+        {
+          "client_id": 9,
+          "n_train": 16400,
+          "n_steps": 645,
+          "avg_loss": 0.36751708374467007
+        }
+      ]
+    },
+    {
+      "round": 14,
+      "epsilon_this_round": null,
+      "sigma_this_round": 0.0,
+      "gradient_steps_total": 4955,
+      "global_weight_delta_l2": 1.4921704026503975,
+      "accuracy": 0.8432024839210468,
+      "macro_f1": 0.7696751395402325,
+      "weighted_f1": 0.8401064119885999,
+      "per_class_f1": {
+        "DDoS": 0.9014242687222421,
+        "MITM": 0.4956772334293948,
+        "Malware": 0.8261320117143501,
+        "Normal": 0.8656460967956642,
+        "Reconnaissance": 0.7594960870395113
+      },
+      "cumulative_rdp_epsilon": 0.0,
+      "per_client": [
+        {
+          "client_id": 0,
+          "n_train": 13573,
+          "n_steps": 535,
+          "avg_loss": 0.27474474457797604
+        },
+        {
+          "client_id": 1,
+          "n_train": 12879,
+          "n_steps": 505,
+          "avg_loss": 0.3667993765066166
+        },
+        {
+          "client_id": 2,
+          "n_train": 16845,
+          "n_steps": 660,
+          "avg_loss": 0.3490412258514852
+        },
+        {
+          "client_id": 3,
+          "n_train": 22200,
+          "n_steps": 870,
+          "avg_loss": 0.37894570342768197
+        },
+        {
+          "client_id": 4,
+          "n_train": 3968,
+          "n_steps": 155,
+          "avg_loss": 0.23198256569523965
+        },
+        {
+          "client_id": 5,
+          "n_train": 12086,
+          "n_steps": 475,
+          "avg_loss": 0.1901028162711545
+        },
+        {
+          "client_id": 6,
+          "n_train": 11969,
+          "n_steps": 470,
+          "avg_loss": 0.1461481092378814
+        },
+        {
+          "client_id": 7,
+          "n_train": 1500,
+          "n_steps": 60,
+          "avg_loss": 0.24303860267003377
+        },
+        {
+          "client_id": 8,
+          "n_train": 14817,
+          "n_steps": 580,
+          "avg_loss": 0.2813331512798523
+        },
+        {
+          "client_id": 9,
+          "n_train": 16400,
+          "n_steps": 645,
+          "avg_loss": 0.36260638904663944
+        }
+      ]
+    },
+    {
+      "round": 15,
+      "epsilon_this_round": null,
+      "sigma_this_round": 0.0,
+      "gradient_steps_total": 4955,
+      "global_weight_delta_l2": 1.4659838555899238,
+      "accuracy": 0.8476380572188955,
+      "macro_f1": 0.777095189058875,
+      "weighted_f1": 0.8445701335272261,
+      "per_class_f1": {
+        "DDoS": 0.9004492546457015,
+        "MITM": 0.5103857566765578,
+        "Malware": 0.8325902613864848,
+        "Normal": 0.8839846122696903,
+        "Reconnaissance": 0.7580660603159406
+      },
+      "cumulative_rdp_epsilon": 0.0,
+      "per_client": [
+        {
+          "client_id": 0,
+          "n_train": 13573,
+          "n_steps": 535,
+          "avg_loss": 0.2710041219516544
+        },
+        {
+          "client_id": 1,
+          "n_train": 12879,
+          "n_steps": 505,
+          "avg_loss": 0.3655357812300767
+        },
+        {
+          "client_id": 2,
+          "n_train": 16845,
+          "n_steps": 660,
+          "avg_loss": 0.34618108193531183
+        },
+        {
+          "client_id": 3,
+          "n_train": 22200,
+          "n_steps": 870,
+          "avg_loss": 0.37679089521882175
+        },
+        {
+          "client_id": 4,
+          "n_train": 3968,
+          "n_steps": 155,
+          "avg_loss": 0.22666009775092524
+        },
+        {
+          "client_id": 5,
+          "n_train": 12086,
+          "n_steps": 475,
+          "avg_loss": 0.18724309925970278
+        },
+        {
+          "client_id": 6,
+          "n_train": 11969,
+          "n_steps": 470,
+          "avg_loss": 0.14235634410634954
+        },
+        {
+          "client_id": 7,
+          "n_train": 1500,
+          "n_steps": 60,
+          "avg_loss": 0.24018364399671555
+        },
+        {
+          "client_id": 8,
+          "n_train": 14817,
+          "n_steps": 580,
+          "avg_loss": 0.28036681089935633
+        },
+        {
+          "client_id": 9,
+          "n_train": 16400,
+          "n_steps": 645,
+          "avg_loss": 0.3600454568400864
+        }
+      ]
+    },
+    {
+      "round": 16,
+      "epsilon_this_round": null,
+      "sigma_this_round": 0.0,
+      "gradient_steps_total": 4955,
+      "global_weight_delta_l2": 1.4100703760405062,
+      "accuracy": 0.8461172892310617,
+      "macro_f1": 0.7837390362856127,
+      "weighted_f1": 0.8460606811962824,
+      "per_class_f1": {
+        "DDoS": 0.9016015964795578,
+        "MITM": 0.5368536853685368,
+        "Malware": 0.8318264014466547,
+        "Normal": 0.8858603066439523,
+        "Reconnaissance": 0.7625531914893617
+      },
+      "cumulative_rdp_epsilon": 0.0,
+      "per_client": [
+        {
+          "client_id": 0,
+          "n_train": 13573,
+          "n_steps": 535,
+          "avg_loss": 0.2676749123904471
+        },
+        {
+          "client_id": 1,
+          "n_train": 12879,
+          "n_steps": 505,
+          "avg_loss": 0.363355162533203
+        },
+        {
+          "client_id": 2,
+          "n_train": 16845,
+          "n_steps": 660,
+          "avg_loss": 0.34356732745513774
+        },
+        {
+          "client_id": 3,
+          "n_train": 22200,
+          "n_steps": 870,
+          "avg_loss": 0.373441192267955
+        },
+        {
+          "client_id": 4,
+          "n_train": 3968,
+          "n_steps": 155,
+          "avg_loss": 0.22369170227358418
+        },
+        {
+          "client_id": 5,
+          "n_train": 12086,
+          "n_steps": 475,
+          "avg_loss": 0.18384163395354622
+        },
+        {
+          "client_id": 6,
+          "n_train": 11969,
+          "n_steps": 470,
+          "avg_loss": 0.14225038037972249
+        },
+        {
+          "client_id": 7,
+          "n_train": 1500,
+          "n_steps": 60,
+          "avg_loss": 0.2351402888695399
+        },
+        {
+          "client_id": 8,
+          "n_train": 14817,
+          "n_steps": 580,
+          "avg_loss": 0.27666621570443284
+        },
+        {
+          "client_id": 9,
+          "n_train": 16400,
+          "n_steps": 645,
+          "avg_loss": 0.35716635986816053
+        }
+      ]
+    },
+    {
+      "round": 17,
+      "epsilon_this_round": null,
+      "sigma_this_round": 0.0,
+      "gradient_steps_total": 4955,
+      "global_weight_delta_l2": 1.3652235430408135,
+      "accuracy": 0.8519785825175047,
+      "macro_f1": 0.7787201543695004,
+      "weighted_f1": 0.8489439819059801,
+      "per_class_f1": {
+        "DDoS": 0.9018278907373177,
+        "MITM": 0.4985507246376812,
+        "Malware": 0.8381895456337904,
+        "Normal": 0.8923385077616425,
+        "Reconnaissance": 0.7626941030770696
+      },
+      "cumulative_rdp_epsilon": 0.0,
+      "per_client": [
+        {
+          "client_id": 0,
+          "n_train": 13573,
+          "n_steps": 535,
+          "avg_loss": 0.265569505516753
+        },
+        {
+          "client_id": 1,
+          "n_train": 12879,
+          "n_steps": 505,
+          "avg_loss": 0.35877508293874194
+        },
+        {
+          "client_id": 2,
+          "n_train": 16845,
+          "n_steps": 660,
+          "avg_loss": 0.34141723323952067
+        },
+        {
+          "client_id": 3,
+          "n_train": 22200,
+          "n_steps": 870,
+          "avg_loss": 0.37157432387272515
+        },
+        {
+          "client_id": 4,
+          "n_train": 3968,
+          "n_steps": 155,
+          "avg_loss": 0.222645363067427
+        },
+        {
+          "client_id": 5,
+          "n_train": 12086,
+          "n_steps": 475,
+          "avg_loss": 0.1823830204809967
+        },
+        {
+          "client_id": 6,
+          "n_train": 11969,
+          "n_steps": 470,
+          "avg_loss": 0.13958938552978192
+        },
+        {
+          "client_id": 7,
+          "n_train": 1500,
+          "n_steps": 60,
+          "avg_loss": 0.23730881412823995
+        },
+        {
+          "client_id": 8,
+          "n_train": 14817,
+          "n_steps": 580,
+          "avg_loss": 0.2745236379833057
+        },
+        {
+          "client_id": 9,
+          "n_train": 16400,
+          "n_steps": 645,
+          "avg_loss": 0.3522745575322661
+        }
+      ]
+    },
+    {
+      "round": 18,
+      "epsilon_this_round": null,
+      "sigma_this_round": 0.0,
+      "gradient_steps_total": 4955,
+      "global_weight_delta_l2": 1.3410420077501464,
+      "accuracy": 0.8501093051991255,
+      "macro_f1": 0.7762497527993777,
+      "weighted_f1": 0.8462994052644202,
+      "per_class_f1": {
+        "DDoS": 0.9012919368840321,
+        "MITM": 0.4985507246376812,
+        "Malware": 0.8372153886417169,
+        "Normal": 0.8927287255293648,
+        "Reconnaissance": 0.7514619883040936
+      },
+      "cumulative_rdp_epsilon": 0.0,
+      "per_client": [
+        {
+          "client_id": 0,
+          "n_train": 13573,
+          "n_steps": 535,
+          "avg_loss": 0.26564710935421076
+        },
+        {
+          "client_id": 1,
+          "n_train": 12879,
+          "n_steps": 505,
+          "avg_loss": 0.35898747718570256
+        },
+        {
+          "client_id": 2,
+          "n_train": 16845,
+          "n_steps": 660,
+          "avg_loss": 0.33982992147405944
+        },
+        {
+          "client_id": 3,
+          "n_train": 22200,
+          "n_steps": 870,
+          "avg_loss": 0.368781078529769
+        },
+        {
+          "client_id": 4,
+          "n_train": 3968,
+          "n_steps": 155,
+          "avg_loss": 0.2187716847946567
+        },
+        {
+          "client_id": 5,
+          "n_train": 12086,
+          "n_steps": 475,
+          "avg_loss": 0.1816098316954939
+        },
+        {
+          "client_id": 6,
+          "n_train": 11969,
+          "n_steps": 470,
+          "avg_loss": 0.1390009990873489
+        },
+        {
+          "client_id": 7,
+          "n_train": 1500,
+          "n_steps": 60,
+          "avg_loss": 0.23071750588715076
+        },
+        {
+          "client_id": 8,
+          "n_train": 14817,
+          "n_steps": 580,
+          "avg_loss": 0.27342335006286356
+        },
+        {
+          "client_id": 9,
+          "n_train": 16400,
+          "n_steps": 645,
+          "avg_loss": 0.35383597117985865
+        }
+      ]
+    },
+    {
+      "round": 19,
+      "epsilon_this_round": null,
+      "sigma_this_round": 0.0,
+      "gradient_steps_total": 4955,
+      "global_weight_delta_l2": 1.275836754236882,
+      "accuracy": 0.8523270918480499,
+      "macro_f1": 0.7785363994368389,
+      "weighted_f1": 0.8485696592448155,
+      "per_class_f1": {
+        "DDoS": 0.9009865562541532,
+        "MITM": 0.5,
+        "Malware": 0.8409200862031051,
+        "Normal": 0.896367415619123,
+        "Reconnaissance": 0.7544079391078139
+      },
+      "cumulative_rdp_epsilon": 0.0,
+      "per_client": [
+        {
+          "client_id": 0,
+          "n_train": 13573,
+          "n_steps": 535,
+          "avg_loss": 0.2617241206152417
+        },
+        {
+          "client_id": 1,
+          "n_train": 12879,
+          "n_steps": 505,
+          "avg_loss": 0.3559201726819029
+        },
+        {
+          "client_id": 2,
+          "n_train": 16845,
+          "n_steps": 660,
+          "avg_loss": 0.33749427522222203
+        },
+        {
+          "client_id": 3,
+          "n_train": 22200,
+          "n_steps": 870,
+          "avg_loss": 0.3671193330623638
+        },
+        {
+          "client_id": 4,
+          "n_train": 3968,
+          "n_steps": 155,
+          "avg_loss": 0.21589058565516625
+        },
+        {
+          "client_id": 5,
+          "n_train": 12086,
+          "n_steps": 475,
+          "avg_loss": 0.17855727625520607
+        },
+        {
+          "client_id": 6,
+          "n_train": 11969,
+          "n_steps": 470,
+          "avg_loss": 0.13909533830716256
+        },
+        {
+          "client_id": 7,
+          "n_train": 1500,
+          "n_steps": 60,
+          "avg_loss": 0.23008878156542778
+        },
+        {
+          "client_id": 8,
+          "n_train": 14817,
+          "n_steps": 580,
+          "avg_loss": 0.27075276369678564
+        },
+        {
+          "client_id": 9,
+          "n_train": 16400,
+          "n_steps": 645,
+          "avg_loss": 0.3501715975676396
+        }
+      ]
+    },
+    {
+      "round": 20,
+      "epsilon_this_round": null,
+      "sigma_this_round": 0.0,
+      "gradient_steps_total": 4955,
+      "global_weight_delta_l2": 1.26950983802505,
+      "accuracy": 0.8532458891740329,
+      "macro_f1": 0.7806175434501673,
+      "weighted_f1": 0.8500715069477279,
+      "per_class_f1": {
+        "DDoS": 0.9009607522485691,
+        "MITM": 0.5014577259475219,
+        "Malware": 0.8393989095261315,
+        "Normal": 0.8981049707312233,
+        "Reconnaissance": 0.7631653587973906
+      },
+      "cumulative_rdp_epsilon": 0.0,
+      "per_client": [
+        {
+          "client_id": 0,
+          "n_train": 13573,
+          "n_steps": 535,
+          "avg_loss": 0.2584173743813255
+        },
+        {
+          "client_id": 1,
+          "n_train": 12879,
+          "n_steps": 505,
+          "avg_loss": 0.3537266959058176
+        },
+        {
+          "client_id": 2,
+          "n_train": 16845,
+          "n_steps": 660,
+          "avg_loss": 0.33747859120820506
+        },
+        {
+          "client_id": 3,
+          "n_train": 22200,
+          "n_steps": 870,
+          "avg_loss": 0.3646982922978785
+        },
+        {
+          "client_id": 4,
+          "n_train": 3968,
+          "n_steps": 155,
+          "avg_loss": 0.21543148938686618
+        },
+        {
+          "client_id": 5,
+          "n_train": 12086,
+          "n_steps": 475,
+          "avg_loss": 0.17562095408376893
+        },
+        {
+          "client_id": 6,
+          "n_train": 11969,
+          "n_steps": 470,
+          "avg_loss": 0.13809726398358954
+        },
+        {
+          "client_id": 7,
+          "n_train": 1500,
+          "n_steps": 60,
+          "avg_loss": 0.22377395071089268
+        },
+        {
+          "client_id": 8,
+          "n_train": 14817,
+          "n_steps": 580,
+          "avg_loss": 0.27097770420127903
+        },
+        {
+          "client_id": 9,
+          "n_train": 16400,
+          "n_steps": 645,
+          "avg_loss": 0.34922930635223093
+        }
+      ]
+    },
+    {
+      "round": 21,
+      "epsilon_this_round": null,
+      "sigma_this_round": 0.0,
+      "gradient_steps_total": 4955,
+      "global_weight_delta_l2": 1.245513191517408,
+      "accuracy": 0.8545765611633875,
+      "macro_f1": 0.7823033527812608,
+      "weighted_f1": 0.8514479505776787,
+      "per_class_f1": {
+        "DDoS": 0.9020650173788591,
+        "MITM": 0.5029239766081871,
+        "Malware": 0.8397535351744315,
+        "Normal": 0.902334823646299,
+        "Reconnaissance": 0.7644394110985278
+      },
+      "cumulative_rdp_epsilon": 0.0,
+      "per_client": [
+        {
+          "client_id": 0,
+          "n_train": 13573,
+          "n_steps": 535,
+          "avg_loss": 0.2583785070872335
+        },
+        {
+          "client_id": 1,
+          "n_train": 12879,
+          "n_steps": 505,
+          "avg_loss": 0.35274838412752246
+        },
+        {
+          "client_id": 2,
+          "n_train": 16845,
+          "n_steps": 660,
+          "avg_loss": 0.3360619806882107
+        },
+        {
+          "client_id": 3,
+          "n_train": 22200,
+          "n_steps": 870,
+          "avg_loss": 0.36119928250367617
+        },
+        {
+          "client_id": 4,
+          "n_train": 3968,
+          "n_steps": 155,
+          "avg_loss": 0.2126078565755198
+        },
+        {
+          "client_id": 5,
+          "n_train": 12086,
+          "n_steps": 475,
+          "avg_loss": 0.17608236364628138
+        },
+        {
+          "client_id": 6,
+          "n_train": 11969,
+          "n_steps": 470,
+          "avg_loss": 0.1364388219219573
+        },
+        {
+          "client_id": 7,
+          "n_train": 1500,
+          "n_steps": 60,
+          "avg_loss": 0.22480581824978194
+        },
+        {
+          "client_id": 8,
+          "n_train": 14817,
+          "n_steps": 580,
+          "avg_loss": 0.26817163362585267
+        },
+        {
+          "client_id": 9,
+          "n_train": 16400,
+          "n_steps": 645,
+          "avg_loss": 0.3456551179174305
+        }
+      ]
+    },
+    {
+      "round": 22,
+      "epsilon_this_round": null,
+      "sigma_this_round": 0.0,
+      "gradient_steps_total": 4955,
+      "global_weight_delta_l2": 1.2489227135219332,
+      "accuracy": 0.8532458891740329,
+      "macro_f1": 0.780067295020445,
+      "weighted_f1": 0.8501549998640343,
+      "per_class_f1": {
+        "DDoS": 0.9005985573233745,
+        "MITM": 0.4985507246376812,
+        "Malware": 0.8399008235189941,
+        "Normal": 0.8969082413758823,
+        "Reconnaissance": 0.7643781282462934
+      },
+      "cumulative_rdp_epsilon": 0.0,
+      "per_client": [
+        {
+          "client_id": 0,
+          "n_train": 13573,
+          "n_steps": 535,
+          "avg_loss": 0.2558765163418846
+        },
+        {
+          "client_id": 1,
+          "n_train": 12879,
+          "n_steps": 505,
+          "avg_loss": 0.3547428716822426
+        },
+        {
+          "client_id": 2,
+          "n_train": 16845,
+          "n_steps": 660,
+          "avg_loss": 0.3360174736064492
+        },
+        {
+          "client_id": 3,
+          "n_train": 22200,
+          "n_steps": 870,
+          "avg_loss": 0.3606302203118116
+        },
+        {
+          "client_id": 4,
+          "n_train": 3968,
+          "n_steps": 155,
+          "avg_loss": 0.21013496628692074
+        },
+        {
+          "client_id": 5,
+          "n_train": 12086,
+          "n_steps": 475,
+          "avg_loss": 0.17662707125670032
+        },
+        {
+          "client_id": 6,
+          "n_train": 11969,
+          "n_steps": 470,
+          "avg_loss": 0.13527057380118268
+        },
+        {
+          "client_id": 7,
+          "n_train": 1500,
+          "n_steps": 60,
+          "avg_loss": 0.23649723331133524
+        },
+        {
+          "client_id": 8,
+          "n_train": 14817,
+          "n_steps": 580,
+          "avg_loss": 0.26656744947721217
+        },
+        {
+          "client_id": 9,
+          "n_train": 16400,
+          "n_steps": 645,
+          "avg_loss": 0.34637422388376193
+        }
+      ]
+    },
+    {
+      "round": 23,
+      "epsilon_this_round": null,
+      "sigma_this_round": 0.0,
+      "gradient_steps_total": 4955,
+      "global_weight_delta_l2": 1.2342870569337292,
+      "accuracy": 0.8536894465038177,
+      "macro_f1": 0.7803084697943676,
+      "weighted_f1": 0.8505689460206064,
+      "per_class_f1": {
+        "DDoS": 0.9013147797616002,
+        "MITM": 0.4985507246376812,
+        "Malware": 0.8404679606487636,
+        "Normal": 0.8964696548988497,
+        "Reconnaissance": 0.7647392290249433
+      },
+      "cumulative_rdp_epsilon": 0.0,
+      "per_client": [
+        {
+          "client_id": 0,
+          "n_train": 13573,
+          "n_steps": 535,
+          "avg_loss": 0.2570704725684128
+        },
+        {
+          "client_id": 1,
+          "n_train": 12879,
+          "n_steps": 505,
+          "avg_loss": 0.3504796366290291
+        },
+        {
+          "client_id": 2,
+          "n_train": 16845,
+          "n_steps": 660,
+          "avg_loss": 0.33390775413224194
+        },
+        {
+          "client_id": 3,
+          "n_train": 22200,
+          "n_steps": 870,
+          "avg_loss": 0.3593875875589491
+        },
+        {
+          "client_id": 4,
+          "n_train": 3968,
+          "n_steps": 155,
+          "avg_loss": 0.2085628465779366
+        },
+        {
+          "client_id": 5,
+          "n_train": 12086,
+          "n_steps": 475,
+          "avg_loss": 0.17525803070319326
+        },
+        {
+          "client_id": 6,
+          "n_train": 11969,
+          "n_steps": 470,
+          "avg_loss": 0.13490916376418255
+        },
+        {
+          "client_id": 7,
+          "n_train": 1500,
+          "n_steps": 60,
+          "avg_loss": 0.22558479073146978
+        },
+        {
+          "client_id": 8,
+          "n_train": 14817,
+          "n_steps": 580,
+          "avg_loss": 0.2658996102111093
+        },
+        {
+          "client_id": 9,
+          "n_train": 16400,
+          "n_steps": 645,
+          "avg_loss": 0.3419623565766238
+        }
+      ]
+    },
+    {
+      "round": 24,
+      "epsilon_this_round": null,
+      "sigma_this_round": 0.0,
+      "gradient_steps_total": 4955,
+      "global_weight_delta_l2": 1.204451007970473,
+      "accuracy": 0.855273579824478,
+      "macro_f1": 0.7822504301579329,
+      "weighted_f1": 0.8520001587243657,
+      "per_class_f1": {
+        "DDoS": 0.902031002199826,
+        "MITM": 0.5029239766081871,
+        "Malware": 0.84327828094477,
+        "Normal": 0.8988741852656528,
+        "Reconnaissance": 0.7641447057712288
+      },
+      "cumulative_rdp_epsilon": 0.0,
+      "per_client": [
+        {
+          "client_id": 0,
+          "n_train": 13573,
+          "n_steps": 535,
+          "avg_loss": 0.2547437850281457
+        },
+        {
+          "client_id": 1,
+          "n_train": 12879,
+          "n_steps": 505,
+          "avg_loss": 0.34649023006458096
+        },
+        {
+          "client_id": 2,
+          "n_train": 16845,
+          "n_steps": 660,
+          "avg_loss": 0.331832911051584
+        },
+        {
+          "client_id": 3,
+          "n_train": 22200,
+          "n_steps": 870,
+          "avg_loss": 0.35808425208275346
+        },
+        {
+          "client_id": 4,
+          "n_train": 3968,
+          "n_steps": 155,
+          "avg_loss": 0.2085075096737954
+        },
+        {
+          "client_id": 5,
+          "n_train": 12086,
+          "n_steps": 475,
+          "avg_loss": 0.17425151334781397
+        },
+        {
+          "client_id": 6,
+          "n_train": 11969,
+          "n_steps": 470,
+          "avg_loss": 0.1357502016179422
+        },
+        {
+          "client_id": 7,
+          "n_train": 1500,
+          "n_steps": 60,
+          "avg_loss": 0.2281910380969445
+        },
+        {
+          "client_id": 8,
+          "n_train": 14817,
+          "n_steps": 580,
+          "avg_loss": 0.2655029928375935
+        },
+        {
+          "client_id": 9,
+          "n_train": 16400,
+          "n_steps": 645,
+          "avg_loss": 0.34292283182920413
+        }
+      ]
+    },
+    {
+      "round": 25,
+      "epsilon_this_round": null,
+      "sigma_this_round": 0.0,
+      "gradient_steps_total": 4955,
+      "global_weight_delta_l2": 1.2267413592928,
+      "accuracy": 0.8553052624908912,
+      "macro_f1": 0.7846900110852914,
+      "weighted_f1": 0.8519815954730634,
+      "per_class_f1": {
+        "DDoS": 0.9011672358428054,
+        "MITM": 0.5134328358208955,
+        "Malware": 0.8419696027019821,
+        "Normal": 0.9026250619118376,
+        "Reconnaissance": 0.7642553191489362
+      },
+      "cumulative_rdp_epsilon": 0.0,
+      "per_client": [
+        {
+          "client_id": 0,
+          "n_train": 13573,
+          "n_steps": 535,
+          "avg_loss": 0.25054985115252365
+        },
+        {
+          "client_id": 1,
+          "n_train": 12879,
+          "n_steps": 505,
+          "avg_loss": 0.350625602856721
+        },
+        {
+          "client_id": 2,
+          "n_train": 16845,
+          "n_steps": 660,
+          "avg_loss": 0.32983810980663153
+        },
+        {
+          "client_id": 3,
+          "n_train": 22200,
+          "n_steps": 870,
+          "avg_loss": 0.3578967712905215
+        },
+        {
+          "client_id": 4,
+          "n_train": 3968,
+          "n_steps": 155,
+          "avg_loss": 0.20375264013005842
+        },
+        {
+          "client_id": 5,
+          "n_train": 12086,
+          "n_steps": 475,
+          "avg_loss": 0.1710461626476363
+        },
+        {
+          "client_id": 6,
+          "n_train": 11969,
+          "n_steps": 470,
+          "avg_loss": 0.1341861705117403
+        },
+        {
+          "client_id": 7,
+          "n_train": 1500,
+          "n_steps": 60,
+          "avg_loss": 0.2242535134156545
+        },
+        {
+          "client_id": 8,
+          "n_train": 14817,
+          "n_steps": 580,
+          "avg_loss": 0.2630334225836499
+        },
+        {
+          "client_id": 9,
+          "n_train": 16400,
+          "n_steps": 645,
+          "avg_loss": 0.34140266505784767
+        }
+      ]
+    },
+    {
+      "round": 26,
+      "epsilon_this_round": null,
+      "sigma_this_round": 0.0,
+      "gradient_steps_total": 4955,
+      "global_weight_delta_l2": 1.1977040419283014,
+      "accuracy": 0.8555587238221969,
+      "macro_f1": 0.7861377365229261,
+      "weighted_f1": 0.8521825447915254,
+      "per_class_f1": {
+        "DDoS": 0.9021207177814029,
+        "MITM": 0.5212121212121212,
+        "Malware": 0.8424657534246576,
+        "Normal": 0.9009578354892861,
+        "Reconnaissance": 0.7639322547071624
+      },
+      "cumulative_rdp_epsilon": 0.0,
+      "per_client": [
+        {
+          "client_id": 0,
+          "n_train": 13573,
+          "n_steps": 535,
+          "avg_loss": 0.25086759467887754
+        },
+        {
+          "client_id": 1,
+          "n_train": 12879,
+          "n_steps": 505,
+          "avg_loss": 0.3458889389982318
+        },
+        {
+          "client_id": 2,
+          "n_train": 16845,
+          "n_steps": 660,
+          "avg_loss": 0.33010729919328835
+        },
+        {
+          "client_id": 3,
+          "n_train": 22200,
+          "n_steps": 870,
+          "avg_loss": 0.357073430597097
+        },
+        {
+          "client_id": 4,
+          "n_train": 3968,
+          "n_steps": 155,
+          "avg_loss": 0.20749133065823586
+        },
+        {
+          "client_id": 5,
+          "n_train": 12086,
+          "n_steps": 475,
+          "avg_loss": 0.1698971816269975
+        },
+        {
+          "client_id": 6,
+          "n_train": 11969,
+          "n_steps": 470,
+          "avg_loss": 0.1346077461429733
+        },
+        {
+          "client_id": 7,
+          "n_train": 1500,
+          "n_steps": 60,
+          "avg_loss": 0.2262870419770479
+        },
+        {
+          "client_id": 8,
+          "n_train": 14817,
+          "n_steps": 580,
+          "avg_loss": 0.2625754790316368
+        },
+        {
+          "client_id": 9,
+          "n_train": 16400,
+          "n_steps": 645,
+          "avg_loss": 0.3418757610080778
+        }
+      ]
+    },
+    {
+      "round": 27,
+      "epsilon_this_round": null,
+      "sigma_this_round": 0.0,
+      "gradient_steps_total": 4955,
+      "global_weight_delta_l2": 1.17307841974142,
+      "accuracy": 0.8554953584893704,
+      "macro_f1": 0.7860227187167663,
+      "weighted_f1": 0.8520255719288354,
+      "per_class_f1": {
+        "DDoS": 0.902107201309329,
+        "MITM": 0.5212121212121212,
+        "Malware": 0.842587292501431,
+        "Normal": 0.9022840119165839,
+        "Reconnaissance": 0.7619229666443659
+      },
+      "cumulative_rdp_epsilon": 0.0,
+      "per_client": [
+        {
+          "client_id": 0,
+          "n_train": 13573,
+          "n_steps": 535,
+          "avg_loss": 0.2520495729050904
+        },
+        {
+          "client_id": 1,
+          "n_train": 12879,
+          "n_steps": 505,
+          "avg_loss": 0.3432657266607379
+        },
+        {
+          "client_id": 2,
+          "n_train": 16845,
+          "n_steps": 660,
+          "avg_loss": 0.3294765464961529
+        },
+        {
+          "client_id": 3,
+          "n_train": 22200,
+          "n_steps": 870,
+          "avg_loss": 0.3546413413752085
+        },
+        {
+          "client_id": 4,
+          "n_train": 3968,
+          "n_steps": 155,
+          "avg_loss": 0.2043953163008536
+        },
+        {
+          "client_id": 5,
+          "n_train": 12086,
+          "n_steps": 475,
+          "avg_loss": 0.16926848929179342
+        },
+        {
+          "client_id": 6,
+          "n_train": 11969,
+          "n_steps": 470,
+          "avg_loss": 0.13449367676326568
+        },
+        {
+          "client_id": 7,
+          "n_train": 1500,
+          "n_steps": 60,
+          "avg_loss": 0.22369732273121676
+        },
+        {
+          "client_id": 8,
+          "n_train": 14817,
+          "n_steps": 580,
+          "avg_loss": 0.2617375539037688
+        },
+        {
+          "client_id": 9,
+          "n_train": 16400,
+          "n_steps": 645,
+          "avg_loss": 0.33912613306396694
+        }
+      ]
+    },
+    {
+      "round": 28,
+      "epsilon_this_round": null,
+      "sigma_this_round": 0.0,
+      "gradient_steps_total": 4955,
+      "global_weight_delta_l2": 1.1654354093804216,
+      "accuracy": 0.8567309824794854,
+      "macro_f1": 0.7874976046837209,
+      "weighted_f1": 0.8534723349481099,
+      "per_class_f1": {
+        "DDoS": 0.901790724963012,
+        "MITM": 0.5212121212121212,
+        "Malware": 0.8433756401692274,
+        "Normal": 0.9040094805451313,
+        "Reconnaissance": 0.7671000565291125
+      },
+      "cumulative_rdp_epsilon": 0.0,
+      "per_client": [
+        {
+          "client_id": 0,
+          "n_train": 13573,
+          "n_steps": 535,
+          "avg_loss": 0.2494978772741786
+        },
+        {
+          "client_id": 1,
+          "n_train": 12879,
+          "n_steps": 505,
+          "avg_loss": 0.3432902939248793
+        },
+        {
+          "client_id": 2,
+          "n_train": 16845,
+          "n_steps": 660,
+          "avg_loss": 0.32930386382522003
+        },
+        {
+          "client_id": 3,
+          "n_train": 22200,
+          "n_steps": 870,
+          "avg_loss": 0.3542012581023677
+        },
+        {
+          "client_id": 4,
+          "n_train": 3968,
+          "n_steps": 155,
+          "avg_loss": 0.20049985599133277
+        },
+        {
+          "client_id": 5,
+          "n_train": 12086,
+          "n_steps": 475,
+          "avg_loss": 0.16755825048998782
+        },
+        {
+          "client_id": 6,
+          "n_train": 11969,
+          "n_steps": 470,
+          "avg_loss": 0.13203461624364904
+        },
+        {
+          "client_id": 7,
+          "n_train": 1500,
+          "n_steps": 60,
+          "avg_loss": 0.22253128774464132
+        },
+        {
+          "client_id": 8,
+          "n_train": 14817,
+          "n_steps": 580,
+          "avg_loss": 0.2611857921784294
+        },
+        {
+          "client_id": 9,
+          "n_train": 16400,
+          "n_steps": 645,
+          "avg_loss": 0.3375783528006354
+        }
+      ]
+    },
+    {
+      "round": 29,
+      "epsilon_this_round": null,
+      "sigma_this_round": 0.0,
+      "gradient_steps_total": 4955,
+      "global_weight_delta_l2": 1.1760409690033289,
+      "accuracy": 0.8557171371542629,
+      "macro_f1": 0.7839204769098325,
+      "weighted_f1": 0.8523443307626775,
+      "per_class_f1": {
+        "DDoS": 0.9013669393770009,
+        "MITM": 0.5088757396449705,
+        "Malware": 0.8435277382645804,
+        "Normal": 0.9018826576352227,
+        "Reconnaissance": 0.7639493096273879
+      },
+      "cumulative_rdp_epsilon": 0.0,
+      "per_client": [
+        {
+          "client_id": 0,
+          "n_train": 13573,
+          "n_steps": 535,
+          "avg_loss": 0.24777194379924614
+        },
+        {
+          "client_id": 1,
+          "n_train": 12879,
+          "n_steps": 505,
+          "avg_loss": 0.3418594439726065
+        },
+        {
+          "client_id": 2,
+          "n_train": 16845,
+          "n_steps": 660,
+          "avg_loss": 0.3282628712103222
+        },
+        {
+          "client_id": 3,
+          "n_train": 22200,
+          "n_steps": 870,
+          "avg_loss": 0.3529233040652056
+        },
+        {
+          "client_id": 4,
+          "n_train": 3968,
+          "n_steps": 155,
+          "avg_loss": 0.1998425540904845
+        },
+        {
+          "client_id": 5,
+          "n_train": 12086,
+          "n_steps": 475,
+          "avg_loss": 0.16820971674825017
+        },
+        {
+          "client_id": 6,
+          "n_train": 11969,
+          "n_steps": 470,
+          "avg_loss": 0.1333336944275714
+        },
+        {
+          "client_id": 7,
+          "n_train": 1500,
+          "n_steps": 60,
+          "avg_loss": 0.21820676947633424
+        },
+        {
+          "client_id": 8,
+          "n_train": 14817,
+          "n_steps": 580,
+          "avg_loss": 0.2606238912919472
+        },
+        {
+          "client_id": 9,
+          "n_train": 16400,
+          "n_steps": 645,
+          "avg_loss": 0.33605769539988317
+        }
+      ]
+    },
+    {
+      "round": 30,
+      "epsilon_this_round": null,
+      "sigma_this_round": 0.0,
+      "gradient_steps_total": 4955,
+      "global_weight_delta_l2": 1.1619758567475473,
+      "accuracy": 0.8560022811519817,
+      "macro_f1": 0.7825058234081627,
+      "weighted_f1": 0.8525222806319626,
+      "per_class_f1": {
+        "DDoS": 0.9008083786669379,
+        "MITM": 0.5014577259475219,
+        "Malware": 0.8451707708064301,
+        "Normal": 0.9014558779835595,
+        "Reconnaissance": 0.7636363636363637
+      },
+      "cumulative_rdp_epsilon": 0.0,
+      "per_client": [
+        {
+          "client_id": 0,
+          "n_train": 13573,
+          "n_steps": 535,
+          "avg_loss": 0.2510275060441519
+        },
+        {
+          "client_id": 1,
+          "n_train": 12879,
+          "n_steps": 505,
+          "avg_loss": 0.3423862960374001
+        },
+        {
+          "client_id": 2,
+          "n_train": 16845,
+          "n_steps": 660,
+          "avg_loss": 0.32828251346945764
+        },
+        {
+          "client_id": 3,
+          "n_train": 22200,
+          "n_steps": 870,
+          "avg_loss": 0.3531634890313806
+        },
+        {
+          "client_id": 4,
+          "n_train": 3968,
+          "n_steps": 155,
+          "avg_loss": 0.19879176818555402
+        },
+        {
+          "client_id": 5,
+          "n_train": 12086,
+          "n_steps": 475,
+          "avg_loss": 0.16728773868397662
+        },
+        {
+          "client_id": 6,
+          "n_train": 11969,
+          "n_steps": 470,
+          "avg_loss": 0.13104432921935905
+        },
+        {
+          "client_id": 7,
+          "n_train": 1500,
+          "n_steps": 60,
+          "avg_loss": 0.21763373203575612
+        },
+        {
+          "client_id": 8,
+          "n_train": 14817,
+          "n_steps": 580,
+          "avg_loss": 0.2603242965093974
+        },
+        {
+          "client_id": 9,
+          "n_train": 16400,
+          "n_steps": 645,
+          "avg_loss": 0.3352328462425128
+        }
+      ]
+    },
+    {
+      "round": 31,
+      "epsilon_this_round": null,
+      "sigma_this_round": 0.0,
+      "gradient_steps_total": 4955,
+      "global_weight_delta_l2": 1.1881085277495218,
+      "accuracy": 0.8575230491398156,
+      "macro_f1": 0.7855820242243056,
+      "weighted_f1": 0.8542388910581915,
+      "per_class_f1": {
+        "DDoS": 0.9029423784225582,
+        "MITM": 0.5088757396449705,
+        "Malware": 0.8449478125693982,
+        "Normal": 0.9044838166881124,
+        "Reconnaissance": 0.7666603737964885
+      },
+      "cumulative_rdp_epsilon": 0.0,
+      "per_client": [
+        {
+          "client_id": 0,
+          "n_train": 13573,
+          "n_steps": 535,
+          "avg_loss": 0.24974724960939906
+        },
+        {
+          "client_id": 1,
+          "n_train": 12879,
+          "n_steps": 505,
+          "avg_loss": 0.33914700705226103
+        },
+        {
+          "client_id": 2,
+          "n_train": 16845,
+          "n_steps": 660,
+          "avg_loss": 0.3248450008079861
+        },
+        {
+          "client_id": 3,
+          "n_train": 22200,
+          "n_steps": 870,
+          "avg_loss": 0.3523185255198643
+        },
+        {
+          "client_id": 4,
+          "n_train": 3968,
+          "n_steps": 155,
+          "avg_loss": 0.19847122411574086
+        },
+        {
+          "client_id": 5,
+          "n_train": 12086,
+          "n_steps": 475,
+          "avg_loss": 0.16660929501840943
+        },
+        {
+          "client_id": 6,
+          "n_train": 11969,
+          "n_steps": 470,
+          "avg_loss": 0.13336218954559337
+        },
+        {
+          "client_id": 7,
+          "n_train": 1500,
+          "n_steps": 60,
+          "avg_loss": 0.2267932986219724
+        },
+        {
+          "client_id": 8,
+          "n_train": 14817,
+          "n_steps": 580,
+          "avg_loss": 0.26075436663011026
+        },
+        {
+          "client_id": 9,
+          "n_train": 16400,
+          "n_steps": 645,
+          "avg_loss": 0.334777289216024
+        }
+      ]
+    },
+    {
+      "round": 32,
+      "epsilon_this_round": null,
+      "sigma_this_round": 0.0,
+      "gradient_steps_total": 4955,
+      "global_weight_delta_l2": 1.1880643441406988,
+      "accuracy": 0.8558121851535025,
+      "macro_f1": 0.7823876030503649,
+      "weighted_f1": 0.8524012958827245,
+      "per_class_f1": {
+        "DDoS": 0.8998222899212999,
+        "MITM": 0.4985507246376812,
+        "Malware": 0.8432379336518284,
+        "Normal": 0.9058322606198633,
+        "Reconnaissance": 0.7644948064211521
+      },
+      "cumulative_rdp_epsilon": 0.0,
+      "per_client": [
+        {
+          "client_id": 0,
+          "n_train": 13573,
+          "n_steps": 535,
+          "avg_loss": 0.2494176966982467
+        },
+        {
+          "client_id": 1,
+          "n_train": 12879,
+          "n_steps": 505,
+          "avg_loss": 0.34046695403533406
+        },
+        {
+          "client_id": 2,
+          "n_train": 16845,
+          "n_steps": 660,
+          "avg_loss": 0.32662128350048353
+        },
+        {
+          "client_id": 3,
+          "n_train": 22200,
+          "n_steps": 870,
+          "avg_loss": 0.35036795101631646
+        },
+        {
+          "client_id": 4,
+          "n_train": 3968,
+          "n_steps": 155,
+          "avg_loss": 0.20028018004471257
+        },
+        {
+          "client_id": 5,
+          "n_train": 12086,
+          "n_steps": 475,
+          "avg_loss": 0.1676053431394853
+        },
+        {
+          "client_id": 6,
+          "n_train": 11969,
+          "n_steps": 470,
+          "avg_loss": 0.13192399072044708
+        },
+        {
+          "client_id": 7,
+          "n_train": 1500,
+          "n_steps": 60,
+          "avg_loss": 0.22205893074472746
+        },
+        {
+          "client_id": 8,
+          "n_train": 14817,
+          "n_steps": 580,
+          "avg_loss": 0.25903435330195673
+        },
+        {
+          "client_id": 9,
+          "n_train": 16400,
+          "n_steps": 645,
+          "avg_loss": 0.33536038181578465
+        }
+      ]
+    },
+    {
+      "round": 33,
+      "epsilon_this_round": null,
+      "sigma_this_round": 0.0,
+      "gradient_steps_total": 4955,
+      "global_weight_delta_l2": 1.1584449016761706,
+      "accuracy": 0.8556537718214365,
+      "macro_f1": 0.7859957264925915,
+      "weighted_f1": 0.8523854235663888,
+      "per_class_f1": {
+        "DDoS": 0.8991767456042281,
+        "MITM": 0.5180722891566265,
+        "Malware": 0.8436192002849764,
+        "Normal": 0.9023589131083906,
+        "Reconnaissance": 0.7667514843087362
+      },
+      "cumulative_rdp_epsilon": 0.0,
+      "per_client": [
+        {
+          "client_id": 0,
+          "n_train": 13573,
+          "n_steps": 535,
+          "avg_loss": 0.2513877681621881
+        },
+        {
+          "client_id": 1,
+          "n_train": 12879,
+          "n_steps": 505,
+          "avg_loss": 0.3387591875130587
+        },
+        {
+          "client_id": 2,
+          "n_train": 16845,
+          "n_steps": 660,
+          "avg_loss": 0.3258279860922785
+        },
+        {
+          "client_id": 3,
+          "n_train": 22200,
+          "n_steps": 870,
+          "avg_loss": 0.3516355959334593
+        },
+        {
+          "client_id": 4,
+          "n_train": 3968,
+          "n_steps": 155,
+          "avg_loss": 0.1957869659989111
+        },
+        {
+          "client_id": 5,
+          "n_train": 12086,
+          "n_steps": 475,
+          "avg_loss": 0.16609395246756703
+        },
+        {
+          "client_id": 6,
+          "n_train": 11969,
+          "n_steps": 470,
+          "avg_loss": 0.13271854675196587
+        },
+        {
+          "client_id": 7,
+          "n_train": 1500,
+          "n_steps": 60,
+          "avg_loss": 0.21724116653203965
+        },
+        {
+          "client_id": 8,
+          "n_train": 14817,
+          "n_steps": 580,
+          "avg_loss": 0.2583989209399141
+        },
+        {
+          "client_id": 9,
+          "n_train": 16400,
+          "n_steps": 645,
+          "avg_loss": 0.3336780303208403
+        }
+      ]
+    },
+    {
+      "round": 34,
+      "epsilon_this_round": null,
+      "sigma_this_round": 0.0,
+      "gradient_steps_total": 4955,
+      "global_weight_delta_l2": 1.1640885494299553,
+      "accuracy": 0.8562557424832874,
+      "macro_f1": 0.7821564659690923,
+      "weighted_f1": 0.8527878771220136,
+      "per_class_f1": {
+        "DDoS": 0.9001676573693035,
+        "MITM": 0.49710982658959535,
+        "Malware": 0.8451043338683788,
+        "Normal": 0.904478795085216,
+        "Reconnaissance": 0.7639217169329677
+      },
+      "cumulative_rdp_epsilon": 0.0,
+      "per_client": [
+        {
+          "client_id": 0,
+          "n_train": 13573,
+          "n_steps": 535,
+          "avg_loss": 0.2422581387875236
+        },
+        {
+          "client_id": 1,
+          "n_train": 12879,
+          "n_steps": 505,
+          "avg_loss": 0.3426780865334048
+        },
+        {
+          "client_id": 2,
+          "n_train": 16845,
+          "n_steps": 660,
+          "avg_loss": 0.3248014231071328
+        },
+        {
+          "client_id": 3,
+          "n_train": 22200,
+          "n_steps": 870,
+          "avg_loss": 0.3499476663340097
+        },
+        {
+          "client_id": 4,
+          "n_train": 3968,
+          "n_steps": 155,
+          "avg_loss": 0.2007222909600504
+        },
+        {
+          "client_id": 5,
+          "n_train": 12086,
+          "n_steps": 475,
+          "avg_loss": 0.16472525217815448
+        },
+        {
+          "client_id": 6,
+          "n_train": 11969,
+          "n_steps": 470,
+          "avg_loss": 0.13041546838556198
+        },
+        {
+          "client_id": 7,
+          "n_train": 1500,
+          "n_steps": 60,
+          "avg_loss": 0.22007500479618708
+        },
+        {
+          "client_id": 8,
+          "n_train": 14817,
+          "n_steps": 580,
+          "avg_loss": 0.2582147976447796
+        },
+        {
+          "client_id": 9,
+          "n_train": 16400,
+          "n_steps": 645,
+          "avg_loss": 0.33502751348554627
+        }
+      ]
+    },
+    {
+      "round": 35,
+      "epsilon_this_round": null,
+      "sigma_this_round": 0.0,
+      "gradient_steps_total": 4955,
+      "global_weight_delta_l2": 1.1534226466489887,
+      "accuracy": 0.856192377150461,
+      "macro_f1": 0.7853724132609012,
+      "weighted_f1": 0.8526920669763756,
+      "per_class_f1": {
+        "DDoS": 0.899878394811512,
+        "MITM": 0.5134328358208955,
+        "Malware": 0.844256078518849,
+        "Normal": 0.9051732697845298,
+        "Reconnaissance": 0.7641214873687199
+      },
+      "cumulative_rdp_epsilon": 0.0,
+      "per_client": [
+        {
+          "client_id": 0,
+          "n_train": 13573,
+          "n_steps": 535,
+          "avg_loss": 0.243911439512865
+        },
+        {
+          "client_id": 1,
+          "n_train": 12879,
+          "n_steps": 505,
+          "avg_loss": 0.3375799798729396
+        },
+        {
+          "client_id": 2,
+          "n_train": 16845,
+          "n_steps": 660,
+          "avg_loss": 0.32527693647778394
+        },
+        {
+          "client_id": 3,
+          "n_train": 22200,
+          "n_steps": 870,
+          "avg_loss": 0.3503216072745707
+        },
+        {
+          "client_id": 4,
+          "n_train": 3968,
+          "n_steps": 155,
+          "avg_loss": 0.19666722604343967
+        },
+        {
+          "client_id": 5,
+          "n_train": 12086,
+          "n_steps": 475,
+          "avg_loss": 0.16482842215581944
+        },
+        {
+          "client_id": 6,
+          "n_train": 11969,
+          "n_steps": 470,
+          "avg_loss": 0.12959514079575843
+        },
+        {
+          "client_id": 7,
+          "n_train": 1500,
+          "n_steps": 60,
+          "avg_loss": 0.21734730824828147
+        },
+        {
+          "client_id": 8,
+          "n_train": 14817,
+          "n_steps": 580,
+          "avg_loss": 0.2585597726163165
+        },
+        {
+          "client_id": 9,
+          "n_train": 16400,
+          "n_steps": 645,
+          "avg_loss": 0.33304633599843164
+        }
+      ]
+    },
+    {
+      "round": 36,
+      "epsilon_this_round": null,
+      "sigma_this_round": 0.0,
+      "gradient_steps_total": 4955,
+      "global_weight_delta_l2": 1.1331307875170555,
+      "accuracy": 0.8550834838259987,
+      "macro_f1": 0.7848122987940673,
+      "weighted_f1": 0.8509261084977964,
+      "per_class_f1": {
+        "DDoS": 0.9004676697844652,
+        "MITM": 0.5212121212121212,
+        "Malware": 0.8450456781447646,
+        "Normal": 0.9030591974572905,
+        "Reconnaissance": 0.7542768273716952
+      },
+      "cumulative_rdp_epsilon": 0.0,
+      "per_client": [
+        {
+          "client_id": 0,
+          "n_train": 13573,
+          "n_steps": 535,
+          "avg_loss": 0.24661362164558095
+        },
+        {
+          "client_id": 1,
+          "n_train": 12879,
+          "n_steps": 505,
+          "avg_loss": 0.33643840161880645
+        },
+        {
+          "client_id": 2,
+          "n_train": 16845,
+          "n_steps": 660,
+          "avg_loss": 0.32550794845729164
+        },
+        {
+          "client_id": 3,
+          "n_train": 22200,
+          "n_steps": 870,
+          "avg_loss": 0.3499727477972535
+        },
+        {
+          "client_id": 4,
+          "n_train": 3968,
+          "n_steps": 155,
+          "avg_loss": 0.19661346899886284
+        },
+        {
+          "client_id": 5,
+          "n_train": 12086,
+          "n_steps": 475,
+          "avg_loss": 0.16512747163835326
+        },
+        {
+          "client_id": 6,
+          "n_train": 11969,
+          "n_steps": 470,
+          "avg_loss": 0.13093083567441777
+        },
+        {
+          "client_id": 7,
+          "n_train": 1500,
+          "n_steps": 60,
+          "avg_loss": 0.215041633695364
+        },
+        {
+          "client_id": 8,
+          "n_train": 14817,
+          "n_steps": 580,
+          "avg_loss": 0.25769144497041047
+        },
+        {
+          "client_id": 9,
+          "n_train": 16400,
+          "n_steps": 645,
+          "avg_loss": 0.3327470846878466
+        }
+      ]
+    },
+    {
+      "round": 37,
+      "epsilon_this_round": null,
+      "sigma_this_round": 0.0,
+      "gradient_steps_total": 4955,
+      "global_weight_delta_l2": 1.1309588880971495,
+      "accuracy": 0.8569527611443779,
+      "macro_f1": 0.7836510588052337,
+      "weighted_f1": 0.8535921860979562,
+      "per_class_f1": {
+        "DDoS": 0.900441243596896,
+        "MITM": 0.5014577259475219,
+        "Malware": 0.8458963716695675,
+        "Normal": 0.9040414095162254,
+        "Reconnaissance": 0.7664185432959578
+      },
+      "cumulative_rdp_epsilon": 0.0,
+      "per_client": [
+        {
+          "client_id": 0,
+          "n_train": 13573,
+          "n_steps": 535,
+          "avg_loss": 0.24155548643320798
+        },
+        {
+          "client_id": 1,
+          "n_train": 12879,
+          "n_steps": 505,
+          "avg_loss": 0.3378801933019468
+        },
+        {
+          "client_id": 2,
+          "n_train": 16845,
+          "n_steps": 660,
+          "avg_loss": 0.3238883768518766
+        },
+        {
+          "client_id": 3,
+          "n_train": 22200,
+          "n_steps": 870,
+          "avg_loss": 0.3477187534858441
+        },
+        {
+          "client_id": 4,
+          "n_train": 3968,
+          "n_steps": 155,
+          "avg_loss": 0.1950464933629959
+        },
+        {
+          "client_id": 5,
+          "n_train": 12086,
+          "n_steps": 475,
+          "avg_loss": 0.1622846911220174
+        },
+        {
+          "client_id": 6,
+          "n_train": 11969,
+          "n_steps": 470,
+          "avg_loss": 0.1294960323958955
+        },
+        {
+          "client_id": 7,
+          "n_train": 1500,
+          "n_steps": 60,
+          "avg_loss": 0.21681557620565098
+        },
+        {
+          "client_id": 8,
+          "n_train": 14817,
+          "n_steps": 580,
+          "avg_loss": 0.25593110297260613
+        },
+        {
+          "client_id": 9,
+          "n_train": 16400,
+          "n_steps": 645,
+          "avg_loss": 0.3322474906148837
+        }
+      ]
+    },
+    {
+      "round": 38,
+      "epsilon_this_round": null,
+      "sigma_this_round": 0.0,
+      "gradient_steps_total": 4955,
+      "global_weight_delta_l2": 1.1053963048069426,
+      "accuracy": 0.8564141558153534,
+      "macro_f1": 0.7823974841814284,
+      "weighted_f1": 0.8528192710311508,
+      "per_class_f1": {
+        "DDoS": 0.8995025885696883,
+        "MITM": 0.4985507246376812,
+        "Malware": 0.8459048379229303,
+        "Normal": 0.903559355736727,
+        "Reconnaissance": 0.7644699140401147
+      },
+      "cumulative_rdp_epsilon": 0.0,
+      "per_client": [
+        {
+          "client_id": 0,
+          "n_train": 13573,
+          "n_steps": 535,
+          "avg_loss": 0.2440789995906509
+        },
+        {
+          "client_id": 1,
+          "n_train": 12879,
+          "n_steps": 505,
+          "avg_loss": 0.3395428545994334
+        },
+        {
+          "client_id": 2,
+          "n_train": 16845,
+          "n_steps": 660,
+          "avg_loss": 0.32243893322619527
+        },
+        {
+          "client_id": 3,
+          "n_train": 22200,
+          "n_steps": 870,
+          "avg_loss": 0.3491377091099476
+        },
+        {
+          "client_id": 4,
+          "n_train": 3968,
+          "n_steps": 155,
+          "avg_loss": 0.19473947589435886
+        },
+        {
+          "client_id": 5,
+          "n_train": 12086,
+          "n_steps": 475,
+          "avg_loss": 0.1646772523302781
+        },
+        {
+          "client_id": 6,
+          "n_train": 11969,
+          "n_steps": 470,
+          "avg_loss": 0.13099389098822437
+        },
+        {
+          "client_id": 7,
+          "n_train": 1500,
+          "n_steps": 60,
+          "avg_loss": 0.2238470199207465
+        },
+        {
+          "client_id": 8,
+          "n_train": 14817,
+          "n_steps": 580,
+          "avg_loss": 0.2558240822676955
+        },
+        {
+          "client_id": 9,
+          "n_train": 16400,
+          "n_steps": 645,
+          "avg_loss": 0.33149049885051196
+        }
+      ]
+    },
+    {
+      "round": 39,
+      "epsilon_this_round": null,
+      "sigma_this_round": 0.0,
+      "gradient_steps_total": 4955,
+      "global_weight_delta_l2": 1.1164965788172603,
+      "accuracy": 0.8571428571428571,
+      "macro_f1": 0.7862669017511252,
+      "weighted_f1": 0.8537726452797842,
+      "per_class_f1": {
+        "DDoS": 0.8992594095566603,
+        "MITM": 0.5121951219512195,
+        "Malware": 0.8451018948873793,
+        "Normal": 0.906907502977372,
+        "Reconnaissance": 0.7678705793829947
+      },
+      "cumulative_rdp_epsilon": 0.0,
+      "per_client": [
+        {
+          "client_id": 0,
+          "n_train": 13573,
+          "n_steps": 535,
+          "avg_loss": 0.24514370418597606
+        },
+        {
+          "client_id": 1,
+          "n_train": 12879,
+          "n_steps": 505,
+          "avg_loss": 0.3360711070865688
+        },
+        {
+          "client_id": 2,
+          "n_train": 16845,
+          "n_steps": 660,
+          "avg_loss": 0.3222179861457059
+        },
+        {
+          "client_id": 3,
+          "n_train": 22200,
+          "n_steps": 870,
+          "avg_loss": 0.34668211370021446
+        },
+        {
+          "client_id": 4,
+          "n_train": 3968,
+          "n_steps": 155,
+          "avg_loss": 0.19024974011605786
+        },
+        {
+          "client_id": 5,
+          "n_train": 12086,
+          "n_steps": 475,
+          "avg_loss": 0.16285309253554595
+        },
+        {
+          "client_id": 6,
+          "n_train": 11969,
+          "n_steps": 470,
+          "avg_loss": 0.1293292638548511
+        },
+        {
+          "client_id": 7,
+          "n_train": 1500,
+          "n_steps": 60,
+          "avg_loss": 0.2169438749551773
+        },
+        {
+          "client_id": 8,
+          "n_train": 14817,
+          "n_steps": 580,
+          "avg_loss": 0.2569854874806157
+        },
+        {
+          "client_id": 9,
+          "n_train": 16400,
+          "n_steps": 645,
+          "avg_loss": 0.33352869739828184
+        }
+      ]
+    },
+    {
+      "round": 40,
+      "epsilon_this_round": null,
+      "sigma_this_round": 0.0,
+      "gradient_steps_total": 4955,
+      "global_weight_delta_l2": 1.1156063266080196,
+      "accuracy": 0.8567943478123119,
+      "macro_f1": 0.7838867875337485,
+      "weighted_f1": 0.8534176210355129,
+      "per_class_f1": {
+        "DDoS": 0.9001570335849248,
+        "MITM": 0.5029239766081871,
+        "Malware": 0.8454435969490165,
+        "Normal": 0.9048997106077238,
+        "Reconnaissance": 0.7660096199188908
+      },
+      "cumulative_rdp_epsilon": 0.0,
+      "per_client": [
+        {
+          "client_id": 0,
+          "n_train": 13573,
+          "n_steps": 535,
+          "avg_loss": 0.24425754618143367
+        },
+        {
+          "client_id": 1,
+          "n_train": 12879,
+          "n_steps": 505,
+          "avg_loss": 0.33865598089034016
+        },
+        {
+          "client_id": 2,
+          "n_train": 16845,
+          "n_steps": 660,
+          "avg_loss": 0.32277628192395874
+        },
+        {
+          "client_id": 3,
+          "n_train": 22200,
+          "n_steps": 870,
+          "avg_loss": 0.3467968808165912
+        },
+        {
+          "client_id": 4,
+          "n_train": 3968,
+          "n_steps": 155,
+          "avg_loss": 0.19407278895378113
+        },
+        {
+          "client_id": 5,
+          "n_train": 12086,
+          "n_steps": 475,
+          "avg_loss": 0.16138029086746666
+        },
+        {
+          "client_id": 6,
+          "n_train": 11969,
+          "n_steps": 470,
+          "avg_loss": 0.13040203413272158
+        },
+        {
+          "client_id": 7,
+          "n_train": 1500,
+          "n_steps": 60,
+          "avg_loss": 0.22776533663272858
+        },
+        {
+          "client_id": 8,
+          "n_train": 14817,
+          "n_steps": 580,
+          "avg_loss": 0.2567863639572571
+        },
+        {
+          "client_id": 9,
+          "n_train": 16400,
+          "n_steps": 645,
+          "avg_loss": 0.3301235010457593
+        }
+      ]
+    },
+    {
+      "round": 41,
+      "epsilon_this_round": null,
+      "sigma_this_round": 0.0,
+      "gradient_steps_total": 4955,
+      "global_weight_delta_l2": 1.1379671253947707,
+      "accuracy": 0.8571111744764439,
+      "macro_f1": 0.7832264079907862,
+      "weighted_f1": 0.8537752732720456,
+      "per_class_f1": {
+        "DDoS": 0.901205795926639,
+        "MITM": 0.4985507246376812,
+        "Malware": 0.845815369571981,
+        "Normal": 0.9046710195881467,
+        "Reconnaissance": 0.7658891302294835
+      },
+      "cumulative_rdp_epsilon": 0.0,
+      "per_client": [
+        {
+          "client_id": 0,
+          "n_train": 13573,
+          "n_steps": 535,
+          "avg_loss": 0.2451755029575847
+        },
+        {
+          "client_id": 1,
+          "n_train": 12879,
+          "n_steps": 505,
+          "avg_loss": 0.33527731845284453
+        },
+        {
+          "client_id": 2,
+          "n_train": 16845,
+          "n_steps": 660,
+          "avg_loss": 0.32319430126385257
+        },
+        {
+          "client_id": 3,
+          "n_train": 22200,
+          "n_steps": 870,
+          "avg_loss": 0.3472655544507092
+        },
+        {
+          "client_id": 4,
+          "n_train": 3968,
+          "n_steps": 155,
+          "avg_loss": 0.19037094183506503
+        },
+        {
+          "client_id": 5,
+          "n_train": 12086,
+          "n_steps": 475,
+          "avg_loss": 0.16223863975782143
+        },
+        {
+          "client_id": 6,
+          "n_train": 11969,
+          "n_steps": 470,
+          "avg_loss": 0.12842212776712914
+        },
+        {
+          "client_id": 7,
+          "n_train": 1500,
+          "n_steps": 60,
+          "avg_loss": 0.22243513589104016
+        },
+        {
+          "client_id": 8,
+          "n_train": 14817,
+          "n_steps": 580,
+          "avg_loss": 0.255121563837446
+        },
+        {
+          "client_id": 9,
+          "n_train": 16400,
+          "n_steps": 645,
+          "avg_loss": 0.3309954880281936
+        }
+      ]
+    },
+    {
+      "round": 42,
+      "epsilon_this_round": null,
+      "sigma_this_round": 0.0,
+      "gradient_steps_total": 4955,
+      "global_weight_delta_l2": 1.103241740509435,
+      "accuracy": 0.8575230491398156,
+      "macro_f1": 0.7845786741790208,
+      "weighted_f1": 0.8541217150647751,
+      "per_class_f1": {
+        "DDoS": 0.9010922021844043,
+        "MITM": 0.5043988269794721,
+        "Malware": 0.8466378117888537,
+        "Normal": 0.9040444091990484,
+        "Reconnaissance": 0.7667201207433261
+      },
+      "cumulative_rdp_epsilon": 0.0,
+      "per_client": [
+        {
+          "client_id": 0,
+          "n_train": 13573,
+          "n_steps": 535,
+          "avg_loss": 0.24196310765414594
+        },
+        {
+          "client_id": 1,
+          "n_train": 12879,
+          "n_steps": 505,
+          "avg_loss": 0.3399346818723301
+        },
+        {
+          "client_id": 2,
+          "n_train": 16845,
+          "n_steps": 660,
+          "avg_loss": 0.3221398505297574
+        },
+        {
+          "client_id": 3,
+          "n_train": 22200,
+          "n_steps": 870,
+          "avg_loss": 0.3454446182511319
+        },
+        {
+          "client_id": 4,
+          "n_train": 3968,
+          "n_steps": 155,
+          "avg_loss": 0.19433581603150213
+        },
+        {
+          "client_id": 5,
+          "n_train": 12086,
+          "n_steps": 475,
+          "avg_loss": 0.1612704546828019
+        },
+        {
+          "client_id": 6,
+          "n_train": 11969,
+          "n_steps": 470,
+          "avg_loss": 0.12977174663163246
+        },
+        {
+          "client_id": 7,
+          "n_train": 1500,
+          "n_steps": 60,
+          "avg_loss": 0.21473472528159618
+        },
+        {
+          "client_id": 8,
+          "n_train": 14817,
+          "n_steps": 580,
+          "avg_loss": 0.2551268484828801
+        },
+        {
+          "client_id": 9,
+          "n_train": 16400,
+          "n_steps": 645,
+          "avg_loss": 0.33225009589232213
+        }
+      ]
+    },
+    {
+      "round": 43,
+      "epsilon_this_round": null,
+      "sigma_this_round": 0.0,
+      "gradient_steps_total": 4955,
+      "global_weight_delta_l2": 1.1119339493184357,
+      "accuracy": 0.8570161264772044,
+      "macro_f1": 0.7828402378573404,
+      "weighted_f1": 0.8533031618271391,
+      "per_class_f1": {
+        "DDoS": 0.900562851782364,
+        "MITM": 0.49851632047477745,
+        "Malware": 0.8461129332505983,
+        "Normal": 0.9060850512897122,
+        "Reconnaissance": 0.7629240324892499
+      },
+      "cumulative_rdp_epsilon": 0.0,
+      "per_client": [
+        {
+          "client_id": 0,
+          "n_train": 13573,
+          "n_steps": 535,
+          "avg_loss": 0.2405725971560612
+        },
+        {
+          "client_id": 1,
+          "n_train": 12879,
+          "n_steps": 505,
+          "avg_loss": 0.3328169502834282
+        },
+        {
+          "client_id": 2,
+          "n_train": 16845,
+          "n_steps": 660,
+          "avg_loss": 0.32136736604751964
+        },
+        {
+          "client_id": 3,
+          "n_train": 22200,
+          "n_steps": 870,
+          "avg_loss": 0.3444798078516434
+        },
+        {
+          "client_id": 4,
+          "n_train": 3968,
+          "n_steps": 155,
+          "avg_loss": 0.18994659550728338
+        },
+        {
+          "client_id": 5,
+          "n_train": 12086,
+          "n_steps": 475,
+          "avg_loss": 0.1623765416992338
+        },
+        {
+          "client_id": 6,
+          "n_train": 11969,
+          "n_steps": 470,
+          "avg_loss": 0.12875945601374544
+        },
+        {
+          "client_id": 7,
+          "n_train": 1500,
+          "n_steps": 60,
+          "avg_loss": 0.21461137483517329
+        },
+        {
+          "client_id": 8,
+          "n_train": 14817,
+          "n_steps": 580,
+          "avg_loss": 0.25827208215306546
+        },
+        {
+          "client_id": 9,
+          "n_train": 16400,
+          "n_steps": 645,
+          "avg_loss": 0.3321855258572009
+        }
+      ]
+    },
+    {
+      "round": 44,
+      "epsilon_this_round": null,
+      "sigma_this_round": 0.0,
+      "gradient_steps_total": 4955,
+      "global_weight_delta_l2": 1.1259820942142547,
+      "accuracy": 0.8570161264772044,
+      "macro_f1": 0.7869509761262559,
+      "weighted_f1": 0.8532679977813431,
+      "per_class_f1": {
+        "DDoS": 0.9007602635580334,
+        "MITM": 0.5212121212121212,
+        "Malware": 0.8468013468013468,
+        "Normal": 0.903784860557769,
+        "Reconnaissance": 0.7621962885020088
+      },
+      "cumulative_rdp_epsilon": 0.0,
+      "per_client": [
+        {
+          "client_id": 0,
+          "n_train": 13573,
+          "n_steps": 535,
+          "avg_loss": 0.2396552656785907
+        },
+        {
+          "client_id": 1,
+          "n_train": 12879,
+          "n_steps": 505,
+          "avg_loss": 0.33403410300759984
+        },
+        {
+          "client_id": 2,
+          "n_train": 16845,
+          "n_steps": 660,
+          "avg_loss": 0.32199176159320453
+        },
+        {
+          "client_id": 3,
+          "n_train": 22200,
+          "n_steps": 870,
+          "avg_loss": 0.3451407238498501
+        },
+        {
+          "client_id": 4,
+          "n_train": 3968,
+          "n_steps": 155,
+          "avg_loss": 0.1879772435753576
+        },
+        {
+          "client_id": 5,
+          "n_train": 12086,
+          "n_steps": 475,
+          "avg_loss": 0.16064807629898975
+        },
+        {
+          "client_id": 6,
+          "n_train": 11969,
+          "n_steps": 470,
+          "avg_loss": 0.12835895798783353
+        },
+        {
+          "client_id": 7,
+          "n_train": 1500,
+          "n_steps": 60,
+          "avg_loss": 0.21960280587275824
+        },
+        {
+          "client_id": 8,
+          "n_train": 14817,
+          "n_steps": 580,
+          "avg_loss": 0.2558807540171105
+        },
+        {
+          "client_id": 9,
+          "n_train": 16400,
+          "n_steps": 645,
+          "avg_loss": 0.3298762488272763
+        }
+      ]
+    },
+    {
+      "round": 45,
+      "epsilon_this_round": null,
+      "sigma_this_round": 0.0,
+      "gradient_steps_total": 4955,
+      "global_weight_delta_l2": 1.11592073781393,
+      "accuracy": 0.8575864144726421,
+      "macro_f1": 0.7860499401425354,
+      "weighted_f1": 0.8540817800784596,
+      "per_class_f1": {
+        "DDoS": 0.9021545357306575,
+        "MITM": 0.5121951219512195,
+        "Malware": 0.8457663072299806,
+        "Normal": 0.9045816733067729,
+        "Reconnaissance": 0.765552062494046
+      },
+      "cumulative_rdp_epsilon": 0.0,
+      "per_client": [
+        {
+          "client_id": 0,
+          "n_train": 13573,
+          "n_steps": 535,
+          "avg_loss": 0.24192653874927592
+        },
+        {
+          "client_id": 1,
+          "n_train": 12879,
+          "n_steps": 505,
+          "avg_loss": 0.33792319203367327
+        },
+        {
+          "client_id": 2,
+          "n_train": 16845,
+          "n_steps": 660,
+          "avg_loss": 0.3225491622406425
+        },
+        {
+          "client_id": 3,
+          "n_train": 22200,
+          "n_steps": 870,
+          "avg_loss": 0.3447173876495197
+        },
+        {
+          "client_id": 4,
+          "n_train": 3968,
+          "n_steps": 155,
+          "avg_loss": 0.18842730661553722
+        },
+        {
+          "client_id": 5,
+          "n_train": 12086,
+          "n_steps": 475,
+          "avg_loss": 0.1603338544698138
+        },
+        {
+          "client_id": 6,
+          "n_train": 11969,
+          "n_steps": 470,
+          "avg_loss": 0.1284525112823603
+        },
+        {
+          "client_id": 7,
+          "n_train": 1500,
+          "n_steps": 60,
+          "avg_loss": 0.21445655624071758
+        },
+        {
+          "client_id": 8,
+          "n_train": 14817,
+          "n_steps": 580,
+          "avg_loss": 0.2530967321118404
+        },
+        {
+          "client_id": 9,
+          "n_train": 16400,
+          "n_steps": 645,
+          "avg_loss": 0.3290546163339023
+        }
+      ]
+    },
+    {
+      "round": 46,
+      "epsilon_this_round": null,
+      "sigma_this_round": 0.0,
+      "gradient_steps_total": 4955,
+      "global_weight_delta_l2": 1.1062817938012957,
+      "accuracy": 0.8568260304787251,
+      "macro_f1": 0.78501062322566,
+      "weighted_f1": 0.853094092564948,
+      "per_class_f1": {
+        "DDoS": 0.9016418441518833,
+        "MITM": 0.5121951219512195,
+        "Malware": 0.8458606630030137,
+        "Normal": 0.9026128266033254,
+        "Reconnaissance": 0.7627426604188582
+      },
+      "cumulative_rdp_epsilon": 0.0,
+      "per_client": [
+        {
+          "client_id": 0,
+          "n_train": 13573,
+          "n_steps": 535,
+          "avg_loss": 0.23948981849668183
+        },
+        {
+          "client_id": 1,
+          "n_train": 12879,
+          "n_steps": 505,
+          "avg_loss": 0.3325803802745177
+        },
+        {
+          "client_id": 2,
+          "n_train": 16845,
+          "n_steps": 660,
+          "avg_loss": 0.319846805072192
+        },
+        {
+          "client_id": 3,
+          "n_train": 22200,
+          "n_steps": 870,
+          "avg_loss": 0.34435085763876466
+        },
+        {
+          "client_id": 4,
+          "n_train": 3968,
+          "n_steps": 155,
+          "avg_loss": 0.19335483115526939
+        },
+        {
+          "client_id": 5,
+          "n_train": 12086,
+          "n_steps": 475,
+          "avg_loss": 0.15900839440132442
+        },
+        {
+          "client_id": 6,
+          "n_train": 11969,
+          "n_steps": 470,
+          "avg_loss": 0.12812064211577812
+        },
+        {
+          "client_id": 7,
+          "n_train": 1500,
+          "n_steps": 60,
+          "avg_loss": 0.21663860057791073
+        },
+        {
+          "client_id": 8,
+          "n_train": 14817,
+          "n_steps": 580,
+          "avg_loss": 0.2534135041822647
+        },
+        {
+          "client_id": 9,
+          "n_train": 16400,
+          "n_steps": 645,
+          "avg_loss": 0.32894705550153125
+        }
+      ]
+    },
+    {
+      "round": 47,
+      "epsilon_this_round": null,
+      "sigma_this_round": 0.0,
+      "gradient_steps_total": 4955,
+      "global_weight_delta_l2": 1.104084917211849,
+      "accuracy": 0.8576497798054684,
+      "macro_f1": 0.7836728165488808,
+      "weighted_f1": 0.8543080373960066,
+      "per_class_f1": {
+        "DDoS": 0.9007300750354897,
+        "MITM": 0.49851632047477745,
+        "Malware": 0.8467270536789969,
+        "Normal": 0.9041587713174429,
+        "Reconnaissance": 0.7682318622376965
+      },
+      "cumulative_rdp_epsilon": 0.0,
+      "per_client": [
+        {
+          "client_id": 0,
+          "n_train": 13573,
+          "n_steps": 535,
+          "avg_loss": 0.23790363855659963
+        },
+        {
+          "client_id": 1,
+          "n_train": 12879,
+          "n_steps": 505,
+          "avg_loss": 0.3334708797459555
+        },
+        {
+          "client_id": 2,
+          "n_train": 16845,
+          "n_steps": 660,
+          "avg_loss": 0.31915857378732077
+        },
+        {
+          "client_id": 3,
+          "n_train": 22200,
+          "n_steps": 870,
+          "avg_loss": 0.3448183751483073
+        },
+        {
+          "client_id": 4,
+          "n_train": 3968,
+          "n_steps": 155,
+          "avg_loss": 0.18924939151733153
+        },
+        {
+          "client_id": 5,
+          "n_train": 12086,
+          "n_steps": 475,
+          "avg_loss": 0.15933953099344905
+        },
+        {
+          "client_id": 6,
+          "n_train": 11969,
+          "n_steps": 470,
+          "avg_loss": 0.12693817793847398
+        },
+        {
+          "client_id": 7,
+          "n_train": 1500,
+          "n_steps": 60,
+          "avg_loss": 0.21808447216947874
+        },
+        {
+          "client_id": 8,
+          "n_train": 14817,
+          "n_steps": 580,
+          "avg_loss": 0.2528495302488064
+        },
+        {
+          "client_id": 9,
+          "n_train": 16400,
+          "n_steps": 645,
+          "avg_loss": 0.330110672093177
+        }
+      ]
+    },
+    {
+      "round": 48,
+      "epsilon_this_round": null,
+      "sigma_this_round": 0.0,
+      "gradient_steps_total": 4955,
+      "global_weight_delta_l2": 1.1081864149485259,
+      "accuracy": 0.8596141051230871,
+      "macro_f1": 0.7893844233451566,
+      "weighted_f1": 0.8559306454208028,
+      "per_class_f1": {
+        "DDoS": 0.9025436714679742,
+        "MITM": 0.5212121212121212,
+        "Malware": 0.8490591100287802,
+        "Normal": 0.9093059936908517,
+        "Reconnaissance": 0.7648012203260559
+      },
+      "cumulative_rdp_epsilon": 0.0,
+      "per_client": [
+        {
+          "client_id": 0,
+          "n_train": 13573,
+          "n_steps": 535,
+          "avg_loss": 0.2384067740291357
+        },
+        {
+          "client_id": 1,
+          "n_train": 12879,
+          "n_steps": 505,
+          "avg_loss": 0.33324002830108795
+        },
+        {
+          "client_id": 2,
+          "n_train": 16845,
+          "n_steps": 660,
+          "avg_loss": 0.3204831294263854
+        },
+        {
+          "client_id": 3,
+          "n_train": 22200,
+          "n_steps": 870,
+          "avg_loss": 0.3433216938342171
+        },
+        {
+          "client_id": 4,
+          "n_train": 3968,
+          "n_steps": 155,
+          "avg_loss": 0.19581355543867235
+        },
+        {
+          "client_id": 5,
+          "n_train": 12086,
+          "n_steps": 475,
+          "avg_loss": 0.1592588115993299
+        },
+        {
+          "client_id": 6,
+          "n_train": 11969,
+          "n_steps": 470,
+          "avg_loss": 0.12725740458737028
+        },
+        {
+          "client_id": 7,
+          "n_train": 1500,
+          "n_steps": 60,
+          "avg_loss": 0.21731630973517896
+        },
+        {
+          "client_id": 8,
+          "n_train": 14817,
+          "n_steps": 580,
+          "avg_loss": 0.25258552876525914
+        },
+        {
+          "client_id": 9,
+          "n_train": 16400,
+          "n_steps": 645,
+          "avg_loss": 0.33002545817415846
+        }
+      ]
+    },
+    {
+      "round": 49,
+      "epsilon_this_round": null,
+      "sigma_this_round": 0.0,
+      "gradient_steps_total": 4955,
+      "global_weight_delta_l2": 1.1071748040641327,
+      "accuracy": 0.8575230491398156,
+      "macro_f1": 0.7863679338159548,
+      "weighted_f1": 0.8540670747558796,
+      "per_class_f1": {
+        "DDoS": 0.8996170126990526,
+        "MITM": 0.5121951219512195,
+        "Malware": 0.8463801711840229,
+        "Normal": 0.9072040302267003,
+        "Reconnaissance": 0.7664433330187789
+      },
+      "cumulative_rdp_epsilon": 0.0,
+      "per_client": [
+        {
+          "client_id": 0,
+          "n_train": 13573,
+          "n_steps": 535,
+          "avg_loss": 0.24081078775435966
+        },
+        {
+          "client_id": 1,
+          "n_train": 12879,
+          "n_steps": 505,
+          "avg_loss": 0.33241066377941925
+        },
+        {
+          "client_id": 2,
+          "n_train": 16845,
+          "n_steps": 660,
+          "avg_loss": 0.31956622085788033
+        },
+        {
+          "client_id": 3,
+          "n_train": 22200,
+          "n_steps": 870,
+          "avg_loss": 0.34494516859794483
+        },
+        {
+          "client_id": 4,
+          "n_train": 3968,
+          "n_steps": 155,
+          "avg_loss": 0.188540891389693
+        },
+        {
+          "client_id": 5,
+          "n_train": 12086,
+          "n_steps": 475,
+          "avg_loss": 0.15867613592430166
+        },
+        {
+          "client_id": 6,
+          "n_train": 11969,
+          "n_steps": 470,
+          "avg_loss": 0.1274024560889031
+        },
+        {
+          "client_id": 7,
+          "n_train": 1500,
+          "n_steps": 60,
+          "avg_loss": 0.2221219375729561
+        },
+        {
+          "client_id": 8,
+          "n_train": 14817,
+          "n_steps": 580,
+          "avg_loss": 0.2529477961361408
+        },
+        {
+          "client_id": 9,
+          "n_train": 16400,
+          "n_steps": 645,
+          "avg_loss": 0.3285706534635189
+        }
+      ]
+    },
+    {
+      "round": 50,
+      "epsilon_this_round": null,
+      "sigma_this_round": 0.0,
+      "gradient_steps_total": 4955,
+      "global_weight_delta_l2": 1.1013120913986558,
+      "accuracy": 0.8571111744764439,
+      "macro_f1": 0.7832853932827188,
+      "weighted_f1": 0.8537498472664342,
+      "per_class_f1": {
+        "DDoS": 0.8996655518394648,
+        "MITM": 0.4985507246376812,
+        "Malware": 0.8465012295998211,
+        "Normal": 0.9045346062052506,
+        "Reconnaissance": 0.7671748541313759
+      },
+      "cumulative_rdp_epsilon": 0.0,
+      "per_client": [
+        {
+          "client_id": 0,
+          "n_train": 13573,
+          "n_steps": 535,
+          "avg_loss": 0.2408168220492167
+        },
+        {
+          "client_id": 1,
+          "n_train": 12879,
+          "n_steps": 505,
+          "avg_loss": 0.3317154463564995
+        },
+        {
+          "client_id": 2,
+          "n_train": 16845,
+          "n_steps": 660,
+          "avg_loss": 0.319809477121541
+        },
+        {
+          "client_id": 3,
+          "n_train": 22200,
+          "n_steps": 870,
+          "avg_loss": 0.3428517870519353
+        },
+        {
+          "client_id": 4,
+          "n_train": 3968,
+          "n_steps": 155,
+          "avg_loss": 0.18714061259262024
+        },
+        {
+          "client_id": 5,
+          "n_train": 12086,
+          "n_steps": 475,
+          "avg_loss": 0.1605647133369195
+        },
+        {
+          "client_id": 6,
+          "n_train": 11969,
+          "n_steps": 470,
+          "avg_loss": 0.12805910574945997
+        },
+        {
+          "client_id": 7,
+          "n_train": 1500,
+          "n_steps": 60,
+          "avg_loss": 0.21804752772053082
+        },
+        {
+          "client_id": 8,
+          "n_train": 14817,
+          "n_steps": 580,
+          "avg_loss": 0.2526875659309584
+        },
+        {
+          "client_id": 9,
+          "n_train": 16400,
+          "n_steps": 645,
+          "avg_loss": 0.32666754570118217
+        }
+      ]
+    }
+  ],
+  "final": {
+    "round": 50,
+    "epsilon_this_round": null,
+    "sigma_this_round": 0.0,
+    "gradient_steps_total": 4955,
+    "global_weight_delta_l2": 1.1013120913986558,
+    "accuracy": 0.8571111744764439,
+    "macro_f1": 0.7832853932827188,
+    "weighted_f1": 0.8537498472664342,
+    "per_class_f1": {
+      "DDoS": 0.8996655518394648,
+      "MITM": 0.4985507246376812,
+      "Malware": 0.8465012295998211,
+      "Normal": 0.9045346062052506,
+      "Reconnaissance": 0.7671748541313759
+    },
+    "cumulative_rdp_epsilon": 0.0,
+    "per_client": [
+      {
+        "client_id": 0,
+        "n_train": 13573,
+        "n_steps": 535,
+        "avg_loss": 0.2408168220492167
+      },
+      {
+        "client_id": 1,
+        "n_train": 12879,
+        "n_steps": 505,
+        "avg_loss": 0.3317154463564995
+      },
+      {
+        "client_id": 2,
+        "n_train": 16845,
+        "n_steps": 660,
+        "avg_loss": 0.319809477121541
+      },
+      {
+        "client_id": 3,
+        "n_train": 22200,
+        "n_steps": 870,
+        "avg_loss": 0.3428517870519353
+      },
+      {
+        "client_id": 4,
+        "n_train": 3968,
+        "n_steps": 155,
+        "avg_loss": 0.18714061259262024
+      },
+      {
+        "client_id": 5,
+        "n_train": 12086,
+        "n_steps": 475,
+        "avg_loss": 0.1605647133369195
+      },
+      {
+        "client_id": 6,
+        "n_train": 11969,
+        "n_steps": 470,
+        "avg_loss": 0.12805910574945997
+      },
+      {
+        "client_id": 7,
+        "n_train": 1500,
+        "n_steps": 60,
+        "avg_loss": 0.21804752772053082
+      },
+      {
+        "client_id": 8,
+        "n_train": 14817,
+        "n_steps": 580,
+        "avg_loss": 0.2526875659309584
+      },
+      {
+        "client_id": 9,
+        "n_train": 16400,
+        "n_steps": 645,
+        "avg_loss": 0.32666754570118217
+      }
+    ]
+  },
+  "first_round_first_client_grad_records": [],
+  "multi_round_first_client_grad_records": {
+    "1": [
+      {
+        "step": 0,
+        "pre_clip_norm": 0.6874350337856064,
+        "post_clip_norm": 0.6874350337856064,
+        "post_noise_norm": 0.6874350337856064,
+        "clip_coef": 1.0,
+        "sigma": 0.0,
+        "loss": 1.669886827468872
+      },
+      {
+        "step": 1,
+        "pre_clip_norm": 0.6827161866571393,
+        "post_clip_norm": 0.6827161866571393,
+        "post_noise_norm": 0.6827161866571393,
+        "clip_coef": 1.0,
+        "sigma": 0.0,
+        "loss": 1.635190725326538
+      },
+      {
+        "step": 2,
+        "pre_clip_norm": 0.6926344039675048,
+        "post_clip_norm": 0.6926344039675048,
+        "post_noise_norm": 0.6926344039675048,
+        "clip_coef": 1.0,
+        "sigma": 0.0,
+        "loss": 1.6082594394683838
+      },
+      {
+        "step": 3,
+        "pre_clip_norm": 0.6960895511016375,
+        "post_clip_norm": 0.6960895511016375,
+        "post_noise_norm": 0.6960895511016375,
+        "clip_coef": 1.0,
+        "sigma": 0.0,
+        "loss": 1.585343837738037
+      },
+      {
+        "step": 4,
+        "pre_clip_norm": 0.7048697204529963,
+        "post_clip_norm": 0.7048697204529963,
+        "post_noise_norm": 0.7048697204529963,
+        "clip_coef": 1.0,
+        "sigma": 0.0,
+        "loss": 1.5455894470214844
+      }
+    ],
+    "10": [
+      {
+        "step": 0,
+        "pre_clip_norm": 0.9222329401100755,
+        "post_clip_norm": 0.9222329401100755,
+        "post_noise_norm": 0.9222329401100755,
+        "clip_coef": 1.0,
+        "sigma": 0.0,
+        "loss": 0.3409000039100647
+      },
+      {
+        "step": 1,
+        "pre_clip_norm": 0.9938899215621659,
+        "post_clip_norm": 0.9938899215621659,
+        "post_noise_norm": 0.9938899215621659,
+        "clip_coef": 1.0,
+        "sigma": 0.0,
+        "loss": 0.3121543526649475
+      },
+      {
+        "step": 2,
+        "pre_clip_norm": 2.6342814950079863,
+        "post_clip_norm": 2.6342814950079863,
+        "post_noise_norm": 2.6342814950079863,
+        "clip_coef": 1.0,
+        "sigma": 0.0,
+        "loss": 0.32569456100463867
+      },
+      {
+        "step": 3,
+        "pre_clip_norm": 1.7037613414511308,
+        "post_clip_norm": 1.7037613414511308,
+        "post_noise_norm": 1.7037613414511308,
+        "clip_coef": 1.0,
+        "sigma": 0.0,
+        "loss": 0.4039642810821533
+      },
+      {
+        "step": 4,
+        "pre_clip_norm": 1.0584434188531575,
+        "post_clip_norm": 1.0584434188531575,
+        "post_noise_norm": 1.0584434188531575,
+        "clip_coef": 1.0,
+        "sigma": 0.0,
+        "loss": 0.32463622093200684
+      }
+    ],
+    "25": [
+      {
+        "step": 0,
+        "pre_clip_norm": 1.248666622517807,
+        "post_clip_norm": 1.248666622517807,
+        "post_noise_norm": 1.248666622517807,
+        "clip_coef": 1.0,
+        "sigma": 0.0,
+        "loss": 0.278264582157135
+      },
+      {
+        "step": 1,
+        "pre_clip_norm": 0.9368480211608246,
+        "post_clip_norm": 0.9368480211608246,
+        "post_noise_norm": 0.9368480211608246,
+        "clip_coef": 1.0,
+        "sigma": 0.0,
+        "loss": 0.2763001024723053
+      },
+      {
+        "step": 2,
+        "pre_clip_norm": 1.211047598634487,
+        "post_clip_norm": 1.211047598634487,
+        "post_noise_norm": 1.211047598634487,
+        "clip_coef": 1.0,
+        "sigma": 0.0,
+        "loss": 0.24770674109458923
+      },
+      {
+        "step": 3,
+        "pre_clip_norm": 1.0301931687949426,
+        "post_clip_norm": 1.0301931687949426,
+        "post_noise_norm": 1.0301931687949426,
+        "clip_coef": 1.0,
+        "sigma": 0.0,
+        "loss": 0.24665948748588562
+      },
+      {
+        "step": 4,
+        "pre_clip_norm": 0.7455169620627615,
+        "post_clip_norm": 0.7455169620627615,
+        "post_noise_norm": 0.7455169620627615,
+        "clip_coef": 1.0,
+        "sigma": 0.0,
+        "loss": 0.24655623733997345
+      }
+    ],
+    "40": [
+      {
+        "step": 0,
+        "pre_clip_norm": 1.139896681516508,
+        "post_clip_norm": 1.139896681516508,
+        "post_noise_norm": 1.139896681516508,
+        "clip_coef": 1.0,
+        "sigma": 0.0,
+        "loss": 0.32919734716415405
+      },
+      {
+        "step": 1,
+        "pre_clip_norm": 1.2918679011315806,
+        "post_clip_norm": 1.2918679011315806,
+        "post_noise_norm": 1.2918679011315806,
+        "clip_coef": 1.0,
+        "sigma": 0.0,
+        "loss": 0.22803296148777008
+      },
+      {
+        "step": 2,
+        "pre_clip_norm": 1.6812845455756051,
+        "post_clip_norm": 1.6812845455756051,
+        "post_noise_norm": 1.6812845455756051,
+        "clip_coef": 1.0,
+        "sigma": 0.0,
+        "loss": 0.26952558755874634
+      },
+      {
+        "step": 3,
+        "pre_clip_norm": 1.0707518407753787,
+        "post_clip_norm": 1.0707518407753787,
+        "post_noise_norm": 1.0707518407753787,
+        "clip_coef": 1.0,
+        "sigma": 0.0,
+        "loss": 0.21830271184444427
+      },
+      {
+        "step": 4,
+        "pre_clip_norm": 1.3543330918079477,
+        "post_clip_norm": 1.3543330918079477,
+        "post_noise_norm": 1.3543330918079477,
+        "clip_coef": 1.0,
+        "sigma": 0.0,
+        "loss": 0.20423471927642822
+      }
+    ],
+    "50": [
+      {
+        "step": 0,
+        "pre_clip_norm": 1.2784170159419108,
+        "post_clip_norm": 1.2784170159419108,
+        "post_noise_norm": 1.2784170159419108,
+        "clip_coef": 1.0,
+        "sigma": 0.0,
+        "loss": 0.23620179295539856
+      },
+      {
+        "step": 1,
+        "pre_clip_norm": 1.2902268657569715,
+        "post_clip_norm": 1.2902268657569715,
+        "post_noise_norm": 1.2902268657569715,
+        "clip_coef": 1.0,
+        "sigma": 0.0,
+        "loss": 0.26757368445396423
+      },
+      {
+        "step": 2,
+        "pre_clip_norm": 1.1063059245916542,
+        "post_clip_norm": 1.1063059245916542,
+        "post_noise_norm": 1.1063059245916542,
+        "clip_coef": 1.0,
+        "sigma": 0.0,
+        "loss": 0.2722708284854889
+      },
+      {
+        "step": 3,
+        "pre_clip_norm": 1.0688361144460872,
+        "post_clip_norm": 1.0688361144460872,
+        "post_noise_norm": 1.0688361144460872,
+        "clip_coef": 1.0,
+        "sigma": 0.0,
+        "loss": 0.23830796778202057
+      },
+      {
+        "step": 4,
+        "pre_clip_norm": 0.8788498058302544,
+        "post_clip_norm": 0.8788498058302544,
+        "post_noise_norm": 0.8788498058302544,
+        "clip_coef": 1.0,
+        "sigma": 0.0,
+        "loss": 0.2075130194425583
+      }
+    ]
+  },
+  "_partition_meta": {
+    "alpha": 0.5,
+    "seed": 42,
+    "n_clients": 10,
+    "n_classes": 5,
+    "pool_size": 126237,
+    "class_counts_in_pool": {
+      "0": 39502,
+      "1": 970,
+      "2": 41419,
+      "3": 19441,
+      "4": 24905
+    },
+    "proportions_by_class": {
+      "0": [
+        0.08619670418266905,
+        0.016066588098459143,
+        0.21985589379087223,
+        0.20716767056679572,
+        0.036141961122812975,
+        0.0016680445213638746,
+        0.13469573808655638,
+        0.020694009474414188,
+        0.26420368161742214,
+        0.013309708538634528
+      ],
+      "1": [
+        0.0825272997549227,
+        0.2582388884927103,
+        0.10885875107443611,
+        0.12025140368976597,
+        0.049027630783662,
+        0.035144994935810046,
+        0.037062634066514825,
+        0.010766153734086443,
+        0.10267569626023214,
+        0.19544654720785928
+      ],
+      "2": [
+        0.21182155692625157,
+        0.05970808423990926,
+        0.047906742378801076,
+        0.09903535383597671,
+        0.028073383969629773,
+        0.25216005453716756,
+        0.013027432142215278,
+        0.002000462372689436,
+        0.06151314388224733,
+        0.22475378571511215
+      ],
+      "3": [
+        0.032523689274955435,
+        0.21963595146388204,
+        0.035394272046379884,
+        0.22875472625902046,
+        0.06834058149408026,
+        0.02249822054601315,
+        0.30860917989133074,
+        0.02087898604211993,
+        0.04126289765639629,
+        0.02210149532582172
+      ],
+      "4": [
+        0.027473136237110587,
+        0.21086413759299147,
+        0.21607732206234706,
+        0.21489571403950397,
+        2.9385772739155972e-05,
+        0.044362979659567536,
+        0.002873282557945687,
+        0.007397180522794497,
+        0.03738811705889379,
+        0.23863874449610625
+      ]
+    },
+    "per_client_sizes": [
+      13573,
+      12879,
+      16845,
+      22200,
+      3968,
+      12086,
+      11969,
+      1500,
+      14817,
+      16400
+    ]
+  },
+  "_wallclock": {
+    "run_seconds": 43782.02757759999,
+    "run_hms": "12:09:42"
+  }
+}

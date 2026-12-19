@@ -1,0 +1,44 @@
+\begin{table*}
+  \caption{Constant register, part 2 of 2: constants \textbf{inherited} from an
+  earlier version of this pipeline and never questioned, and constants
+  \textbf{external} to it, fixed by the dataset or by convention. These rows are
+  not retroactively justified; they are recorded as unexamined. Risk is the
+  plausibility that the value is materially wrong times the fraction of the paper
+  that changes if it is, each on a one-to-five scale and assigned by judgement.
+  Two of these constants have already proved consequential --- the clipping norm,
+  carried at $1.0$ through four rebuilds, and the seed count.}
+  \label{tab:register2}
+  \scriptsize
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular}{>{\raggedright\arraybackslash}p{0.150\textwidth}%
+                  >{\raggedright\arraybackslash}p{0.170\textwidth}c%
+                  >{\raggedright\arraybackslash}p{0.515\textwidth}}
+    \toprule
+    Constant & Value & Risk & Basis, or what changes if it is wrong \\
+    \midrule
+\multicolumn{4}{l}{\itshape INHERITED} \\
+\texttt{Adam beta1, beta2, eps} & 0.9, 0.999, $10^{-8}$ (PyTorch defaults) & 12 & Never examined. RISK: this is the most under-examined axis in the study. Under DP the second-moment estimate is computed from NOISED gradients, and beta2 is exactly the knob controlling how much noise [\dots] \\
+\texttt{Client count N} & 10 & 6 & Never varied. RISK: the client-level DP negative result is explicitly N-dependent (needs N $>$$\sim$ z\textasciicircum{}2 d), and the 'federation costs $\sim$0' result is conditional on N=10 with these [\dots] \\
+\texttt{Clipping stabiliser} & $10^{-6}$ in $C$/(||g||+$10^{-6}$) & 1 & Standard guard against division by zero. RISK: negligible at the norms observed (median 0.077, so the term shifts the factor by $\sim10^{-5}$ relative). \\
+\texttt{Dirichlet concentration alpha} & 0.5 & 9 & Never varied. RISK: the federation-cost-approximately-zero finding is the most alpha-sensitive claim in the paper; a more extreme alpha would plausibly reintroduce a federation cost. Already listed as a [\dots] \\
+\texttt{Divergence detector} & non-finite global update L2 & 5 & RISK: realised. It does not catch functional destruction with finite norms; that is why the dead-class count was added. Kept as a necessary-but-insufficient check. \\
+\texttt{Feature set} & 42 features, StandardScaler & 15 & Carried from the retired pipeline; never re-derived. RISK: the 3.18\% feature-vector collision rate comes from coarse standardisation of flow features and puts an irreducible floor under the error rate [\dots] \\
+\texttt{Model architecture} & 42-256-128-64-5 MLP (52,485 params) & 12 & Never swept. RISK: the largest single term in the attribution ladder is 'model class' (-0.069 accuracy, RF vs this MLP). Part of that gap may be this particular MLP rather than the model class, which [\dots] \\
+\texttt{Parameter initialisation} & PyTorch Linear default (Kaiming uniform) & 1 & Never examined. RISK: low. Seeds vary the draw, so across-seed variance already samples this; the scheme itself is standard. \\
+\texttt{Persistence lift thresholds} & 1.5x (elevated), 1.2x (clipping-specific) & 3 & Chosen by judgement, not derived. RISK: they gate a verdict, so the reported lift values matter more than the pass/fail flag; item D reports the raw lifts alongside any verdict. \\
+\texttt{Poisson sampling rate q} & 0.05 & 16 & Held FIXED by design so that expected batch size and the DP accounting stay comparable across budgets -- but never swept. RISK: q sets both the expected batch size (q|D\_c| = 75--1110 here) and the [\dots] \\
+\texttt{Privacy parameter delta} & $10^{-5}$ & 8 & Conventional, but never checked against the dataset size. 1/n = $7.92{\times}10^{-6}$ for n=126,237, so $\delta{=}10^{-5}$ EXCEEDS 1/n, whereas the usual guidance is delta $<$$<$ 1/n. Checked analytically [\dots] \\
+\texttt{Seed count} & 3 (rising to 10 in item B) & 25 & Carried unexamined. RISK: realised, not hypothetical -- only 2 of 21 paper claims survive Holm correction at 3 seeds, and the exact two-sided Wilcoxon cannot reach p$<$0.05 below n=6. \\
+\texttt{Seed values} & 42, 123, 456 (+7 more in item B) & 1 & Arbitrary but harmless: seeds are exchangeable, and the paired design uses them only as matched blocks. \\
+\texttt{Train/test split} & 80/20, stratified, random\_state=42 & 4 & Carried from the retired pipeline. RISK: moderate but bounded. The split is stratified and the test set is never used for training; P3 confirmed selection was not optimistic. The 3.18\% train/test [\dots] \\
+\texttt{Weight decay} & $10^{-4}$ & 4 & Never swept. RISK: weight decay and per-example clipping both shrink the update, so they interact; the measured clipping bias is conditional on this value. \\
+\texttt{vmap chunk size} & 1024 (RunConfig) / 256 (default) & 1 & Unused on the ghost path, which is what all runs use. Verified not to change results (chunk 256 vs 64 bitwise identical). \\
+\addlinespace
+\multicolumn{4}{l}{\itshape EXTERNAL} \\
+\texttt{Class count and prevalences} & 5 classes; DDoS 31.3\%, Malware 32.8\%, Recon 19.7\%, Normal 15.4\%, MITM 0.77\% & --- & Fixed by the dataset (Ferrag et al., IEEE Access 2022). \\
+\texttt{Significance level} & alpha = 0.05 & --- & Convention. \\
+\texttt{Target venue page budget} & ACM sigconf, 8-20 pp one-column equivalent & --- & Venue requirement. \\
+\texttt{Test set size} & 31,563 rows & --- & Consequence of the 80/20 split over the 157,800-row curated subset. \\
+    \bottomrule
+  \end{tabular}
+\end{table*}

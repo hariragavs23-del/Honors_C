@@ -1,0 +1,42 @@
+2026-04-19 19:57:06,580 - reinforcement.train_rl - INFO - ============================================================
+2026-04-19 19:57:06,581 - reinforcement.train_rl - INFO - Starting RL Agent Training
+2026-04-19 19:57:06,581 - reinforcement.train_rl - INFO - ============================================================
+2026-04-19 19:57:06,581 - reinforcement.train_rl - INFO - Configuration:
+2026-04-19 19:57:06,581 - reinforcement.train_rl - INFO -   Episodes: 100
+2026-04-19 19:57:06,581 - reinforcement.train_rl - INFO -   Max rounds per episode: 50
+2026-04-19 19:57:06,582 - reinforcement.train_rl - INFO -   Learning rate: 0.003
+2026-04-19 19:57:06,582 - reinforcement.train_rl - INFO -   Gamma: 0.95
+2026-04-19 19:57:06,582 - reinforcement.train_rl - INFO -   Batch size: 32
+2026-04-19 19:57:06,582 - reinforcement.train_rl - INFO -   Save directory: results\models\phase2_convergence_check
+2026-04-19 19:57:06,582 - reinforcement.train_rl - INFO -   Log directory: D:\Honors\project\logs\rl_training
+2026-04-19 19:57:08,804 - reinforcement.train_rl - INFO - Environment and agent initialized
+2026-04-19 19:57:08,805 - reinforcement.train_rl - INFO - Agent backend: pytorch
+2026-04-19 19:57:08,854 - reinforcement.train_rl - INFO - New best model saved (avg reward: 77.29)
+2026-04-19 19:57:08,929 - reinforcement.train_rl - INFO - New best model saved (avg reward: 79.27)
+2026-04-19 19:57:08,967 - reinforcement.train_rl - INFO - New best model saved (avg reward: 80.36)
+2026-04-19 19:57:09,006 - reinforcement.train_rl - INFO - New best model saved (avg reward: 81.36)
+2026-04-19 19:57:09,483 - reinforcement.train_rl - INFO - New best model saved (avg reward: 84.50)
+2026-04-19 19:57:09,552 - reinforcement.train_rl - INFO - Checkpoint saved: results\models\phase2_convergence_check\checkpoint_episode_20.pth
+2026-04-19 19:57:09,941 - reinforcement.train_rl - INFO - New best model saved (avg reward: 86.84)
+2026-04-19 19:57:09,980 - reinforcement.train_rl - INFO - New best model saved (avg reward: 87.32)
+2026-04-19 19:57:10,349 - reinforcement.train_rl - INFO - Checkpoint saved: results\models\phase2_convergence_check\checkpoint_episode_40.pth
+2026-04-19 19:57:10,553 - reinforcement.train_rl - INFO - New best model saved (avg reward: 89.30)
+2026-04-19 19:57:10,784 - reinforcement.train_rl - INFO - New best model saved (avg reward: 90.60)
+2026-04-19 19:57:10,857 - reinforcement.train_rl - INFO - New best model saved (avg reward: 91.63)
+2026-04-19 19:57:11,090 - reinforcement.train_rl - INFO - Checkpoint saved: results\models\phase2_convergence_check\checkpoint_episode_60.pth
+2026-04-19 19:57:11,795 - reinforcement.train_rl - INFO - Checkpoint saved: results\models\phase2_convergence_check\checkpoint_episode_80.pth
+2026-04-19 19:57:11,835 - reinforcement.train_rl - INFO - New best model saved (avg reward: 92.57)
+2026-04-19 19:57:11,878 - reinforcement.train_rl - INFO - New best model saved (avg reward: 93.56)
+2026-04-19 19:57:11,920 - reinforcement.train_rl - INFO - New best model saved (avg reward: 95.61)
+2026-04-19 19:57:12,482 - reinforcement.train_rl - INFO - Checkpoint saved: results\models\phase2_convergence_check\checkpoint_episode_100.pth
+2026-04-19 19:57:12,485 - reinforcement.train_rl - INFO - Final model saved: results\models\phase2_convergence_check\final_model.pth
+2026-04-19 19:57:12,487 - reinforcement.train_rl - INFO - Training history saved: results\models\phase2_convergence_check\training_history.json
+2026-04-19 19:57:12,487 - reinforcement.train_rl - INFO - Generating training curves...
+2026-04-19 19:57:16,785 - reinforcement.train_rl - INFO - Training curves saved: D:\Honors\project\results\figures\training_curves_20260419_195713.png
+2026-04-19 19:57:19,321 - reinforcement.train_rl - INFO - Training curves saved (PDF): D:\Honors\project\results\figures\training_curves_20260419_195713.pdf
+2026-04-19 19:57:19,321 - reinforcement.train_rl - INFO - ============================================================
+2026-04-19 19:57:19,323 - reinforcement.train_rl - INFO - Training completed successfully!
+2026-04-19 19:57:19,324 - reinforcement.train_rl - INFO - Best average reward: 95.61
+2026-04-19 19:57:19,325 - reinforcement.train_rl - INFO - Final epsilon: 0.448
+2026-04-19 19:57:19,325 - reinforcement.train_rl - INFO - Total training steps: 1171
+2026-04-19 19:57:19,326 - reinforcement.train_rl - INFO - ============================================================

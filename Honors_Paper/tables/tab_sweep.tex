@@ -1,0 +1,28 @@
+\begin{table}
+  \caption{Macro-F1 against the clipping norm $C$ at four privacy levels.
+  Edge-IIoTset, Adam $lr{=}10^{-2}$ ($\beta_2{=}0.999$), 1{,}000 gradient
+  steps, 12 seeds, 85\%-data regime, scored on the held-out test set. Sample
+  standard deviations are $0.005$--$0.035$ and are given in the artifact.
+  $\dagger$ conventional value; $\ddagger$ value declared for the private runs,
+  chosen inside a statistically unresolved range and not as an optimum. No
+  privacy level yields an arg max separable from both its neighbours
+  (Section~\ref{sec:sweep}).}
+  \label{tab:sweep}
+  \small
+  \setlength{\tabcolsep}{4.2pt}
+  \begin{tabular}{lcccc}
+    \toprule
+    $C$ & NoDP & $\epsilon_t{=}1.0$ & $\epsilon_t{=}0.5$ & $\epsilon_t{=}0.1$ \\
+    \midrule
+0.5  & 0.6726 & 0.6544 & 0.6413 & 0.5358 \\
+1 $\dagger$ & 0.7084 & 0.6700 & 0.6501 & 0.5429 \\
+2  & 0.7112 & 0.6786 & 0.6544 & 0.5506 \\
+4  & 0.7160 & 0.6841 & 0.6608 & 0.5607 \\
+8 $\ddagger$ & 0.7346 & 0.6877 & 0.6627 & 0.5643 \\
+16  & 0.7464 & 0.6807 & 0.6539 & 0.5611 \\
+32  & 0.7514 & 0.6442 & 0.6297 & 0.5456 \\
+64  & 0.7640 & 0.6187 & 0.6062 & 0.5201 \\
+128  & 0.7593 & 0.6013 & 0.5870 & 0.4732 \\
+    \bottomrule
+  \end{tabular}
+\end{table}

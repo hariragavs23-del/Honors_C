@@ -1,0 +1,24 @@
+\begin{table}[t]
+\caption{Centralized ceiling, learning-rate grid closed to an interior optimum
+(3 seeds, batch 256, dropout disabled to match the federated setting). The
+centralized optimum ($3\times10^{-4}$) is $33\times$ smaller than the federated
+optimum ($10^{-2}$), and the federated optimum is markedly worse centrally.}
+\label{tab:centralized}
+\small
+\setlength{\tabcolsep}{3.8pt}
+\begin{tabular}{lccc}
+\toprule
+Configuration & Steps & Accuracy & Macro-F1 \\
+\midrule
+Adam $3\!\times\!10^{-2}$ & 39{,}520 & 0.5015 & 0.2795 \\
+Adam $10^{-2}$ (federated optimum) & 39{,}520 & 0.8255 & 0.7576 \\
+Adam $10^{-3}$ & 39{,}520 & 0.8599 & 0.7868 \\
+Adam $3\!\times\!10^{-4}$ & 39{,}520 & 0.8615 & 0.7874 \\
+Adam $3\!\times\!10^{-4}$ & 79{,}040 & 0.8637 & 0.7891 \\
+Adam $10^{-4}$ & 158{,}080 & 0.8647 & 0.7908 \\
+\textbf{Adam $3\!\times\!10^{-4}$} & \textbf{158{,}080} & \textbf{0.8655} & \textbf{0.7902} \\
+\midrule
+RandomForest, 100 trees & --- & 0.9347 & 0.8558 \\
+\bottomrule
+\end{tabular}
+\end{table}

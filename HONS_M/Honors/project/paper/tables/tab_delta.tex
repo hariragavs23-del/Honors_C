@@ -1,0 +1,29 @@
+\begin{table}
+  \caption{Cumulative $\epsilon$ at four values of $\delta$ for every training
+  budget used here, recomputed exactly from each run's composed R\'enyi vector.
+  Bold is the primary reported value. The noise multiplier $z$ was calibrated at
+  $\delta{=}10^{-5}$ and is not recalibrated, so the $\epsilon_t$ column is
+  nominal at that $\delta$.}
+  \label{tab:delta}
+  \small
+  \setlength{\tabcolsep}{3.2pt}
+  \begin{tabular}{lrrrrrr}
+    \toprule
+    Budget & $\epsilon_t$ & $z$ & $\delta{=}10^{-5}$ & $\delta{=}1/n$
+      & $\delta{=}10^{-6}$ & $\delta{=}10^{-7}$ \\
+    \midrule
+20$\times$50 & 0.1 & 8.030 & 0.791 & 0.802 & \textbf{0.897} & 0.992 \\
+20$\times$50 & 0.5 & 2.241 & 3.483 & 3.521 & \textbf{3.866} & 4.235 \\
+20$\times$50 & 1 & 1.520 & 5.966 & 6.033 & \textbf{6.550} & 7.126 \\
+100$\times$50 & 0.1 & 17.186 & 0.821 & 0.833 & \textbf{0.930} & 1.028 \\
+100$\times$50 & 0.5 & 4.079 & 4.112 & 4.159 & \textbf{4.573} & 4.959 \\
+100$\times$50 & 1 & 2.320 & 8.298 & 8.375 & \textbf{9.065} & 9.833 \\
+20$\times$250 & 0.1 & 8.030 & 1.898 & 1.921 & \textbf{2.124} & 2.330 \\
+20$\times$250 & 0.5 & 2.241 & 8.718 & 8.796 & \textbf{9.486} & 10.253 \\
+20$\times$250 & 1 & 1.520 & 15.255 & 15.372 & \textbf{16.407} & 17.558 \\
+100$\times$100 & 0.1 & 17.186 & 1.197 & 1.213 & \textbf{1.348} & 1.485 \\
+100$\times$100 & 0.5 & 4.079 & 6.158 & 6.217 & \textbf{6.734} & 7.310 \\
+100$\times$100 & 1 & 2.320 & 12.535 & 12.651 & \textbf{13.686} & 14.837 \\
+    \bottomrule
+  \end{tabular}
+\end{table}

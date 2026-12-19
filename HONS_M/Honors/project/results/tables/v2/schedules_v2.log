@@ -1,0 +1,151 @@
+
+==============================================================================
+ORACLE ADAPTIVE SCHEDULES at budget 2.0
+==============================================================================
+C:\Users\raven\AppData\Local\Programs\Python\Python311\Lib\site-packages\sklearn\base.py:525: InconsistentVersionWarning: Trying to unpickle estimator LabelEncoder from version 1.8.0 when using version 1.9.0. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:
+https://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations
+  warnings.warn(
+
+schedule                 cost   fits  composition
+const-0.1               0.791    YES  50x0.1
+front-15x0.5            1.965    YES  35x0.1, 15x0.5
+back-15x0.5             1.965    YES  35x0.1, 15x0.5
+spread-15x0.5           1.965    YES  35x0.1, 15x0.5
+front-5x1.0             2.000    YES  45x0.1, 5x1
+decay-0.5to0.1          1.860    YES  32x0.1, 8x0.3, 10x0.5
+
+running 6 affordable schedules x 5 seeds
+2026-08-31 11:20:50,170 run: Sched-const-0.1 seed=42 rounds=50 q=0.0500 steps/round=20 local_epochs=1.00 opt=sgd lr=0.5 C=1.00 delta=1e-05 dp=True backend=ghost
+2026-08-31 11:21:41,256 [Sched-const-0.1 seed=42] r25/50 eps_t=0.1 z=8.0300 acc=0.6656 mF1=0.5448 cumEps=0.545 clip%=0.45 n/s=64.56 dL2=13.3400 loss=106.0706
+2026-08-31 11:22:21,801 [Sched-const-0.1 seed=42] r50/50 eps_t=0.1 z=8.0300 acc=0.6748 mF1=0.5111 cumEps=0.791 clip%=0.44 n/s=69.02 dL2=13.3461 loss=83.5698
+2026-08-31 11:22:21,834 [done] const-0.1 seed=42 acc=0.6748 mF1=0.5111 cumEps=0.791
+2026-08-31 11:22:21,836 run: Sched-const-0.1 seed=123 rounds=50 q=0.0500 steps/round=20 local_epochs=1.00 opt=sgd lr=0.5 C=1.00 delta=1e-05 dp=True backend=ghost
+2026-08-31 11:23:07,993 [Sched-const-0.1 seed=123] r25/50 eps_t=0.1 z=8.0300 acc=0.6489 mF1=0.5474 cumEps=0.545 clip%=0.45 n/s=64.80 dL2=13.4133 loss=102.9399
+2026-08-31 11:23:53,180 [Sched-const-0.1 seed=123] r50/50 eps_t=0.1 z=8.0300 acc=0.6725 mF1=0.5673 cumEps=0.791 clip%=0.44 n/s=63.88 dL2=13.3558 loss=100.1139
+2026-08-31 11:23:53,211 [done] const-0.1 seed=123 acc=0.6725 mF1=0.5673 cumEps=0.791
+2026-08-31 11:23:53,215 run: Sched-const-0.1 seed=456 rounds=50 q=0.0500 steps/round=20 local_epochs=1.00 opt=sgd lr=0.5 C=1.00 delta=1e-05 dp=True backend=ghost
+2026-08-31 11:24:33,957 [Sched-const-0.1 seed=456] r25/50 eps_t=0.1 z=8.0300 acc=0.6493 mF1=0.4980 cumEps=0.545 clip%=0.46 n/s=64.12 dL2=13.4148 loss=85.4054
+2026-08-31 11:25:25,858 [Sched-const-0.1 seed=456] r50/50 eps_t=0.1 z=8.0300 acc=0.6465 mF1=0.5035 cumEps=0.791 clip%=0.43 n/s=67.26 dL2=13.3823 loss=107.2571
+2026-08-31 11:25:25,882 [done] const-0.1 seed=456 acc=0.6465 mF1=0.5035 cumEps=0.791
+2026-08-31 11:25:25,885 run: Sched-const-0.1 seed=789 rounds=50 q=0.0500 steps/round=20 local_epochs=1.00 opt=sgd lr=0.5 C=1.00 delta=1e-05 dp=True backend=ghost
+2026-08-31 11:26:18,601 [Sched-const-0.1 seed=789] r25/50 eps_t=0.1 z=8.0300 acc=0.6446 mF1=0.5603 cumEps=0.545 clip%=0.45 n/s=62.48 dL2=13.4238 loss=100.8025
+2026-08-31 11:27:18,131 [Sched-const-0.1 seed=789] r50/50 eps_t=0.1 z=8.0300 acc=0.6779 mF1=0.5199 cumEps=0.791 clip%=0.42 n/s=69.78 dL2=13.3779 loss=65.9345
+2026-08-31 11:27:18,169 [done] const-0.1 seed=789 acc=0.6779 mF1=0.5199 cumEps=0.791
+2026-08-31 11:27:18,173 run: Sched-const-0.1 seed=2024 rounds=50 q=0.0500 steps/round=20 local_epochs=1.00 opt=sgd lr=0.5 C=1.00 delta=1e-05 dp=True backend=ghost
+2026-08-31 11:28:17,775 [Sched-const-0.1 seed=2024] r25/50 eps_t=0.1 z=8.0300 acc=0.6301 mF1=0.5338 cumEps=0.545 clip%=0.46 n/s=66.19 dL2=13.3312 loss=120.3888
+2026-08-31 11:29:27,358 [Sched-const-0.1 seed=2024] r50/50 eps_t=0.1 z=8.0300 acc=0.6387 mF1=0.5642 cumEps=0.791 clip%=0.45 n/s=66.48 dL2=13.3437 loss=143.6330
+2026-08-31 11:29:27,395 [done] const-0.1 seed=2024 acc=0.6387 mF1=0.5642 cumEps=0.791
+2026-08-31 11:29:27,399 run: Sched-front-15x0.5 seed=42 rounds=50 q=0.0500 steps/round=20 local_epochs=1.00 opt=sgd lr=0.5 C=1.00 delta=1e-05 dp=True backend=ghost
+2026-08-31 11:30:25,042 [Sched-front-15x0.5 seed=42] r25/50 eps_t=0.1 z=8.0300 acc=0.6560 mF1=0.4786 cumEps=1.867 clip%=0.45 n/s=61.28 dL2=13.3392 loss=101.9060
+2026-08-31 11:31:22,266 [Sched-front-15x0.5 seed=42] r50/50 eps_t=0.1 z=8.0300 acc=0.6711 mF1=0.5257 cumEps=1.965 clip%=0.43 n/s=66.38 dL2=13.3416 loss=82.0644
+2026-08-31 11:31:22,310 [done] front-15x0.5 seed=42 acc=0.6711 mF1=0.5257 cumEps=1.965
+2026-08-31 11:31:22,315 run: Sched-front-15x0.5 seed=123 rounds=50 q=0.0500 steps/round=20 local_epochs=1.00 opt=sgd lr=0.5 C=1.00 delta=1e-05 dp=True backend=ghost
+2026-08-31 11:32:15,044 [Sched-front-15x0.5 seed=123] r25/50 eps_t=0.1 z=8.0300 acc=0.6597 mF1=0.5187 cumEps=1.867 clip%=0.46 n/s=63.93 dL2=13.4186 loss=103.8280
+2026-08-31 11:33:08,465 [Sched-front-15x0.5 seed=123] r50/50 eps_t=0.1 z=8.0300 acc=0.6748 mF1=0.5136 cumEps=1.965 clip%=0.43 n/s=64.83 dL2=13.3578 loss=100.4892
+2026-08-31 11:33:08,495 [done] front-15x0.5 seed=123 acc=0.6748 mF1=0.5136 cumEps=1.965
+2026-08-31 11:33:08,498 run: Sched-front-15x0.5 seed=456 rounds=50 q=0.0500 steps/round=20 local_epochs=1.00 opt=sgd lr=0.5 C=1.00 delta=1e-05 dp=True backend=ghost
+2026-08-31 11:34:03,404 [Sched-front-15x0.5 seed=456] r25/50 eps_t=0.1 z=8.0300 acc=0.6602 mF1=0.4979 cumEps=1.867 clip%=0.45 n/s=60.83 dL2=13.4060 loss=89.5949
+2026-08-31 11:34:57,071 [Sched-front-15x0.5 seed=456] r50/50 eps_t=0.1 z=8.0300 acc=0.6721 mF1=0.5187 cumEps=1.965 clip%=0.42 n/s=68.42 dL2=13.3835 loss=99.7431
+2026-08-31 11:34:57,114 [done] front-15x0.5 seed=456 acc=0.6721 mF1=0.5187 cumEps=1.965
+2026-08-31 11:34:57,117 run: Sched-front-15x0.5 seed=789 rounds=50 q=0.0500 steps/round=20 local_epochs=1.00 opt=sgd lr=0.5 C=1.00 delta=1e-05 dp=True backend=ghost
+2026-08-31 11:35:49,879 [Sched-front-15x0.5 seed=789] r25/50 eps_t=0.1 z=8.0300 acc=0.6537 mF1=0.4936 cumEps=1.867 clip%=0.45 n/s=62.13 dL2=13.4245 loss=87.4354
+2026-08-31 11:36:46,303 [Sched-front-15x0.5 seed=789] r50/50 eps_t=0.1 z=8.0300 acc=0.6711 mF1=0.5142 cumEps=1.965 clip%=0.42 n/s=69.27 dL2=13.3763 loss=69.3290
+2026-08-31 11:36:46,337 [done] front-15x0.5 seed=789 acc=0.6711 mF1=0.5142 cumEps=1.965
+2026-08-31 11:36:46,339 run: Sched-front-15x0.5 seed=2024 rounds=50 q=0.0500 steps/round=20 local_epochs=1.00 opt=sgd lr=0.5 C=1.00 delta=1e-05 dp=True backend=ghost
+2026-08-31 11:37:41,411 [Sched-front-15x0.5 seed=2024] r25/50 eps_t=0.1 z=8.0300 acc=0.6648 mF1=0.5277 cumEps=1.867 clip%=0.45 n/s=64.45 dL2=13.3373 loss=116.0770
+2026-08-31 11:38:32,482 [Sched-front-15x0.5 seed=2024] r50/50 eps_t=0.1 z=8.0300 acc=0.6815 mF1=0.5687 cumEps=1.965 clip%=0.43 n/s=68.00 dL2=13.3482 loss=133.9031
+2026-08-31 11:38:32,521 [done] front-15x0.5 seed=2024 acc=0.6815 mF1=0.5687 cumEps=1.965
+2026-08-31 11:38:32,525 run: Sched-back-15x0.5 seed=42 rounds=50 q=0.0500 steps/round=20 local_epochs=1.00 opt=sgd lr=0.5 C=1.00 delta=1e-05 dp=True backend=ghost
+2026-08-31 11:39:30,469 [Sched-back-15x0.5 seed=42] r25/50 eps_t=0.1 z=8.0300 acc=0.6656 mF1=0.5448 cumEps=0.545 clip%=0.45 n/s=64.56 dL2=13.3400 loss=106.0706
+2026-08-31 11:40:23,259 [Sched-back-15x0.5 seed=42] r50/50 eps_t=0.5 z=2.2414 acc=0.7086 mF1=0.6317 cumEps=1.965 clip%=0.38 n/s=24.97 dL2=3.7549 loss=1.4725
+2026-08-31 11:40:23,295 [done] back-15x0.5 seed=42 acc=0.7086 mF1=0.6317 cumEps=1.965
+2026-08-31 11:40:23,299 run: Sched-back-15x0.5 seed=123 rounds=50 q=0.0500 steps/round=20 local_epochs=1.00 opt=sgd lr=0.5 C=1.00 delta=1e-05 dp=True backend=ghost
+2026-08-31 11:41:18,159 [Sched-back-15x0.5 seed=123] r25/50 eps_t=0.1 z=8.0300 acc=0.6489 mF1=0.5474 cumEps=0.545 clip%=0.45 n/s=64.80 dL2=13.4133 loss=102.9399
+2026-08-31 11:42:15,206 [Sched-back-15x0.5 seed=123] r50/50 eps_t=0.5 z=2.2414 acc=0.7233 mF1=0.6457 cumEps=1.965 clip%=0.38 n/s=23.95 dL2=3.7604 loss=1.6694
+2026-08-31 11:42:15,234 [done] back-15x0.5 seed=123 acc=0.7233 mF1=0.6457 cumEps=1.965
+2026-08-31 11:42:15,237 run: Sched-back-15x0.5 seed=456 rounds=50 q=0.0500 steps/round=20 local_epochs=1.00 opt=sgd lr=0.5 C=1.00 delta=1e-05 dp=True backend=ghost
+2026-08-31 11:43:07,116 [Sched-back-15x0.5 seed=456] r25/50 eps_t=0.1 z=8.0300 acc=0.6493 mF1=0.4980 cumEps=0.545 clip%=0.46 n/s=64.12 dL2=13.4148 loss=85.4054
+2026-08-31 11:44:12,174 [Sched-back-15x0.5 seed=456] r50/50 eps_t=0.5 z=2.2414 acc=0.7151 mF1=0.6185 cumEps=1.965 clip%=0.38 n/s=24.27 dL2=3.7607 loss=1.7215
+2026-08-31 11:44:12,215 [done] back-15x0.5 seed=456 acc=0.7151 mF1=0.6185 cumEps=1.965
+2026-08-31 11:44:12,220 run: Sched-back-15x0.5 seed=789 rounds=50 q=0.0500 steps/round=20 local_epochs=1.00 opt=sgd lr=0.5 C=1.00 delta=1e-05 dp=True backend=ghost
+2026-08-31 11:45:08,654 [Sched-back-15x0.5 seed=789] r25/50 eps_t=0.1 z=8.0300 acc=0.6446 mF1=0.5603 cumEps=0.545 clip%=0.45 n/s=62.48 dL2=13.4238 loss=100.8025
+2026-08-31 11:46:00,463 [Sched-back-15x0.5 seed=789] r50/50 eps_t=0.5 z=2.2414 acc=0.7171 mF1=0.6394 cumEps=1.965 clip%=0.37 n/s=25.70 dL2=3.7652 loss=1.4622
+2026-08-31 11:46:00,495 [done] back-15x0.5 seed=789 acc=0.7171 mF1=0.6394 cumEps=1.965
+2026-08-31 11:46:00,498 run: Sched-back-15x0.5 seed=2024 rounds=50 q=0.0500 steps/round=20 local_epochs=1.00 opt=sgd lr=0.5 C=1.00 delta=1e-05 dp=True backend=ghost
+2026-08-31 11:46:56,750 [Sched-back-15x0.5 seed=2024] r25/50 eps_t=0.1 z=8.0300 acc=0.6301 mF1=0.5338 cumEps=0.545 clip%=0.46 n/s=66.19 dL2=13.3312 loss=120.3888
+2026-08-31 11:47:53,316 [Sched-back-15x0.5 seed=2024] r50/50 eps_t=0.5 z=2.2414 acc=0.7122 mF1=0.6465 cumEps=1.965 clip%=0.38 n/s=24.90 dL2=3.7529 loss=1.6188
+2026-08-31 11:47:53,360 [done] back-15x0.5 seed=2024 acc=0.7122 mF1=0.6465 cumEps=1.965
+2026-08-31 11:47:53,365 run: Sched-spread-15x0.5 seed=42 rounds=50 q=0.0500 steps/round=20 local_epochs=1.00 opt=sgd lr=0.5 C=1.00 delta=1e-05 dp=True backend=ghost
+2026-08-31 11:48:45,870 [Sched-spread-15x0.5 seed=42] r25/50 eps_t=0.5 z=2.2414 acc=0.6895 mF1=0.6138 cumEps=1.410 clip%=0.40 n/s=22.34 dL2=3.7779 loss=1.8614
+2026-08-31 11:49:41,698 [Sched-spread-15x0.5 seed=42] r50/50 eps_t=0.5 z=2.2414 acc=0.6935 mF1=0.5929 cumEps=1.965 clip%=0.39 n/s=24.61 dL2=3.7803 loss=1.7912
+2026-08-31 11:49:41,745 [done] spread-15x0.5 seed=42 acc=0.6935 mF1=0.5929 cumEps=1.965
+2026-08-31 11:49:41,751 run: Sched-spread-15x0.5 seed=123 rounds=50 q=0.0500 steps/round=20 local_epochs=1.00 opt=sgd lr=0.5 C=1.00 delta=1e-05 dp=True backend=ghost
+2026-08-31 11:50:37,961 [Sched-spread-15x0.5 seed=123] r25/50 eps_t=0.5 z=2.2414 acc=0.6864 mF1=0.5901 cumEps=1.410 clip%=0.41 n/s=22.19 dL2=3.8011 loss=1.8215
+2026-08-31 11:51:26,717 [Sched-spread-15x0.5 seed=123] r50/50 eps_t=0.5 z=2.2414 acc=0.6905 mF1=0.6295 cumEps=1.965 clip%=0.39 n/s=23.29 dL2=3.7871 loss=2.0613
+2026-08-31 11:51:26,746 [done] spread-15x0.5 seed=123 acc=0.6905 mF1=0.6295 cumEps=1.965
+2026-08-31 11:51:26,749 run: Sched-spread-15x0.5 seed=456 rounds=50 q=0.0500 steps/round=20 local_epochs=1.00 opt=sgd lr=0.5 C=1.00 delta=1e-05 dp=True backend=ghost
+2026-08-31 11:52:25,740 [Sched-spread-15x0.5 seed=456] r25/50 eps_t=0.5 z=2.2414 acc=0.6868 mF1=0.5550 cumEps=1.410 clip%=0.41 n/s=21.64 dL2=3.7925 loss=1.9380
+2026-08-31 11:53:20,005 [Sched-spread-15x0.5 seed=456] r50/50 eps_t=0.5 z=2.2414 acc=0.6874 mF1=0.5543 cumEps=1.965 clip%=0.39 n/s=24.33 dL2=3.8129 loss=2.0848
+2026-08-31 11:53:20,039 [done] spread-15x0.5 seed=456 acc=0.6874 mF1=0.5543 cumEps=1.965
+2026-08-31 11:53:20,042 run: Sched-spread-15x0.5 seed=789 rounds=50 q=0.0500 steps/round=20 local_epochs=1.00 opt=sgd lr=0.5 C=1.00 delta=1e-05 dp=True backend=ghost
+2026-08-31 11:54:15,369 [Sched-spread-15x0.5 seed=789] r25/50 eps_t=0.5 z=2.2414 acc=0.6922 mF1=0.5816 cumEps=1.410 clip%=0.41 n/s=22.28 dL2=3.8187 loss=1.8282
+2026-08-31 11:55:07,101 [Sched-spread-15x0.5 seed=789] r50/50 eps_t=0.5 z=2.2414 acc=0.7118 mF1=0.6216 cumEps=1.965 clip%=0.38 n/s=24.18 dL2=3.7869 loss=2.0391
+2026-08-31 11:55:07,138 [done] spread-15x0.5 seed=789 acc=0.7118 mF1=0.6216 cumEps=1.965
+2026-08-31 11:55:07,142 run: Sched-spread-15x0.5 seed=2024 rounds=50 q=0.0500 steps/round=20 local_epochs=1.00 opt=sgd lr=0.5 C=1.00 delta=1e-05 dp=True backend=ghost
+2026-08-31 11:55:53,355 [Sched-spread-15x0.5 seed=2024] r25/50 eps_t=0.5 z=2.2414 acc=0.6702 mF1=0.5762 cumEps=1.410 clip%=0.41 n/s=22.50 dL2=3.7988 loss=2.0592
+2026-08-31 11:56:38,427 [Sched-spread-15x0.5 seed=2024] r50/50 eps_t=0.5 z=2.2414 acc=0.6940 mF1=0.6157 cumEps=1.965 clip%=0.40 n/s=23.69 dL2=3.7844 loss=2.0294
+2026-08-31 11:56:38,453 [done] spread-15x0.5 seed=2024 acc=0.6940 mF1=0.6157 cumEps=1.965
+2026-08-31 11:56:38,456 run: Sched-front-5x1.0 seed=42 rounds=50 q=0.0500 steps/round=20 local_epochs=1.00 opt=sgd lr=0.5 C=1.00 delta=1e-05 dp=True backend=ghost
+2026-08-31 11:57:27,083 [Sched-front-5x1.0 seed=42] r25/50 eps_t=0.1 z=8.0300 acc=0.6513 mF1=0.5311 cumEps=1.911 clip%=0.46 n/s=65.96 dL2=13.3481 loss=95.6431
+2026-08-31 11:58:17,755 [Sched-front-5x1.0 seed=42] r50/50 eps_t=0.1 z=8.0300 acc=0.6643 mF1=0.5133 cumEps=2.000 clip%=0.44 n/s=66.58 dL2=13.3453 loss=75.5568
+2026-08-31 11:58:17,793 [done] front-5x1.0 seed=42 acc=0.6643 mF1=0.5133 cumEps=2.000
+2026-08-31 11:58:17,797 run: Sched-front-5x1.0 seed=123 rounds=50 q=0.0500 steps/round=20 local_epochs=1.00 opt=sgd lr=0.5 C=1.00 delta=1e-05 dp=True backend=ghost
+2026-08-31 11:59:14,262 [Sched-front-5x1.0 seed=123] r25/50 eps_t=0.1 z=8.0300 acc=0.6465 mF1=0.5052 cumEps=1.911 clip%=0.44 n/s=64.44 dL2=13.4129 loss=100.8824
+2026-08-31 11:59:56,078 [Sched-front-5x1.0 seed=123] r50/50 eps_t=0.1 z=8.0300 acc=0.6659 mF1=0.6020 cumEps=2.000 clip%=0.43 n/s=63.90 dL2=13.3524 loss=100.6550
+2026-08-31 11:59:56,120 [done] front-5x1.0 seed=123 acc=0.6659 mF1=0.6020 cumEps=2.000
+2026-08-31 11:59:56,126 run: Sched-front-5x1.0 seed=456 rounds=50 q=0.0500 steps/round=20 local_epochs=1.00 opt=sgd lr=0.5 C=1.00 delta=1e-05 dp=True backend=ghost
+2026-08-31 12:00:46,524 [Sched-front-5x1.0 seed=456] r25/50 eps_t=0.1 z=8.0300 acc=0.6471 mF1=0.4903 cumEps=1.911 clip%=0.44 n/s=64.25 dL2=13.4107 loss=88.7687
+2026-08-31 12:01:28,845 [Sched-front-5x1.0 seed=456] r50/50 eps_t=0.1 z=8.0300 acc=0.6596 mF1=0.4972 cumEps=2.000 clip%=0.43 n/s=66.83 dL2=13.3772 loss=105.2610
+2026-08-31 12:01:28,883 [done] front-5x1.0 seed=456 acc=0.6596 mF1=0.4972 cumEps=2.000
+2026-08-31 12:01:28,886 run: Sched-front-5x1.0 seed=789 rounds=50 q=0.0500 steps/round=20 local_epochs=1.00 opt=sgd lr=0.5 C=1.00 delta=1e-05 dp=True backend=ghost
+2026-08-31 12:02:15,036 [Sched-front-5x1.0 seed=789] r25/50 eps_t=0.1 z=8.0300 acc=0.6661 mF1=0.5965 cumEps=1.911 clip%=0.46 n/s=65.13 dL2=13.4232 loss=96.4954
+2026-08-31 12:03:01,251 [Sched-front-5x1.0 seed=789] r50/50 eps_t=0.1 z=8.0300 acc=0.6553 mF1=0.5343 cumEps=2.000 clip%=0.43 n/s=66.56 dL2=13.3827 loss=68.1472
+2026-08-31 12:03:01,278 [done] front-5x1.0 seed=789 acc=0.6553 mF1=0.5343 cumEps=2.000
+2026-08-31 12:03:01,281 run: Sched-front-5x1.0 seed=2024 rounds=50 q=0.0500 steps/round=20 local_epochs=1.00 opt=sgd lr=0.5 C=1.00 delta=1e-05 dp=True backend=ghost
+2026-08-31 12:03:45,641 [Sched-front-5x1.0 seed=2024] r25/50 eps_t=0.1 z=8.0300 acc=0.6464 mF1=0.4987 cumEps=1.911 clip%=0.45 n/s=65.22 dL2=13.3369 loss=127.3625
+2026-08-31 12:04:29,647 [Sched-front-5x1.0 seed=2024] r50/50 eps_t=0.1 z=8.0300 acc=0.6817 mF1=0.6180 cumEps=2.000 clip%=0.44 n/s=67.21 dL2=13.3486 loss=134.0522
+2026-08-31 12:04:29,682 [done] front-5x1.0 seed=2024 acc=0.6817 mF1=0.6180 cumEps=2.000
+2026-08-31 12:04:29,685 run: Sched-decay-0.5to0.1 seed=42 rounds=50 q=0.0500 steps/round=20 local_epochs=1.00 opt=sgd lr=0.5 C=1.00 delta=1e-05 dp=True backend=ghost
+2026-08-31 12:05:17,373 [Sched-decay-0.5to0.1 seed=42] r25/50 eps_t=0.1 z=8.0300 acc=0.6479 mF1=0.4690 cumEps=1.754 clip%=0.45 n/s=61.72 dL2=13.3452 loss=98.6294
+2026-08-31 12:05:58,828 [Sched-decay-0.5to0.1 seed=42] r50/50 eps_t=0.1 z=8.0300 acc=0.6750 mF1=0.5354 cumEps=1.860 clip%=0.43 n/s=68.03 dL2=13.3432 loss=84.0762
+2026-08-31 12:05:58,866 [done] decay-0.5to0.1 seed=42 acc=0.6750 mF1=0.5354 cumEps=1.860
+2026-08-31 12:05:58,870 run: Sched-decay-0.5to0.1 seed=123 rounds=50 q=0.0500 steps/round=20 local_epochs=1.00 opt=sgd lr=0.5 C=1.00 delta=1e-05 dp=True backend=ghost
+2026-08-31 12:06:53,439 [Sched-decay-0.5to0.1 seed=123] r25/50 eps_t=0.1 z=8.0300 acc=0.6650 mF1=0.5158 cumEps=1.754 clip%=0.45 n/s=63.64 dL2=13.4155 loss=103.5570
+2026-08-31 12:07:47,548 [Sched-decay-0.5to0.1 seed=123] r50/50 eps_t=0.1 z=8.0300 acc=0.6814 mF1=0.5160 cumEps=1.860 clip%=0.43 n/s=65.12 dL2=13.3570 loss=104.8632
+2026-08-31 12:07:47,581 [done] decay-0.5to0.1 seed=123 acc=0.6814 mF1=0.5160 cumEps=1.860
+2026-08-31 12:07:47,584 run: Sched-decay-0.5to0.1 seed=456 rounds=50 q=0.0500 steps/round=20 local_epochs=1.00 opt=sgd lr=0.5 C=1.00 delta=1e-05 dp=True backend=ghost
+2026-08-31 12:08:40,940 [Sched-decay-0.5to0.1 seed=456] r25/50 eps_t=0.1 z=8.0300 acc=0.6887 mF1=0.5618 cumEps=1.754 clip%=0.45 n/s=60.27 dL2=13.4050 loss=89.1330
+2026-08-31 12:09:34,359 [Sched-decay-0.5to0.1 seed=456] r50/50 eps_t=0.1 z=8.0300 acc=0.6612 mF1=0.5094 cumEps=1.860 clip%=0.43 n/s=65.80 dL2=13.3836 loss=103.9797
+2026-08-31 12:09:34,400 [done] decay-0.5to0.1 seed=456 acc=0.6612 mF1=0.5094 cumEps=1.860
+2026-08-31 12:09:34,404 run: Sched-decay-0.5to0.1 seed=789 rounds=50 q=0.0500 steps/round=20 local_epochs=1.00 opt=sgd lr=0.5 C=1.00 delta=1e-05 dp=True backend=ghost
+2026-08-31 12:10:30,366 [Sched-decay-0.5to0.1 seed=789] r25/50 eps_t=0.1 z=8.0300 acc=0.6722 mF1=0.5060 cumEps=1.754 clip%=0.45 n/s=62.66 dL2=13.4226 loss=100.0933
+2026-08-31 12:11:20,795 [Sched-decay-0.5to0.1 seed=789] r50/50 eps_t=0.1 z=8.0300 acc=0.6669 mF1=0.5249 cumEps=1.860 clip%=0.43 n/s=67.13 dL2=13.3778 loss=70.7731
+2026-08-31 12:11:20,830 [done] decay-0.5to0.1 seed=789 acc=0.6669 mF1=0.5249 cumEps=1.860
+2026-08-31 12:11:20,833 run: Sched-decay-0.5to0.1 seed=2024 rounds=50 q=0.0500 steps/round=20 local_epochs=1.00 opt=sgd lr=0.5 C=1.00 delta=1e-05 dp=True backend=ghost
+2026-08-31 12:12:17,381 [Sched-decay-0.5to0.1 seed=2024] r25/50 eps_t=0.1 z=8.0300 acc=0.6476 mF1=0.5157 cumEps=1.754 clip%=0.44 n/s=64.16 dL2=13.3386 loss=113.2072
+2026-08-31 12:13:10,568 [Sched-decay-0.5to0.1 seed=2024] r50/50 eps_t=0.1 z=8.0300 acc=0.6786 mF1=0.6207 cumEps=1.860 clip%=0.43 n/s=68.20 dL2=13.3439 loss=136.2608
+2026-08-31 12:13:10,603 [done] decay-0.5to0.1 seed=2024 acc=0.6786 mF1=0.6207 cumEps=1.860
+
+==============================================================================
+RESULTS (mean +/- std over seeds)
+==============================================================================
+schedule               cum eps           accuracy           macro-F1
+const-0.1                0.791      0.6621+/-0.0162      0.5332+/-0.0271
+front-15x0.5             1.965      0.6741+/-0.0039      0.5282+/-0.0207
+back-15x0.5              1.965      0.7153+/-0.0050      0.6364+/-0.0104
+spread-15x0.5            1.965      0.6954+/-0.0085      0.6028+/-0.0271
+front-5x1.0              2.000      0.6654+/-0.0090      0.5530+/-0.0483
+decay-0.5to0.1           1.860      0.6726+/-0.0075      0.5412+/-0.0407
+
+total wallclock 52.3 min
+saved D:\HONORS_MANO\HONS_M\Honors\project\results\tables\v2\schedules_v2_summary.json

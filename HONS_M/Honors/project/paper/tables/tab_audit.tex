@@ -1,0 +1,32 @@
+\begin{table*}
+  \caption{Every claim this paper asserts, with its paired test. Wilcoxon
+  signed-rank, exact and two-sided, Holm-corrected across this family; $d_z$ is
+  the paired effect size and ``signs'' counts seeds agreeing with the reported
+  direction. A bracketed prefix states the clipping norm the comparison was run
+  at, since Section~\ref{sec:optimizer} shows the optimizer comparison is not
+  invariant to it. Comparisons the paper reports but does not assert carry
+  uncorrected $p$-values and are excluded from this family.}
+  \label{tab:audit}
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{>{\raggedright\arraybackslash}p{0.575\textwidth}rrcr}
+    \toprule
+    Asserted claim & $\Delta$ & $d_z$ & signs & Holm $p$ \\
+    \midrule
+Without privacy, raising $C$ from 1 to 64 improves macro-F1 & +0.0556 & +4.21 & 12/12 & 0.0068 \\
+Under privacy ($\epsilon_t{=}1.0$), raising $C$ from 8 to 64 HARMS macro-F1 & -0.0690 & -7.82 & 0/12 & 0.0068 \\
+Under privacy ($\epsilon_t{=}0.5$), raising $C$ from 8 to 64 HARMS macro-F1 & -0.0565 & -2.66 & 0/12 & 0.0068 \\
+Under privacy ($\epsilon_t{=}0.1$), raising $C$ from 8 to 64 HARMS macro-F1 & -0.0442 & -1.56 & 0/12 & 0.0068 \\
+The sign of the $C$ effect reverses: raising $C$ to 64 helps without privacy and harms at $\epsilon_t{=}1.0$ (tested as the NoDP gain) & +0.0295 & +1.86 & 12/12 & 0.0068 \\
+Noise at $\epsilon_t{=}1.0$ costs macro-F1 relative to NoDP at the same $C{=}8$ & +0.0468 & +2.75 & 12/12 & 0.0068 \\
+Noise at $\epsilon_t{=}0.1$ costs macro-F1 relative to NoDP at $C{=}8$ & +0.1702 & +4.60 & 12/12 & 0.0068 \\
+{}[$C{=}8$] Adam beats SGD $lr{=}0.5$ at $\epsilon_t{=}0.5$ & +0.3997 & +11.55 & 12/12 & 0.0068 \\
+{}[$C{=}8$] Adam beats SGD $lr{=}0.5$ at $\epsilon_t{=}1.0$ & +0.2375 & +10.68 & 12/12 & 0.0068 \\
+{}[$C{=}8$] Adam beats SGD $lr{=}0.5$ at $\epsilon_t{=}0.1$ & +0.4600 & +12.29 & 12/12 & 0.0068 \\
+{}[$C{=}1$] Adam beats SGD $lr{=}0.5$ without privacy & +0.0312 & +2.20 & 12/12 & 0.0068 \\
+The Adam-minus-SGD gap at $\epsilon_t{=}0.5$ is larger at $C{=}8$ than at $C{=}1$ & -0.4034 & -11.71 & 0/12 & 0.0068 \\
+{}[$C{=}8$, clipped, finite norms] SGD $lr{=}2.0$ collapses at $\epsilon_t{=}0.1$ relative to its own NoDP result & -0.2983 & -1.76 & 1/12 & 0.0068 \\
+{}[$C{=}1$, clipped, finite norms] SGD $lr{=}2.0$ collapses at $\epsilon_t{=}0.1$ & -0.5804 & -23.84 & 0/12 & 0.0068 \\
+    \bottomrule
+  \end{tabular}
+\end{table*}

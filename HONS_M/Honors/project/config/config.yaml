@@ -1,0 +1,93 @@
+dataset:
+  name: "edge-iiotset"
+  path: "data/raw/"
+  num_clients: 10
+  split_ratio: 0.8
+  non_iid: true
+
+model:
+  type: "random_forest"
+  n_estimators: 100
+  max_depth: 20
+  min_samples_split: 2
+  random_state: 42
+
+autoencoder:
+  input_dim: null  # Will be set based on dataset
+  encoding_dims: [64, 32, 16]
+  learning_rate: 0.001
+  epochs: 50
+  batch_size: 32
+
+federated:
+  num_rounds: 50
+  min_clients: 5
+  fraction_fit: 1.0
+  fraction_evaluate: 1.0
+  min_available_clients: 5
+  server_address: "localhost:8080"
+
+privacy:
+  use_differential_privacy: true
+  epsilon: 1.0
+  delta: 1.0e-5
+  sensitivity: 1.0
+  mechanism: "gaussian"
+  clip_norm: 1.0
+  use_secure_aggregation: false
+
+experiment:
+  output_dir: "results/"
+  log_dir: "logs/"
+  save_frequency: 10
+  seed: 42
+  verbose: true
+
+evaluation:
+  metrics:
+    - accuracy
+    - precision
+    - recall
+    - f1_score
+    - roc_auc
+  generate_plots: true
+  generate_tables: true
+  compare_baseline: true
+
+# Reinforcement Learning for Adaptive Privacy
+reinforcement_learning:
+  enabled: true
+  agent_type: "DQN"  # Deep Q-Network
+  
+  # Environment parameters
+  max_rounds_per_episode: 50
+  initial_privacy_budget: 10.0
+  privacy_cost_penalty: 0.1  # Reduced penalty (was 0.3)
+  threat_detection_bonus: 1.5  # Increased bonus (was 0.5)
+  target_accuracy: 0.99  # Early stopping threshold
+  
+  # Epsilon action space (discrete values)
+  epsilon_values: [0.1, 0.5, 1.0, 2.0, 5.0]
+  
+  # Training parameters
+  num_episodes: 200  # Optimal for multi-run validation
+  replay_buffer_size: 10000
+  batch_size: 32  # Reduced from 64 to prevent overfitting
+  learning_rate: 0.003  # Optimal rate - validated through multi-run testing
+  gamma: 0.95  # Discount factor
+  gradient_clip: 1.0  # Clip gradients to prevent explosion
+  
+  # Exploration parameters
+  epsilon_start: 1.0
+  epsilon_end: 0.05
+  epsilon_decay: 0.992
+  
+  # Network architecture
+  hidden_layers: [128, 64]  # Larger first layer
+  activation: "relu"
+  target_update_frequency: 20  # Update less frequently (was 10)
+  
+  # Save/load paths
+  model_save_path: "results/models/rl_agent"
+  log_dir: "logs/rl_training"
+  checkpoint_frequency: 20  # Save checkpoint every N episodes

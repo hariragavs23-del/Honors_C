@@ -1,0 +1,299 @@
+%%% -*-BibTeX-*-
+%%% Do NOT edit. File created by BibTeX with style
+%%% ACM-Reference-Format-Journals [18-Jan-2012].
+
+\begin{thebibliography}{20}
+
+%%% ====================================================================
+%%% NOTE TO THE USER: you can override these defaults by providing
+%%% customized versions of any of these macros before the \bibliography
+%%% command.  Each of them MUST provide its own final punctuation,
+%%% except for \shownote{} and \showURL{}.  The latter does
+%%% not use final punctuation, in order to avoid confusing it with
+%%% the Web address.
+%%%
+%%% To suppress output of a particular field, define its macro to expand
+%%% to an empty string, or better, \unskip, like this:
+%%%
+%%% \newcommand{\showURL}[1]{\unskip}   % LaTeX syntax
+%%%
+%%% \def \showURL #1{\unskip}           % plain TeX syntax
+%%%
+%%% ====================================================================
+
+\ifx \showCODEN    \undefined \def \showCODEN     #1{\unskip}     \fi
+\ifx \showISBNx    \undefined \def \showISBNx     #1{\unskip}     \fi
+\ifx \showISBNxiii \undefined \def \showISBNxiii  #1{\unskip}     \fi
+\ifx \showISSN     \undefined \def \showISSN      #1{\unskip}     \fi
+\ifx \showLCCN     \undefined \def \showLCCN      #1{\unskip}     \fi
+\ifx \shownote     \undefined \def \shownote      #1{#1}          \fi
+\ifx \showarticletitle \undefined \def \showarticletitle #1{#1}   \fi
+\ifx \showURL      \undefined \def \showURL       {\relax}        \fi
+% The following commands are used for tagged output and should be
+% invisible to TeX
+\providecommand\bibfield[2]{#2}
+\providecommand\bibinfo[2]{#2}
+\providecommand\natexlab[1]{#1}
+\providecommand\showeprint[2][]{arXiv:#2}
+\makeatletter
+\@ifundefined{NAT@parse@date}{}{\let\NAT@parse@date@orig\NAT@parse@date}
+\@ifundefined{NAT@parse@date}{}{\def\NAT@parse@date#1#2#3#4#5#6@@{\NAT@parse@date@orig#1#2#3#4#5#6@@\def\NAT@tempyear{0000}\def\NAT@tempexlab{{?}}\ifx\NAT@year\NAT@tempyear\ifx\NAT@exlab\NAT@tempexlab\def\NAT@date{[n.\,d.]}\else\edef\NAT@date{[n.\,d.]\NAT@exlab}\fi\fi}}
+\makeatother
+
+\bibitem[Abadi et~al\mbox{.}(2016)]%
+        {abadi2016}
+\bibfield{author}{\bibinfo{person}{Mart{\'i}n Abadi}, \bibinfo{person}{Andy
+  Chu}, \bibinfo{person}{Ian Goodfellow}, \bibinfo{person}{H.~Brendan McMahan},
+  \bibinfo{person}{Ilya Mironov}, \bibinfo{person}{Kunal Talwar}, {and}
+  \bibinfo{person}{Li Zhang}.} \bibinfo{year}{2016}\natexlab{}.
+\newblock \showarticletitle{Deep Learning with Differential Privacy}. In
+  \bibinfo{booktitle}{\emph{Proceedings of the 2016 ACM SIGSAC Conference on
+  Computer and Communications Security}}. \bibinfo{publisher}{Association for
+  Computing Machinery}, \bibinfo{pages}{308--318}.
+\newblock
+\href{https://doi.org/10.1145/2976749.2978318}{doi:\nolinkurl{10.1145/2976749.2978318}}
+
+
+\bibitem[Andrew et~al\mbox{.}(2021)]%
+        {andrew2021}
+\bibfield{author}{\bibinfo{person}{Galen Andrew}, \bibinfo{person}{Om Thakkar},
+  \bibinfo{person}{H.~Brendan McMahan}, {and} \bibinfo{person}{Swaroop
+  Ramaswamy}.} \bibinfo{year}{2021}\natexlab{}.
+\newblock \showarticletitle{Differentially Private Learning with Adaptive
+  Clipping}. In \bibinfo{booktitle}{\emph{Advances in Neural Information
+  Processing Systems 34}}. \bibinfo{pages}{17455--17466}.
+\newblock
+
+
+\bibitem[Cui and Wu(2025)]%
+        {cui2025}
+\bibfield{author}{\bibinfo{person}{Lixin Cui} {and} \bibinfo{person}{Xu Wu}.}
+  \bibinfo{year}{2025}\natexlab{}.
+\newblock \showarticletitle{ALDP-FL for Adaptive Local Differential Privacy in
+  Federated Learning}.
+\newblock \bibinfo{journal}{\emph{Scientific Reports}}  \bibinfo{volume}{15}
+  (\bibinfo{year}{2025}).
+\newblock
+\href{https://doi.org/10.1038/s41598-025-12575-6}{doi:\nolinkurl{10.1038/s41598-025-12575-6}}
+
+
+\bibitem[De et~al\mbox{.}(2022)]%
+        {de2022}
+\bibfield{author}{\bibinfo{person}{Soham De}, \bibinfo{person}{Leonard
+  Berrada}, \bibinfo{person}{Jamie Hayes}, \bibinfo{person}{Samuel~L. Smith},
+  {and} \bibinfo{person}{Borja Balle}.} \bibinfo{year}{2022}\natexlab{}.
+\newblock \showarticletitle{Unlocking High-Accuracy Differentially Private
+  Image Classification through Scale}.
+\newblock \bibinfo{journal}{\emph{arXiv preprint arXiv:2204.13650}}
+  (\bibinfo{year}{2022}).
+\newblock
+\href{https://doi.org/10.48550/arXiv.2204.13650}{doi:\nolinkurl{10.48550/arXiv.2204.13650}}
+
+
+\bibitem[Dwork and Roth(2014)]%
+        {dwork2014}
+\bibfield{author}{\bibinfo{person}{Cynthia Dwork} {and} \bibinfo{person}{Aaron
+  Roth}.} \bibinfo{year}{2014}\natexlab{}.
+\newblock \showarticletitle{The Algorithmic Foundations of Differential
+  Privacy}.
+\newblock \bibinfo{journal}{\emph{Foundations and Trends in Theoretical
+  Computer Science}} \bibinfo{volume}{9}, \bibinfo{number}{3--4}
+  (\bibinfo{year}{2014}), \bibinfo{pages}{211--487}.
+\newblock
+\href{https://doi.org/10.1561/0400000042}{doi:\nolinkurl{10.1561/0400000042}}
+
+
+\bibitem[Ferrag et~al\mbox{.}(2022)]%
+        {ferrag2022}
+\bibfield{author}{\bibinfo{person}{Mohamed~Amine Ferrag},
+  \bibinfo{person}{Othmane Friha}, \bibinfo{person}{Djallel Hamouda},
+  \bibinfo{person}{Leandros Maglaras}, {and} \bibinfo{person}{Helge Janicke}.}
+  \bibinfo{year}{2022}\natexlab{}.
+\newblock \showarticletitle{Edge-IIoTset: A New Comprehensive Realistic Cyber
+  Security Dataset of IoT and IIoT Applications for Centralized and Federated
+  Learning}.
+\newblock \bibinfo{journal}{\emph{IEEE Access}}  \bibinfo{volume}{10}
+  (\bibinfo{year}{2022}), \bibinfo{pages}{40281--40306}.
+\newblock
+\href{https://doi.org/10.1109/ACCESS.2022.3165809}{doi:\nolinkurl{10.1109/ACCESS.2022.3165809}}
+
+
+\bibitem[Galal(2026)]%
+        {galal2026}
+\bibfield{author}{\bibinfo{person}{Mostafa~M. Galal}.}
+  \bibinfo{year}{2026}\natexlab{}.
+\newblock \showarticletitle{Provenance, Not Behaviour: A Serialisation Artifact
+  in Edge-IIoTset and a Leakage-Free Benchmark for Precision-Agriculture
+  Intrusion Detection}.
+\newblock \bibinfo{journal}{\emph{arXiv preprint arXiv:2608.15761}}
+  (\bibinfo{year}{2026}).
+\newblock
+\href{https://doi.org/10.48550/arXiv.2608.15761}{doi:\nolinkurl{10.48550/arXiv.2608.15761}}
+
+
+\bibitem[Geyer et~al\mbox{.}(2017)]%
+        {geyer2017}
+\bibfield{author}{\bibinfo{person}{Robin~C. Geyer}, \bibinfo{person}{Tassilo
+  Klein}, {and} \bibinfo{person}{Moin Nabi}.} \bibinfo{year}{2017}\natexlab{}.
+\newblock \showarticletitle{Differentially Private Federated Learning: A Client
+  Level Perspective}. In \bibinfo{booktitle}{\emph{NeurIPS Workshop on Private
+  Multi-Party Machine Learning}}.
+\newblock
+
+
+\bibitem[Goodfellow(2015)]%
+        {goodfellow2015}
+\bibfield{author}{\bibinfo{person}{Ian Goodfellow}.}
+  \bibinfo{year}{2015}\natexlab{}.
+\newblock \showarticletitle{Efficient Per-Example Gradient Computations}.
+\newblock \bibinfo{journal}{\emph{arXiv preprint arXiv:1510.01799}}
+  (\bibinfo{year}{2015}).
+\newblock
+\href{https://doi.org/10.48550/arXiv.1510.01799}{doi:\nolinkurl{10.48550/arXiv.1510.01799}}
+
+
+\bibitem[Holm(1979)]%
+        {holm1979}
+\bibfield{author}{\bibinfo{person}{Sture Holm}.}
+  \bibinfo{year}{1979}\natexlab{}.
+\newblock \bibinfo{booktitle}{\emph{A Simple Sequentially Rejective Multiple
+  Test Procedure}}. Vol.~\bibinfo{volume}{6}.
+\newblock \bibinfo{publisher}{Scandinavian Journal of Statistics}. 65--70
+  pages.
+\newblock
+
+
+\bibitem[McMahan et~al\mbox{.}(2017)]%
+        {mcmahan2017}
+\bibfield{author}{\bibinfo{person}{H.~Brendan McMahan}, \bibinfo{person}{Eider
+  Moore}, \bibinfo{person}{Daniel Ramage}, \bibinfo{person}{Seth Hampson},
+  {and} \bibinfo{person}{Blaise~Ag{\"u}era y Arcas}.}
+  \bibinfo{year}{2017}\natexlab{}.
+\newblock \showarticletitle{Communication-Efficient Learning of Deep Networks
+  from Decentralized Data}. In \bibinfo{booktitle}{\emph{Proceedings of the
+  20th International Conference on Artificial Intelligence and Statistics}}
+  \emph{(\bibinfo{series}{Proceedings of Machine Learning Research},
+  Vol.~\bibinfo{volume}{54})}. \bibinfo{pages}{1273--1282}.
+\newblock
+
+
+\bibitem[Mironov(2017)]%
+        {mironov2017}
+\bibfield{author}{\bibinfo{person}{Ilya Mironov}.}
+  \bibinfo{year}{2017}\natexlab{}.
+\newblock \showarticletitle{R{\'e}nyi Differential Privacy}. In
+  \bibinfo{booktitle}{\emph{Proceedings of the IEEE 30th Computer Security
+  Foundations Symposium}}. \bibinfo{publisher}{IEEE},
+  \bibinfo{pages}{263--275}.
+\newblock
+\href{https://doi.org/10.1109/CSF.2017.11}{doi:\nolinkurl{10.1109/CSF.2017.11}}
+
+
+\bibitem[Mironov et~al\mbox{.}(2019)]%
+        {mironov2019}
+\bibfield{author}{\bibinfo{person}{Ilya Mironov}, \bibinfo{person}{Kunal
+  Talwar}, {and} \bibinfo{person}{Li Zhang}.} \bibinfo{year}{2019}\natexlab{}.
+\newblock \showarticletitle{R{\'e}nyi Differential Privacy of the Sampled
+  Gaussian Mechanism}.
+\newblock \bibinfo{journal}{\emph{arXiv preprint arXiv:1908.10530}}
+  (\bibinfo{year}{2019}).
+\newblock
+\href{https://doi.org/10.48550/arXiv.1908.10530}{doi:\nolinkurl{10.48550/arXiv.1908.10530}}
+
+
+\bibitem[Papernot and Steinke(2022)]%
+        {papernot2022}
+\bibfield{author}{\bibinfo{person}{Nicolas Papernot} {and}
+  \bibinfo{person}{Thomas Steinke}.} \bibinfo{year}{2022}\natexlab{}.
+\newblock \showarticletitle{Hyperparameter Tuning with R{\'e}nyi Differential
+  Privacy}. In \bibinfo{booktitle}{\emph{Proceedings of the 10th International
+  Conference on Learning Representations}}.
+\newblock
+
+
+\bibitem[Ranaweera et~al\mbox{.}(2025)]%
+        {ranaweera2025}
+\bibfield{author}{\bibinfo{person}{Kanishka Ranaweera}, \bibinfo{person}{David
+  Smith}, \bibinfo{person}{Pubudu~N. Pathirana}, \bibinfo{person}{Ming Ding},
+  \bibinfo{person}{Thierry Rakotoarivelo}, {and} \bibinfo{person}{Aruna
+  Seneviratne}.} \bibinfo{year}{2025}\natexlab{}.
+\newblock \showarticletitle{Multi-Objective Optimization for Privacy-Utility
+  Balance in Differentially Private Federated Learning}.
+\newblock \bibinfo{journal}{\emph{arXiv preprint arXiv:2503.21159}}
+  (\bibinfo{year}{2025}).
+\newblock
+\href{https://doi.org/10.48550/arXiv.2503.21159}{doi:\nolinkurl{10.48550/arXiv.2503.21159}}
+
+
+\bibitem[Shokri et~al\mbox{.}(2017)]%
+        {shokri2017}
+\bibfield{author}{\bibinfo{person}{Reza Shokri}, \bibinfo{person}{Marco
+  Stronati}, \bibinfo{person}{Congzheng Song}, {and} \bibinfo{person}{Vitaly
+  Shmatikov}.} \bibinfo{year}{2017}\natexlab{}.
+\newblock \showarticletitle{Membership Inference Attacks Against Machine
+  Learning Models}. In \bibinfo{booktitle}{\emph{Proceedings of the 2017 IEEE
+  Symposium on Security and Privacy}}. \bibinfo{pages}{3--18}.
+\newblock
+\href{https://doi.org/10.1109/SP.2017.41}{doi:\nolinkurl{10.1109/SP.2017.41}}
+
+
+\bibitem[Sisinni et~al\mbox{.}(2018)]%
+        {sisinni2018}
+\bibfield{author}{\bibinfo{person}{Emiliano Sisinni},
+  \bibinfo{person}{Abusayeed Saifullah}, \bibinfo{person}{Song Han},
+  \bibinfo{person}{Ulf Jennehag}, {and} \bibinfo{person}{Mikael Gidlund}.}
+  \bibinfo{year}{2018}\natexlab{}.
+\newblock \showarticletitle{Industrial Internet of Things: Challenges,
+  Opportunities, and Directions}.
+\newblock \bibinfo{journal}{\emph{IEEE Transactions on Industrial Informatics}}
+  \bibinfo{volume}{14}, \bibinfo{number}{11} (\bibinfo{year}{2018}),
+  \bibinfo{pages}{4724--4734}.
+\newblock
+\href{https://doi.org/10.1109/TII.2018.2852491}{doi:\nolinkurl{10.1109/TII.2018.2852491}}
+
+
+\bibitem[Wei et~al\mbox{.}(2020)]%
+        {wei2020}
+\bibfield{author}{\bibinfo{person}{Kang Wei}, \bibinfo{person}{Jun Li},
+  \bibinfo{person}{Ming Ding}, \bibinfo{person}{Chuan Ma},
+  \bibinfo{person}{Howard~H. Yang}, \bibinfo{person}{Farhad Farokhi},
+  \bibinfo{person}{Shi Jin}, \bibinfo{person}{Tony Q.~S. Quek}, {and}
+  \bibinfo{person}{H.~Vincent Poor}.} \bibinfo{year}{2020}\natexlab{}.
+\newblock \showarticletitle{Federated Learning with Differential Privacy:
+  Algorithms and Performance Analysis}.
+\newblock \bibinfo{journal}{\emph{IEEE Transactions on Information Forensics
+  and Security}}  \bibinfo{volume}{15} (\bibinfo{year}{2020}),
+  \bibinfo{pages}{3454--3469}.
+\newblock
+\href{https://doi.org/10.1109/TIFS.2020.2988575}{doi:\nolinkurl{10.1109/TIFS.2020.2988575}}
+
+
+\bibitem[Wilcoxon(1945)]%
+        {wilcoxon1945}
+\bibfield{author}{\bibinfo{person}{Frank Wilcoxon}.}
+  \bibinfo{year}{1945}\natexlab{}.
+\newblock \showarticletitle{Individual Comparisons by Ranking Methods}.
+\newblock \bibinfo{journal}{\emph{Biometrics Bulletin}} \bibinfo{volume}{1},
+  \bibinfo{number}{6} (\bibinfo{year}{1945}), \bibinfo{pages}{80--83}.
+\newblock
+\href{https://doi.org/10.2307/3001968}{doi:\nolinkurl{10.2307/3001968}}
+
+
+\bibitem[Yousefpour et~al\mbox{.}(2021)]%
+        {yousefpour2021}
+\bibfield{author}{\bibinfo{person}{Ashkan Yousefpour}, \bibinfo{person}{Igor
+  Shilov}, \bibinfo{person}{Alexandre Sablayrolles}, \bibinfo{person}{Davide
+  Testuggine}, \bibinfo{person}{Karthik Prasad}, \bibinfo{person}{Mani Malek},
+  \bibinfo{person}{John Nguyen}, \bibinfo{person}{Sayan Ghosh},
+  \bibinfo{person}{Akash Bharadwaj}, \bibinfo{person}{Jessica Zhao},
+  \bibinfo{person}{Graham Cormode}, {and} \bibinfo{person}{Ilya Mironov}.}
+  \bibinfo{year}{2021}\natexlab{}.
+\newblock \showarticletitle{Opacus: User-Friendly Differential Privacy Library
+  in PyTorch}.
+\newblock \bibinfo{journal}{\emph{arXiv preprint arXiv:2109.12298}}
+  (\bibinfo{year}{2021}).
+\newblock
+\href{https://doi.org/10.48550/arXiv.2109.12298}{doi:\nolinkurl{10.48550/arXiv.2109.12298}}
+
+
+\end{thebibliography}

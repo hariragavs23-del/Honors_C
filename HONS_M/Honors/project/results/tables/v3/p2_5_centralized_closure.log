@@ -1,0 +1,171 @@
+
+==============================================================================
+P2.5 B (closure): CENTRALIZED LEARNING-RATE / EPOCH BOUNDARY
+==============================================================================
+incumbent: CEN_adam_lr0.0003_b256_e160 acc=0.8637 mF1=0.7891  (was reported as a BOUND, not an optimum)
+C:\Users\raven\AppData\Local\Programs\Python\Python311\Lib\site-packages\sklearn\base.py:525: InconsistentVersionWarning: Trying to unpickle estimator LabelEncoder from version 1.8.0 when using version 1.9.0. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:
+https://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations
+  warnings.warn(
+2026-09-01 04:45:20,001   [CEN_adam_lr0.0001_b256_e160 seed=42] ep001 steps=494 loss=1.1248 acc=0.6427 mF1=0.4850
+2026-09-01 04:45:54,441   [CEN_adam_lr0.0001_b256_e160 seed=42] ep020 steps=9880 loss=0.5458 acc=0.7979 mF1=0.7341
+2026-09-01 04:46:31,446   [CEN_adam_lr0.0001_b256_e160 seed=42] ep040 steps=19760 loss=0.4333 acc=0.8220 mF1=0.7542
+2026-09-01 04:47:08,928   [CEN_adam_lr0.0001_b256_e160 seed=42] ep060 steps=29640 loss=0.3970 acc=0.8419 mF1=0.7697
+2026-09-01 04:47:45,105   [CEN_adam_lr0.0001_b256_e160 seed=42] ep080 steps=39520 loss=0.3767 acc=0.8500 mF1=0.7773
+2026-09-01 04:48:22,448   [CEN_adam_lr0.0001_b256_e160 seed=42] ep100 steps=49400 loss=0.3635 acc=0.8531 mF1=0.7811
+2026-09-01 04:48:58,844   [CEN_adam_lr0.0001_b256_e160 seed=42] ep120 steps=59280 loss=0.3556 acc=0.8564 mF1=0.7830
+2026-09-01 04:49:36,011   [CEN_adam_lr0.0001_b256_e160 seed=42] ep140 steps=69160 loss=0.3483 acc=0.8598 mF1=0.7853
+2026-09-01 04:50:13,213   [CEN_adam_lr0.0001_b256_e160 seed=42] ep160 steps=79040 loss=0.3427 acc=0.8615 mF1=0.7876
+2026-09-01 04:50:13,311 [done] CEN_adam_lr0.0001_b256_e160 seed=42 acc=0.8615 mF1=0.7876 steps=79040 (296s)
+2026-09-01 04:50:15,352   [CEN_adam_lr0.0001_b256_e160 seed=123] ep001 steps=494 loss=1.0984 acc=0.6539 mF1=0.5477
+2026-09-01 04:50:49,483   [CEN_adam_lr0.0001_b256_e160 seed=123] ep020 steps=9880 loss=0.5337 acc=0.7732 mF1=0.7063
+2026-09-01 04:51:26,583   [CEN_adam_lr0.0001_b256_e160 seed=123] ep040 steps=19760 loss=0.4286 acc=0.8196 mF1=0.7533
+2026-09-01 04:52:03,199   [CEN_adam_lr0.0001_b256_e160 seed=123] ep060 steps=29640 loss=0.3914 acc=0.8477 mF1=0.7752
+2026-09-01 04:52:39,965   [CEN_adam_lr0.0001_b256_e160 seed=123] ep080 steps=39520 loss=0.3725 acc=0.8508 mF1=0.7775
+2026-09-01 04:53:16,736   [CEN_adam_lr0.0001_b256_e160 seed=123] ep100 steps=49400 loss=0.3612 acc=0.8573 mF1=0.7834
+2026-09-01 04:53:53,228   [CEN_adam_lr0.0001_b256_e160 seed=123] ep120 steps=59280 loss=0.3524 acc=0.8575 mF1=0.7840
+2026-09-01 04:54:30,596   [CEN_adam_lr0.0001_b256_e160 seed=123] ep140 steps=69160 loss=0.3462 acc=0.8614 mF1=0.7867
+2026-09-01 04:55:07,785   [CEN_adam_lr0.0001_b256_e160 seed=123] ep160 steps=79040 loss=0.3400 acc=0.8615 mF1=0.7874
+2026-09-01 04:55:07,903 [done] CEN_adam_lr0.0001_b256_e160 seed=123 acc=0.8615 mF1=0.7874 steps=79040 (295s)
+2026-09-01 04:55:10,164   [CEN_adam_lr0.0001_b256_e160 seed=456] ep001 steps=494 loss=1.0915 acc=0.6497 mF1=0.5653
+2026-09-01 04:55:44,913   [CEN_adam_lr0.0001_b256_e160 seed=456] ep020 steps=9880 loss=0.5341 acc=0.8004 mF1=0.7366
+2026-09-01 04:56:21,809   [CEN_adam_lr0.0001_b256_e160 seed=456] ep040 steps=19760 loss=0.4282 acc=0.8250 mF1=0.7582
+2026-09-01 04:56:57,771   [CEN_adam_lr0.0001_b256_e160 seed=456] ep060 steps=29640 loss=0.3933 acc=0.8433 mF1=0.7709
+2026-09-01 04:57:34,756   [CEN_adam_lr0.0001_b256_e160 seed=456] ep080 steps=39520 loss=0.3730 acc=0.8501 mF1=0.7767
+2026-09-01 04:58:11,563   [CEN_adam_lr0.0001_b256_e160 seed=456] ep100 steps=49400 loss=0.3608 acc=0.8547 mF1=0.7808
+2026-09-01 04:58:57,033   [CEN_adam_lr0.0001_b256_e160 seed=456] ep120 steps=59280 loss=0.3528 acc=0.8558 mF1=0.7826
+2026-09-01 04:59:36,745   [CEN_adam_lr0.0001_b256_e160 seed=456] ep140 steps=69160 loss=0.3460 acc=0.8595 mF1=0.7852
+2026-09-01 05:00:13,625   [CEN_adam_lr0.0001_b256_e160 seed=456] ep160 steps=79040 loss=0.3417 acc=0.8613 mF1=0.7875
+2026-09-01 05:00:13,745 [done] CEN_adam_lr0.0001_b256_e160 seed=456 acc=0.8613 mF1=0.7875 steps=79040 (306s)
+2026-09-01 05:00:16,022   [CEN_adam_lr0.0001_b256_e320 seed=42] ep001 steps=494 loss=1.1248 acc=0.6427 mF1=0.4850
+2026-09-01 05:00:50,682   [CEN_adam_lr0.0001_b256_e320 seed=42] ep020 steps=9880 loss=0.5458 acc=0.7979 mF1=0.7341
+2026-09-01 05:01:27,173   [CEN_adam_lr0.0001_b256_e320 seed=42] ep040 steps=19760 loss=0.4333 acc=0.8220 mF1=0.7542
+2026-09-01 05:02:03,807   [CEN_adam_lr0.0001_b256_e320 seed=42] ep060 steps=29640 loss=0.3970 acc=0.8419 mF1=0.7697
+2026-09-01 05:02:40,227   [CEN_adam_lr0.0001_b256_e320 seed=42] ep080 steps=39520 loss=0.3767 acc=0.8500 mF1=0.7773
+2026-09-01 05:03:16,738   [CEN_adam_lr0.0001_b256_e320 seed=42] ep100 steps=49400 loss=0.3635 acc=0.8531 mF1=0.7811
+2026-09-01 05:03:53,706   [CEN_adam_lr0.0001_b256_e320 seed=42] ep120 steps=59280 loss=0.3556 acc=0.8564 mF1=0.7830
+2026-09-01 05:04:30,872   [CEN_adam_lr0.0001_b256_e320 seed=42] ep140 steps=69160 loss=0.3483 acc=0.8598 mF1=0.7853
+2026-09-01 05:05:07,873   [CEN_adam_lr0.0001_b256_e320 seed=42] ep160 steps=79040 loss=0.3427 acc=0.8615 mF1=0.7876
+2026-09-01 05:05:44,650   [CEN_adam_lr0.0001_b256_e320 seed=42] ep180 steps=88920 loss=0.3381 acc=0.8628 mF1=0.7885
+2026-09-01 05:06:21,150   [CEN_adam_lr0.0001_b256_e320 seed=42] ep200 steps=98800 loss=0.3350 acc=0.8621 mF1=0.7878
+2026-09-01 05:06:58,114   [CEN_adam_lr0.0001_b256_e320 seed=42] ep220 steps=108680 loss=0.3331 acc=0.8624 mF1=0.7882
+2026-09-01 05:07:34,837   [CEN_adam_lr0.0001_b256_e320 seed=42] ep240 steps=118560 loss=0.3317 acc=0.8634 mF1=0.7919
+2026-09-01 05:08:12,024   [CEN_adam_lr0.0001_b256_e320 seed=42] ep260 steps=128440 loss=0.3303 acc=0.8645 mF1=0.7924
+2026-09-01 05:08:48,855   [CEN_adam_lr0.0001_b256_e320 seed=42] ep280 steps=138320 loss=0.3290 acc=0.8636 mF1=0.7920
+2026-09-01 05:09:25,296   [CEN_adam_lr0.0001_b256_e320 seed=42] ep300 steps=148200 loss=0.3281 acc=0.8645 mF1=0.7925
+2026-09-01 05:10:02,749   [CEN_adam_lr0.0001_b256_e320 seed=42] ep320 steps=158080 loss=0.3277 acc=0.8644 mF1=0.7923
+2026-09-01 05:10:02,870 [done] CEN_adam_lr0.0001_b256_e320 seed=42 acc=0.8644 mF1=0.7923 steps=158080 (589s)
+2026-09-01 05:10:05,126   [CEN_adam_lr0.0001_b256_e320 seed=123] ep001 steps=494 loss=1.0984 acc=0.6539 mF1=0.5477
+2026-09-01 05:10:39,327   [CEN_adam_lr0.0001_b256_e320 seed=123] ep020 steps=9880 loss=0.5337 acc=0.7732 mF1=0.7063
+2026-09-01 05:11:16,051   [CEN_adam_lr0.0001_b256_e320 seed=123] ep040 steps=19760 loss=0.4286 acc=0.8196 mF1=0.7533
+2026-09-01 05:11:52,531   [CEN_adam_lr0.0001_b256_e320 seed=123] ep060 steps=29640 loss=0.3914 acc=0.8477 mF1=0.7752
+2026-09-01 05:12:28,475   [CEN_adam_lr0.0001_b256_e320 seed=123] ep080 steps=39520 loss=0.3725 acc=0.8508 mF1=0.7775
+2026-09-01 05:13:05,224   [CEN_adam_lr0.0001_b256_e320 seed=123] ep100 steps=49400 loss=0.3612 acc=0.8573 mF1=0.7834
+2026-09-01 05:13:48,477   [CEN_adam_lr0.0001_b256_e320 seed=123] ep120 steps=59280 loss=0.3524 acc=0.8575 mF1=0.7840
+2026-09-01 05:14:29,506   [CEN_adam_lr0.0001_b256_e320 seed=123] ep140 steps=69160 loss=0.3462 acc=0.8614 mF1=0.7867
+2026-09-01 05:15:06,305   [CEN_adam_lr0.0001_b256_e320 seed=123] ep160 steps=79040 loss=0.3400 acc=0.8615 mF1=0.7874
+2026-09-01 05:15:42,068   [CEN_adam_lr0.0001_b256_e320 seed=123] ep180 steps=88920 loss=0.3377 acc=0.8620 mF1=0.7881
+2026-09-01 05:16:19,041   [CEN_adam_lr0.0001_b256_e320 seed=123] ep200 steps=98800 loss=0.3358 acc=0.8631 mF1=0.7886
+2026-09-01 05:16:55,540   [CEN_adam_lr0.0001_b256_e320 seed=123] ep220 steps=108680 loss=0.3338 acc=0.8636 mF1=0.7888
+2026-09-01 05:17:32,273   [CEN_adam_lr0.0001_b256_e320 seed=123] ep240 steps=118560 loss=0.3315 acc=0.8647 mF1=0.7899
+2026-09-01 05:18:11,664   [CEN_adam_lr0.0001_b256_e320 seed=123] ep260 steps=128440 loss=0.3308 acc=0.8639 mF1=0.7888
+2026-09-01 05:18:48,080   [CEN_adam_lr0.0001_b256_e320 seed=123] ep280 steps=138320 loss=0.3294 acc=0.8643 mF1=0.7894
+2026-09-01 05:19:26,100   [CEN_adam_lr0.0001_b256_e320 seed=123] ep300 steps=148200 loss=0.3289 acc=0.8625 mF1=0.7884
+2026-09-01 05:20:03,127   [CEN_adam_lr0.0001_b256_e320 seed=123] ep320 steps=158080 loss=0.3279 acc=0.8649 mF1=0.7905
+2026-09-01 05:20:03,234 [done] CEN_adam_lr0.0001_b256_e320 seed=123 acc=0.8649 mF1=0.7905 steps=158080 (600s)
+2026-09-01 05:20:04,856   [CEN_adam_lr0.0001_b256_e320 seed=456] ep001 steps=494 loss=1.0915 acc=0.6497 mF1=0.5653
+2026-09-01 05:20:38,894   [CEN_adam_lr0.0001_b256_e320 seed=456] ep020 steps=9880 loss=0.5341 acc=0.8004 mF1=0.7366
+2026-09-01 05:21:15,688   [CEN_adam_lr0.0001_b256_e320 seed=456] ep040 steps=19760 loss=0.4282 acc=0.8250 mF1=0.7582
+2026-09-01 05:21:51,748   [CEN_adam_lr0.0001_b256_e320 seed=456] ep060 steps=29640 loss=0.3933 acc=0.8433 mF1=0.7709
+2026-09-01 05:22:28,463   [CEN_adam_lr0.0001_b256_e320 seed=456] ep080 steps=39520 loss=0.3730 acc=0.8501 mF1=0.7767
+2026-09-01 05:23:05,458   [CEN_adam_lr0.0001_b256_e320 seed=456] ep100 steps=49400 loss=0.3608 acc=0.8547 mF1=0.7808
+2026-09-01 05:23:41,265   [CEN_adam_lr0.0001_b256_e320 seed=456] ep120 steps=59280 loss=0.3528 acc=0.8558 mF1=0.7826
+2026-09-01 05:24:18,400   [CEN_adam_lr0.0001_b256_e320 seed=456] ep140 steps=69160 loss=0.3460 acc=0.8595 mF1=0.7852
+2026-09-01 05:24:54,831   [CEN_adam_lr0.0001_b256_e320 seed=456] ep160 steps=79040 loss=0.3417 acc=0.8613 mF1=0.7875
+2026-09-01 05:25:32,226   [CEN_adam_lr0.0001_b256_e320 seed=456] ep180 steps=88920 loss=0.3386 acc=0.8626 mF1=0.7888
+2026-09-01 05:26:09,077   [CEN_adam_lr0.0001_b256_e320 seed=456] ep200 steps=98800 loss=0.3343 acc=0.8619 mF1=0.7871
+2026-09-01 05:26:44,845   [CEN_adam_lr0.0001_b256_e320 seed=456] ep220 steps=108680 loss=0.3335 acc=0.8636 mF1=0.7888
+2026-09-01 05:27:22,870   [CEN_adam_lr0.0001_b256_e320 seed=456] ep240 steps=118560 loss=0.3312 acc=0.8644 mF1=0.7900
+2026-09-01 05:27:59,184   [CEN_adam_lr0.0001_b256_e320 seed=456] ep260 steps=128440 loss=0.3304 acc=0.8646 mF1=0.7883
+2026-09-01 05:28:42,440   [CEN_adam_lr0.0001_b256_e320 seed=456] ep280 steps=138320 loss=0.3287 acc=0.8646 mF1=0.7904
+2026-09-01 05:29:24,819   [CEN_adam_lr0.0001_b256_e320 seed=456] ep300 steps=148200 loss=0.3291 acc=0.8654 mF1=0.7908
+2026-09-01 05:30:01,432   [CEN_adam_lr0.0001_b256_e320 seed=456] ep320 steps=158080 loss=0.3282 acc=0.8647 mF1=0.7896
+2026-09-01 05:30:01,560 [done] CEN_adam_lr0.0001_b256_e320 seed=456 acc=0.8647 mF1=0.7896 steps=158080 (598s)
+2026-09-01 05:30:03,760   [CEN_adam_lr0.0003_b256_e320 seed=42] ep001 steps=494 loss=0.9428 acc=0.6849 mF1=0.6216
+2026-09-01 05:30:38,464   [CEN_adam_lr0.0003_b256_e320 seed=42] ep020 steps=9880 loss=0.4031 acc=0.8438 mF1=0.7715
+2026-09-01 05:31:15,321   [CEN_adam_lr0.0003_b256_e320 seed=42] ep040 steps=19760 loss=0.3622 acc=0.8530 mF1=0.7797
+2026-09-01 05:31:50,974   [CEN_adam_lr0.0003_b256_e320 seed=42] ep060 steps=29640 loss=0.3459 acc=0.8612 mF1=0.7878
+2026-09-01 05:32:27,448   [CEN_adam_lr0.0003_b256_e320 seed=42] ep080 steps=39520 loss=0.3379 acc=0.8626 mF1=0.7889
+2026-09-01 05:33:03,693   [CEN_adam_lr0.0003_b256_e320 seed=42] ep100 steps=49400 loss=0.3343 acc=0.8634 mF1=0.7886
+2026-09-01 05:33:40,076   [CEN_adam_lr0.0003_b256_e320 seed=42] ep120 steps=59280 loss=0.3319 acc=0.8628 mF1=0.7888
+2026-09-01 05:34:17,189   [CEN_adam_lr0.0003_b256_e320 seed=42] ep140 steps=69160 loss=0.3298 acc=0.8627 mF1=0.7882
+2026-09-01 05:34:53,231   [CEN_adam_lr0.0003_b256_e320 seed=42] ep160 steps=79040 loss=0.3286 acc=0.8639 mF1=0.7896
+2026-09-01 05:35:29,828   [CEN_adam_lr0.0003_b256_e320 seed=42] ep180 steps=88920 loss=0.3269 acc=0.8628 mF1=0.7883
+2026-09-01 05:36:06,336   [CEN_adam_lr0.0003_b256_e320 seed=42] ep200 steps=98800 loss=0.3262 acc=0.8625 mF1=0.7879
+2026-09-01 05:36:43,036   [CEN_adam_lr0.0003_b256_e320 seed=42] ep220 steps=108680 loss=0.3258 acc=0.8653 mF1=0.7909
+2026-09-01 05:37:20,065   [CEN_adam_lr0.0003_b256_e320 seed=42] ep240 steps=118560 loss=0.3257 acc=0.8644 mF1=0.7922
+2026-09-01 05:37:55,982   [CEN_adam_lr0.0003_b256_e320 seed=42] ep260 steps=128440 loss=0.3258 acc=0.8636 mF1=0.7886
+2026-09-01 05:38:32,877   [CEN_adam_lr0.0003_b256_e320 seed=42] ep280 steps=138320 loss=0.3246 acc=0.8649 mF1=0.7901
+2026-09-01 05:39:09,006   [CEN_adam_lr0.0003_b256_e320 seed=42] ep300 steps=148200 loss=0.3239 acc=0.8651 mF1=0.7898
+2026-09-01 05:39:45,525   [CEN_adam_lr0.0003_b256_e320 seed=42] ep320 steps=158080 loss=0.3247 acc=0.8645 mF1=0.7898
+2026-09-01 05:39:45,641 [done] CEN_adam_lr0.0003_b256_e320 seed=42 acc=0.8645 mF1=0.7898 steps=158080 (584s)
+2026-09-01 05:39:47,894   [CEN_adam_lr0.0003_b256_e320 seed=123] ep001 steps=494 loss=0.9259 acc=0.6840 mF1=0.6150
+2026-09-01 05:40:23,295   [CEN_adam_lr0.0003_b256_e320 seed=123] ep020 steps=9880 loss=0.4004 acc=0.8397 mF1=0.7682
+2026-09-01 05:41:01,240   [CEN_adam_lr0.0003_b256_e320 seed=123] ep040 steps=19760 loss=0.3595 acc=0.8584 mF1=0.7850
+2026-09-01 05:41:39,309   [CEN_adam_lr0.0003_b256_e320 seed=123] ep060 steps=29640 loss=0.3450 acc=0.8610 mF1=0.7868
+2026-09-01 05:42:17,937   [CEN_adam_lr0.0003_b256_e320 seed=123] ep080 steps=39520 loss=0.3387 acc=0.8610 mF1=0.7867
+2026-09-01 05:42:56,266   [CEN_adam_lr0.0003_b256_e320 seed=123] ep100 steps=49400 loss=0.3367 acc=0.8632 mF1=0.7887
+2026-09-01 05:43:40,215   [CEN_adam_lr0.0003_b256_e320 seed=123] ep120 steps=59280 loss=0.3331 acc=0.8628 mF1=0.7885
+2026-09-01 05:44:25,117   [CEN_adam_lr0.0003_b256_e320 seed=123] ep140 steps=69160 loss=0.3308 acc=0.8628 mF1=0.7875
+2026-09-01 05:44:54,627   [CEN_adam_lr0.0003_b256_e320 seed=123] ep160 steps=79040 loss=0.3289 acc=0.8642 mF1=0.7898
+2026-09-01 05:45:14,982   [CEN_adam_lr0.0003_b256_e320 seed=123] ep180 steps=88920 loss=0.3279 acc=0.8660 mF1=0.7900
+2026-09-01 05:45:35,047   [CEN_adam_lr0.0003_b256_e320 seed=123] ep200 steps=98800 loss=0.3267 acc=0.8649 mF1=0.7901
+2026-09-01 05:45:55,182   [CEN_adam_lr0.0003_b256_e320 seed=123] ep220 steps=108680 loss=0.3261 acc=0.8649 mF1=0.7901
+2026-09-01 05:46:15,622   [CEN_adam_lr0.0003_b256_e320 seed=123] ep240 steps=118560 loss=0.3254 acc=0.8661 mF1=0.7905
+2026-09-01 05:46:35,772   [CEN_adam_lr0.0003_b256_e320 seed=123] ep260 steps=128440 loss=0.3248 acc=0.8648 mF1=0.7900
+2026-09-01 05:46:55,956   [CEN_adam_lr0.0003_b256_e320 seed=123] ep280 steps=138320 loss=0.3239 acc=0.8649 mF1=0.7904
+2026-09-01 05:47:16,322   [CEN_adam_lr0.0003_b256_e320 seed=123] ep300 steps=148200 loss=0.3238 acc=0.8642 mF1=0.7898
+2026-09-01 05:47:36,273   [CEN_adam_lr0.0003_b256_e320 seed=123] ep320 steps=158080 loss=0.3239 acc=0.8669 mF1=0.7903
+2026-09-01 05:47:36,336 [done] CEN_adam_lr0.0003_b256_e320 seed=123 acc=0.8669 mF1=0.7903 steps=158080 (471s)
+2026-09-01 05:47:37,393   [CEN_adam_lr0.0003_b256_e320 seed=456] ep001 steps=494 loss=0.9199 acc=0.6874 mF1=0.6207
+2026-09-01 05:47:56,430   [CEN_adam_lr0.0003_b256_e320 seed=456] ep020 steps=9880 loss=0.3990 acc=0.8443 mF1=0.7717
+2026-09-01 05:48:16,613   [CEN_adam_lr0.0003_b256_e320 seed=456] ep040 steps=19760 loss=0.3581 acc=0.8542 mF1=0.7816
+2026-09-01 05:48:36,679   [CEN_adam_lr0.0003_b256_e320 seed=456] ep060 steps=29640 loss=0.3449 acc=0.8593 mF1=0.7854
+2026-09-01 05:48:56,625   [CEN_adam_lr0.0003_b256_e320 seed=456] ep080 steps=39520 loss=0.3363 acc=0.8609 mF1=0.7866
+2026-09-01 05:49:16,783   [CEN_adam_lr0.0003_b256_e320 seed=456] ep100 steps=49400 loss=0.3332 acc=0.8636 mF1=0.7882
+2026-09-01 05:49:36,638   [CEN_adam_lr0.0003_b256_e320 seed=456] ep120 steps=59280 loss=0.3304 acc=0.8608 mF1=0.7867
+2026-09-01 05:49:56,699   [CEN_adam_lr0.0003_b256_e320 seed=456] ep140 steps=69160 loss=0.3288 acc=0.8631 mF1=0.7881
+2026-09-01 05:50:17,053   [CEN_adam_lr0.0003_b256_e320 seed=456] ep160 steps=79040 loss=0.3283 acc=0.8629 mF1=0.7879
+2026-09-01 05:50:37,556   [CEN_adam_lr0.0003_b256_e320 seed=456] ep180 steps=88920 loss=0.3273 acc=0.8632 mF1=0.7895
+2026-09-01 05:50:57,660   [CEN_adam_lr0.0003_b256_e320 seed=456] ep200 steps=98800 loss=0.3257 acc=0.8631 mF1=0.7887
+2026-09-01 05:51:18,150   [CEN_adam_lr0.0003_b256_e320 seed=456] ep220 steps=108680 loss=0.3255 acc=0.8643 mF1=0.7898
+2026-09-01 05:51:38,157   [CEN_adam_lr0.0003_b256_e320 seed=456] ep240 steps=118560 loss=0.3245 acc=0.8654 mF1=0.7909
+2026-09-01 05:51:58,235   [CEN_adam_lr0.0003_b256_e320 seed=456] ep260 steps=128440 loss=0.3237 acc=0.8660 mF1=0.7908
+2026-09-01 05:52:18,484   [CEN_adam_lr0.0003_b256_e320 seed=456] ep280 steps=138320 loss=0.3234 acc=0.8651 mF1=0.7907
+2026-09-01 05:52:38,773   [CEN_adam_lr0.0003_b256_e320 seed=456] ep300 steps=148200 loss=0.3230 acc=0.8681 mF1=0.7932
+2026-09-01 05:52:58,762   [CEN_adam_lr0.0003_b256_e320 seed=456] ep320 steps=158080 loss=0.3240 acc=0.8651 mF1=0.7905
+2026-09-01 05:52:58,822 [done] CEN_adam_lr0.0003_b256_e320 seed=456 acc=0.8651 mF1=0.7905 steps=158080 (322s)
+
+==============================================================================
+CLOSURE RESULTS
+==============================================================================
+config                               steps               acc           macroF1  tailRange
+CEN_adam_lr0.0003_b256_e160          79040            0.8637            0.7891     0.0016   <- incumbent
+CEN_adam_lr0.0001_b256_e160          79040     0.8615+/-0.0002     0.7875+/-0.0001     0.0012
+CEN_adam_lr0.0001_b256_e320         158080     0.8647+/-0.0003     0.7908+/-0.0014     0.0014
+CEN_adam_lr0.0003_b256_e320         158080     0.8655+/-0.0013     0.7902+/-0.0003     0.0024
+
+>>> CENTRALIZED CEILING: CEN_adam_lr0.0003_b256_e320 acc=0.8655 mF1=0.7902
+    grid closed with an INTERIOR optimum: True
+
+==============================================================================
+RESTATED FEDERATION COST
+==============================================================================
+centralized ceiling (tuned, converged, grid closed): acc=0.8655 mF1=0.7902
+federated NoDP, unclipped, 10k steps              : acc=0.8617 mF1=0.7918
+federated - centralized                           : acc=-0.0038 mF1=+0.0016
+
+>>> Federation costs approximately NOTHING against a tuned,
+    converged centralized run on a CLOSED grid.
+
+wrote D:\HONORS_MANO\HONS_M\Honors\project\results\tables\v3\p2_5_centralized_closure.csv
+wrote D:\HONORS_MANO\HONS_M\Honors\project\results\tables\v3\p2_5_centralized_closure_raw.json

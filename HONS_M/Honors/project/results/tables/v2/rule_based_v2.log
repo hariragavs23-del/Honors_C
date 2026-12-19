@@ -1,0 +1,39 @@
+
+==============================================================================
+RULE-BASED ADAPTIVE COMPARATORS (budget 2.0, 50 rounds)
+==============================================================================
+C:\Users\raven\AppData\Local\Programs\Python\Python311\Lib\site-packages\sklearn\base.py:525: InconsistentVersionWarning: Trying to unpickle estimator LabelEncoder from version 1.8.0 when using version 1.9.0. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:
+https://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations
+  warnings.warn(
+2026-08-31 15:30:28,071 [done] Rule-Threat seed=42 acc=0.6562 mF1=0.4927 cumEps=1.999 skip=44 hist={'0.1': 44, '0.5': 0, '1.0': 6, '2.0': 0, '5.0': 0}
+2026-08-31 15:32:34,915 [done] Rule-Threat seed=123 acc=0.6559 mF1=0.4924 cumEps=1.999 skip=44 hist={'0.1': 44, '0.5': 0, '1.0': 6, '2.0': 0, '5.0': 0}
+2026-08-31 15:34:33,535 [done] Rule-Threat seed=456 acc=0.6495 mF1=0.4879 cumEps=1.999 skip=44 hist={'0.1': 44, '0.5': 0, '1.0': 6, '2.0': 0, '5.0': 0}
+2026-08-31 15:36:18,176 [done] Rule-Threat seed=789 acc=0.5247 mF1=0.2641 cumEps=2.000 skip=49 hist={'0.1': 49, '0.5': 0, '1.0': 0, '2.0': 1, '5.0': 0}
+2026-08-31 15:38:47,865 [done] Rule-Threat seed=2024 acc=0.6584 mF1=0.4953 cumEps=1.999 skip=44 hist={'0.1': 44, '0.5': 0, '1.0': 6, '2.0': 0, '5.0': 0}
+2026-08-31 15:46:10,601 [done] Rule-Progress seed=42 acc=0.6784 mF1=0.5937 cumEps=1.998 skip=6 hist={'0.1': 34, '0.5': 16, '1.0': 0, '2.0': 0, '5.0': 0}
+2026-08-31 15:52:46,625 [done] Rule-Progress seed=123 acc=0.6609 mF1=0.5615 cumEps=1.998 skip=6 hist={'0.1': 34, '0.5': 16, '1.0': 0, '2.0': 0, '5.0': 0}
+2026-08-31 16:00:55,239 [done] Rule-Progress seed=456 acc=0.6876 mF1=0.6040 cumEps=1.998 skip=6 hist={'0.1': 34, '0.5': 16, '1.0': 0, '2.0': 0, '5.0': 0}
+2026-08-31 16:08:28,207 [done] Rule-Progress seed=789 acc=0.6909 mF1=0.5915 cumEps=1.998 skip=6 hist={'0.1': 34, '0.5': 16, '1.0': 0, '2.0': 0, '5.0': 0}
+2026-08-31 16:16:02,906 [done] Rule-Progress seed=2024 acc=0.6852 mF1=0.5862 cumEps=1.998 skip=6 hist={'0.1': 34, '0.5': 16, '1.0': 0, '2.0': 0, '5.0': 0}
+2026-08-31 16:18:10,417 [done] Rule-Budget seed=42 acc=0.5172 mF1=0.2616 cumEps=2.000 skip=49 hist={'0.1': 49, '0.5': 0, '1.0': 0, '2.0': 1, '5.0': 0}
+2026-08-31 16:20:01,978 [done] Rule-Budget seed=123 acc=0.5321 mF1=0.2676 cumEps=2.000 skip=49 hist={'0.1': 49, '0.5': 0, '1.0': 0, '2.0': 1, '5.0': 0}
+2026-08-31 16:22:05,794 [done] Rule-Budget seed=456 acc=0.5162 mF1=0.2594 cumEps=2.000 skip=49 hist={'0.1': 49, '0.5': 0, '1.0': 0, '2.0': 1, '5.0': 0}
+2026-08-31 16:24:41,034 [done] Rule-Budget seed=789 acc=0.5247 mF1=0.2641 cumEps=2.000 skip=49 hist={'0.1': 49, '0.5': 0, '1.0': 0, '2.0': 1, '5.0': 0}
+2026-08-31 16:27:05,709 [done] Rule-Budget seed=2024 acc=0.5273 mF1=0.2655 cumEps=2.000 skip=49 hist={'0.1': 49, '0.5': 0, '1.0': 0, '2.0': 1, '5.0': 0}
+2026-08-31 16:30:03,261 [done] Rule-Accuracy seed=42 acc=0.5172 mF1=0.2616 cumEps=2.000 skip=49 hist={'0.1': 49, '0.5': 0, '1.0': 0, '2.0': 1, '5.0': 0}
+2026-08-31 16:33:04,304 [done] Rule-Accuracy seed=123 acc=0.5321 mF1=0.2676 cumEps=2.000 skip=49 hist={'0.1': 49, '0.5': 0, '1.0': 0, '2.0': 1, '5.0': 0}
+2026-08-31 16:35:33,644 [done] Rule-Accuracy seed=456 acc=0.5162 mF1=0.2594 cumEps=2.000 skip=49 hist={'0.1': 49, '0.5': 0, '1.0': 0, '2.0': 1, '5.0': 0}
+2026-08-31 16:37:35,763 [done] Rule-Accuracy seed=789 acc=0.5247 mF1=0.2641 cumEps=2.000 skip=49 hist={'0.1': 49, '0.5': 0, '1.0': 0, '2.0': 1, '5.0': 0}
+2026-08-31 16:39:40,335 [done] Rule-Accuracy seed=2024 acc=0.5273 mF1=0.2655 cumEps=2.000 skip=49 hist={'0.1': 49, '0.5': 0, '1.0': 0, '2.0': 1, '5.0': 0}
+
+==============================================================================
+SUMMARY (mean +/- std over seeds)
+==============================================================================
+rule                           acc           macroF1   cumEps  meanEps_t  skip
+Rule-Threat          0.6289+/-0.0522     0.4465+/-0.0912    1.999      0.194  45.0
+Rule-Progress        0.6806+/-0.0107     0.5874+/-0.0142    1.998      0.228   6.0
+Rule-Budget          0.5235+/-0.0060     0.2636+/-0.0029    2.000      0.138  49.0
+Rule-Accuracy        0.5235+/-0.0060     0.2636+/-0.0029    2.000      0.138  49.0
+
+total wallclock 71.9 min
+saved D:\HONORS_MANO\HONS_M\Honors\project\results\tables\v2\rule_based_v2_summary.json

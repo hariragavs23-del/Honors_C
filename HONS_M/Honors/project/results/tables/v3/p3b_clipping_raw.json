@@ -1,0 +1,231 @@
+{
+  "seeds": [
+    42,
+    123,
+    456,
+    789,
+    2024,
+    1011,
+    1213,
+    1415,
+    1617,
+    1819,
+    2021,
+    2223
+  ],
+  "regime": "85% shards, validation-scored selection, test-scored reporting",
+  "wilcoxon_p_floor": 0.00048828125,
+  "beta2": 0.999,
+  "beta2_swept": false,
+  "delta_used_for_calibration": 1e-05,
+  "ladder": [
+    0.5,
+    1.0,
+    2.0,
+    4.0,
+    8.0,
+    16.0,
+    32.0,
+    64.0,
+    128.0
+  ],
+  "tested_per_level": {
+    "NoDP": [
+      0.5,
+      1.0,
+      2.0,
+      4.0,
+      8.0,
+      16.0,
+      32.0,
+      64.0,
+      128.0
+    ],
+    "eps0.1": [
+      0.5,
+      1.0,
+      2.0,
+      4.0,
+      8.0,
+      16.0,
+      32.0,
+      64.0,
+      128.0
+    ],
+    "eps0.5": [
+      0.5,
+      1.0,
+      2.0,
+      4.0,
+      8.0,
+      16.0,
+      32.0,
+      64.0,
+      128.0
+    ],
+    "eps1.0": [
+      0.5,
+      1.0,
+      2.0,
+      4.0,
+      8.0,
+      16.0,
+      32.0,
+      64.0,
+      128.0
+    ]
+  },
+  "closure": [
+    {
+      "level": "NoDP",
+      "argmax": 64.0,
+      "interior": true,
+      "extensions": 0,
+      "bound": 128.0
+    },
+    {
+      "level": "eps_t=0.1",
+      "argmax": 16.0,
+      "interior": true,
+      "extensions": 0,
+      "bound": 128.0
+    },
+    {
+      "level": "eps_t=0.5",
+      "argmax": 8.0,
+      "interior": true,
+      "extensions": 0,
+      "bound": 128.0
+    },
+    {
+      "level": "eps_t=1.0",
+      "argmax": 8.0,
+      "interior": true,
+      "extensions": 0,
+      "bound": 128.0
+    }
+  ],
+  "verdicts": [
+    {
+      "level": "NoDP",
+      "argmax_C": 64.0,
+      "verdict": "UNRESOLVED",
+      "detail": "argmax C=64 is not separated from neighbour(s) C=32, C=128; the set of C not separable from the argmax is {32, 128}",
+      "bound_tested": 128.0,
+      "tested_C": [
+        0.5,
+        1.0,
+        2.0,
+        4.0,
+        8.0,
+        16.0,
+        32.0,
+        64.0,
+        128.0
+      ],
+      "unresolved_C": [
+        32.0,
+        128.0
+      ],
+      "val_mf1_at_argmax": 0.7549978373263692,
+      "test_mf1_at_argmax": 0.76404060234165
+    },
+    {
+      "level": "eps_t=0.1",
+      "argmax_C": 16.0,
+      "verdict": "UNRESOLVED",
+      "detail": "argmax C=16 is not separated from neighbour(s) C=8, C=32; the set of C not separable from the argmax is {0.5, 1, 2, 4, 8, 32}",
+      "bound_tested": 128.0,
+      "tested_C": [
+        0.5,
+        1.0,
+        2.0,
+        4.0,
+        8.0,
+        16.0,
+        32.0,
+        64.0,
+        128.0
+      ],
+      "unresolved_C": [
+        0.5,
+        1.0,
+        2.0,
+        4.0,
+        8.0,
+        32.0
+      ],
+      "val_mf1_at_argmax": 0.5665138642070234,
+      "test_mf1_at_argmax": 0.5611432430057196
+    },
+    {
+      "level": "eps_t=0.5",
+      "argmax_C": 8.0,
+      "verdict": "UNRESOLVED",
+      "detail": "argmax C=8 is not separated from neighbour(s) C=4, C=16; the set of C not separable from the argmax is {2, 4, 16}",
+      "bound_tested": 128.0,
+      "tested_C": [
+        0.5,
+        1.0,
+        2.0,
+        4.0,
+        8.0,
+        16.0,
+        32.0,
+        64.0,
+        128.0
+      ],
+      "unresolved_C": [
+        2.0,
+        4.0,
+        16.0
+      ],
+      "val_mf1_at_argmax": 0.6582209904930157,
+      "test_mf1_at_argmax": 0.6626745715757192
+    },
+    {
+      "level": "eps_t=1.0",
+      "argmax_C": 8.0,
+      "verdict": "UNRESOLVED",
+      "detail": "argmax C=8 is not separated from neighbour(s) C=4, C=16; the set of C not separable from the argmax is {2, 4, 16}",
+      "bound_tested": 128.0,
+      "tested_C": [
+        0.5,
+        1.0,
+        2.0,
+        4.0,
+        8.0,
+        16.0,
+        32.0,
+        64.0,
+        128.0
+      ],
+      "unresolved_C": [
+        2.0,
+        4.0,
+        16.0
+      ],
+      "val_mf1_at_argmax": 0.6827742237203435,
+      "test_mf1_at_argmax": 0.687737433257752
+    }
+  ],
+  "n_reused": 392,
+  "n_new": 40,
+  "validation_meta": {
+    "val_frac": 0.15,
+    "val_seed": 20260901,
+    "audit": {
+      "n_val": 18912,
+      "n_val_unique": 18343,
+      "val_internal_duplicates": 569,
+      "n_train": 107325,
+      "n_train_unique": 103642,
+      "val_rows_matching_train": 768,
+      "val_train_collision_frac": 0.04060913705583756,
+      "val_rows_matching_test": 624,
+      "val_test_collision_frac": 0.03299492385786802,
+      "train_rows_matching_test": 3391,
+      "train_test_collision_frac": 0.031595620778010716
+    }
+  }
+}

@@ -1,0 +1,174 @@
+% Project Presentation (May 2026)
+% Adaptive Differential Privacy in Federated Learning for IIoT Threat Detection
+
+\documentclass[aspectratio=169]{beamer}
+
+% Theme & colors (template inspired by provided slides)
+\usetheme{Madrid}
+\usecolortheme{default}
+
+\definecolor{iiitblue}{RGB}{10, 70, 120}
+\definecolor{iiitred}{RGB}{140, 20, 20}
+\definecolor{iiitgray}{RGB}{90, 90, 90}
+
+\setbeamercolor{structure}{fg=iiitblue}
+\setbeamercolor{palette primary}{bg=iiitblue,fg=white}
+\setbeamercolor{frametitle}{bg=iiitblue,fg=white}
+\setbeamercolor{titlelike}{parent=palette primary}
+\setbeamercolor{block title}{bg=iiitblue,fg=white}
+\setbeamercolor{block body}{bg=iiitblue!8,fg=black}
+
+% Packages
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multicol}
+\usepackage{array}
+\usepackage{hyperref}
+
+% Footer with page numbers
+\setbeamertemplate{footline}{%
+  \leavevmode%
+  \hbox{%
+  \begin{beamercolorbox}[wd=.33\paperwidth,ht=2.5ex,dp=1ex,center]{author in head/foot}%
+    \usebeamerfont{author in head/foot}\insertshortauthor
+  \end{beamercolorbox}%
+  \begin{beamercolorbox}[wd=.34\paperwidth,ht=2.5ex,dp=1ex,center]{title in head/foot}%
+    \usebeamerfont{title in head/foot}\insertshorttitle
+  \end{beamercolorbox}%
+  \begin{beamercolorbox}[wd=.33\paperwidth,ht=2.5ex,dp=1ex,right]{date in head/foot}%
+    \usebeamerfont{date in head/foot}\insertshortdate{}\hspace*{1.5em}
+    \insertframenumber{} / \inserttotalframenumber\hspace*{1.5ex}
+  \end{beamercolorbox}}%
+  \vskip0pt%
+}
+\setbeamertemplate{navigation symbols}{}
+
+% Title page info (edit if needed)
+\title[Adaptive DP in FL]{Securing Industrial IoT through\\AI/ML-Based Threat Detection}
+\subtitle{Adaptive Differential Privacy in Federated Learning}
+\author[Mano Ranjan]{Elumalai Mano Ranjan\\\small{UG3 -- Electronics and Communication Engineering}}
+\institute[IIIT Sri City]{
+  Indian Institute of Information Technology, Sri City\\
+  \vspace{0.2cm}
+  \textbf{Project Code:} H27RK01\\
+  \textbf{Guided by:} Dr. Rajeev Kumar
+}
+\date{May 2026}
+
+\begin{document}
+
+% ============================================================
+% Slide 1: Title
+% ============================================================
+\begin{frame}
+  \vspace{0.2cm}
+  \begin{center}
+    {\usebeamercolor[fg]{title}\LARGE\textbf{\inserttitle}}\\[0.3cm]
+    {\large\insertsubtitle}\\[0.5cm]
+    \IfFileExists{assets/college_logo.png}{\includegraphics[width=0.25\textwidth]{assets/college_logo.png}}{\vspace{1.2cm}}
+    \\
+    {\large\textbf{\insertauthor}}\\[0.15cm]
+    {\normalsize\insertinstitute}
+  \end{center}
+\end{frame}
+
+% ============================================================
+% Slide 2: Outline
+% ============================================================
+\begin{frame}{Outline}
+\begin{enumerate}
+  \item Problem \& Motivation
+  \item Method Overview (FL + DP + DQN)
+  \item Codebase Analysis
+  \item Results \& Key Figures (Paper)
+  \item Conclusions \& Next Steps
+\end{enumerate}
+\end{frame}
+
+% ============================================================
+% Slide 3: Problem & Contributions
+% ============================================================
+\begin{frame}{Problem \& Contributions}
+\begin{block}{Motivation}
+\begin{itemize}
+  \item IIoT systems generate sensitive operational data across distributed sites.
+  \item Centralized training risks privacy and violates data-sharing constraints.
+  \item Static DP in FL is context-blind and yields suboptimal privacy-utility tradeoffs.
+\end{itemize}
+\end{block}
+
+\begin{block}{Core Contributions (from the paper)}
+\begin{itemize}
+  \item DQN controller learns per-round privacy budget ($\epsilon_t$) selection.
+  \item Threat-aware state features (utility, budget, threat score, heterogeneity, progress).
+  \item Cross-dataset validation on Edge-IIoTset and CICIDS-2017.
+\end{itemize}
+\end{block}
+\end{frame}
+
+% ============================================================
+% Slide 4: Method & Architecture
+% ============================================================
+\begin{frame}{System Architecture}
+\begin{columns}[T]
+  \column{0.55\textwidth}
+  \begin{itemize}
+    \item Clients train locally; server aggregates with FedAvg.
+    \item Gradients are clipped and perturbed with Gaussian noise.
+    \item DQN selects privacy budget $\epsilon_t$ each round.
+    \item R\'enyi accountant tracks cumulative privacy cost.
+  \end{itemize}
+
+  \column{0.45\textwidth}
+  \includegraphics[width=\textwidth]{system_architecture_diagram.pdf}
+\end{columns}
+\end{frame}
+
+% ============================================================
+% Slide 5: Codebase Analysis
+% ============================================================
+\begin{frame}{Codebase Analysis (Key Modules)}
+\begin{columns}[T]
+  \column{0.55\textwidth}
+  \begin{itemize}
+    \item \textbf{federated/}: server-client orchestration, FedAvg aggregation.
+    \item \textbf{privacy/}: Gaussian DP, RDP accountant, secure aggregation.
+    \item \textbf{reinforcement/}: DQN agent, environment, training loops.
+    \item \textbf{models/}: autoencoder + classifier threat detector.
+    \item \textbf{data/}: Edge-IIoTset + CICIDS loaders and preprocessing.
+  \end{itemize}
+
+  \column{0.45\textwidth}
+  \begin{block}{Experiment Pipeline}
+  \begin{itemize}
+    \item Runs: \texttt{experiments/run\_federated\_rl.py}
+    \item Baselines: \texttt{baselines/*.py}
+    \item Metrics: \texttt{evaluation/metrics.py}
+    \item Plots: \texttt{generate\_publication\_plots.py}
+  \end{itemize}
+  \end{block}
+\end{columns}
+\end{frame}
+
+% ============================================================
+% Slide 6: Results & Takeaways (from paper)
+% ============================================================
+\begin{frame}{Results \& Takeaways (Paper)}
+\begin{columns}
+  \column{0.55\textwidth}
+  \includegraphics[width=\textwidth]{results/figures/publication_privacy_utility.pdf}
+
+  \column{0.45\textwidth}
+  \begin{itemize}
+    \item Adaptive DQN: macro-F1 $\approx 0.844$ (Edge-IIoTset).
+    \item Conservative static DP ($\epsilon=1.0$): macro-F1 $\approx 0.763$.
+    \item RDP privacy cost: $\epsilon_{\mathrm{RDP}} \approx 28.7$ at $\delta=10^{-5}$.
+    \item CICIDS-2017 cross-dataset macro-F1 $\approx 0.873$.
+    \item Takeaway: adaptive control improves utility vs. conservative DP and scales to 20 clients.
+  \end{itemize}
+\end{columns}
+\end{frame}
+
+\end{document}

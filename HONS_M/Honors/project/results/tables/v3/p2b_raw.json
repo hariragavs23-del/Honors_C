@@ -1,0 +1,122 @@
+{
+  "seeds": [
+    42,
+    123,
+    456
+  ],
+  "q": 0.05,
+  "steps_per_round": 20,
+  "rounds": 50,
+  "incumbents": {
+    "adam": {
+      "tag": "A_adam_lr0.01",
+      "lr": 0.01,
+      "acc": 0.771803,
+      "mf1": 0.713449
+    },
+    "sgd": {
+      "tag": "A_sgd_lr0.5_m0.9",
+      "lr": 0.5,
+      "acc": 0.734688,
+      "mf1": 0.673006
+    }
+  },
+  "table": [
+    {
+      "n_seeds": 3,
+      "accuracy_mean": 0.7703429120594789,
+      "accuracy_std": 0.002711208684585195,
+      "macro_f1_mean": 0.7135302025514266,
+      "macro_f1_std": 0.003463889225043554,
+      "weighted_f1_mean": 0.7707628011972529,
+      "weighted_f1_std": 0.002919200288788433,
+      "wallclock_s_mean": 85.37210203333234,
+      "diverged": false,
+      "meta": {
+        "optimizer": "adam",
+        "lr": 0.003,
+        "momentum": 0.0,
+        "steps_per_round": 20,
+        "rounds": 50,
+        "use_dp": false,
+        "epsilon_t": null,
+        "clip_enabled": true,
+        "total_gradient_steps": 1000
+      },
+      "tag": "A2_adam_lr0.003",
+      "stage": "A2"
+    },
+    {
+      "n_seeds": 3,
+      "accuracy_mean": 0.7555576677333166,
+      "accuracy_std": 0.01693803929265853,
+      "macro_f1_mean": 0.6910782293622009,
+      "macro_f1_std": 0.01988754352808809,
+      "weighted_f1_mean": 0.7504734640097303,
+      "weighted_f1_std": 0.01827186178589984,
+      "wallclock_s_mean": 63.185182566662355,
+      "diverged": false,
+      "meta": {
+        "optimizer": "adam",
+        "lr": 0.03,
+        "momentum": 0.0,
+        "steps_per_round": 20,
+        "rounds": 50,
+        "use_dp": false,
+        "epsilon_t": null,
+        "clip_enabled": true,
+        "total_gradient_steps": 1000
+      },
+      "tag": "A2_adam_lr0.03",
+      "stage": "A2"
+    },
+    {
+      "n_seeds": 3,
+      "accuracy_mean": 0.65539819831237,
+      "accuracy_std": 0.012501942519229065,
+      "macro_f1_mean": 0.4857188760970954,
+      "macro_f1_std": 0.012391251582606084,
+      "weighted_f1_mean": 0.6355330945627394,
+      "weighted_f1_std": 0.015323428192292236,
+      "wallclock_s_mean": 71.45629176666746,
+      "diverged": false,
+      "meta": {
+        "optimizer": "adam",
+        "lr": 0.1,
+        "momentum": 0.0,
+        "steps_per_round": 20,
+        "rounds": 50,
+        "use_dp": false,
+        "epsilon_t": null,
+        "clip_enabled": true,
+        "total_gradient_steps": 1000
+      },
+      "tag": "A2_adam_lr0.1",
+      "stage": "A2"
+    },
+    {
+      "n_seeds": 3,
+      "accuracy_mean": 0.7445532215991298,
+      "accuracy_std": 0.007983794452291968,
+      "macro_f1_mean": 0.6845323183857293,
+      "macro_f1_std": 0.002428309362712149,
+      "weighted_f1_mean": 0.7383545578809817,
+      "weighted_f1_std": 0.003846115423750499,
+      "wallclock_s_mean": 67.44936219999606,
+      "diverged": false,
+      "meta": {
+        "optimizer": "sgd",
+        "lr": 1.0,
+        "momentum": 0.9,
+        "steps_per_round": 20,
+        "rounds": 50,
+        "use_dp": false,
+        "epsilon_t": null,
+        "clip_enabled": true,
+        "total_gradient_steps": 1000
+      },
+      "tag": "A2_sgd_lr1.0_m0.9",
+      "stage": "A2"
+    }
+  ]
+}

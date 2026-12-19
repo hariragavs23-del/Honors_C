@@ -1,0 +1,82 @@
+
+==============================================================================
+P2.5 A1: PER-EXAMPLE GRADIENT NORM DISTRIBUTION
+==============================================================================
+config: adam lr=0.01, 20 steps/round x 50 rounds, q=0.05, seeds=[42, 123, 456]
+capture rounds: (1, 5, 10, 25, 40, 50)
+C:\Users\raven\AppData\Local\Programs\Python\Python311\Lib\site-packages\sklearn\base.py:525: InconsistentVersionWarning: Trying to unpickle estimator LabelEncoder from version 1.8.0 when using version 1.9.0. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:
+https://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations
+  warnings.warn(
+2026-09-01 03:18:32,119 run: G_C1.0_nodp seed=42 rounds=50 q=0.0500 steps/round=20 local_epochs=1.00 opt=adam lr=0.01 C=1.00 delta=1e-05 dp=False backend=ghost
+2026-09-01 03:19:10,501 [G_C1.0_nodp seed=42] r25/50 eps_t=inf z=0.0000 acc=0.7354 mF1=0.6739 cumEps=0.000 clip%=0.32 n/s=0.00 dL2=2.6725 loss=0.6886
+2026-09-01 03:19:48,112 [G_C1.0_nodp seed=42] r50/50 eps_t=inf z=0.0000 acc=0.7809 mF1=0.7196 cumEps=0.000 clip%=0.31 n/s=0.00 dL2=2.3386 loss=0.6504
+2026-09-01 03:19:48,144 [done] G_C1.0_nodp seed=42 acc=0.7809 mF1=0.7196 76s
+2026-09-01 03:19:48,147 run: G_C1.0_nodp seed=123 rounds=50 q=0.0500 steps/round=20 local_epochs=1.00 opt=adam lr=0.01 C=1.00 delta=1e-05 dp=False backend=ghost
+2026-09-01 03:20:29,226 [G_C1.0_nodp seed=123] r25/50 eps_t=inf z=0.0000 acc=0.7513 mF1=0.6911 cumEps=0.000 clip%=0.32 n/s=0.00 dL2=2.6621 loss=0.6731
+2026-09-01 03:21:06,930 [G_C1.0_nodp seed=123] r50/50 eps_t=inf z=0.0000 acc=0.7747 mF1=0.7176 cumEps=0.000 clip%=0.30 n/s=0.00 dL2=2.3038 loss=0.6344
+2026-09-01 03:21:06,960 [done] G_C1.0_nodp seed=123 acc=0.7747 mF1=0.7176 79s
+2026-09-01 03:21:06,963 run: G_C1.0_nodp seed=456 rounds=50 q=0.0500 steps/round=20 local_epochs=1.00 opt=adam lr=0.01 C=1.00 delta=1e-05 dp=False backend=ghost
+2026-09-01 03:21:43,883 [G_C1.0_nodp seed=456] r25/50 eps_t=inf z=0.0000 acc=0.7340 mF1=0.6785 cumEps=0.000 clip%=0.31 n/s=0.00 dL2=2.4321 loss=0.6881
+2026-09-01 03:22:22,089 [G_C1.0_nodp seed=456] r50/50 eps_t=inf z=0.0000 acc=0.7598 mF1=0.7029 cumEps=0.000 clip%=0.31 n/s=0.00 dL2=2.1598 loss=0.6397
+2026-09-01 03:22:22,123 [done] G_C1.0_nodp seed=456 acc=0.7598 mF1=0.7029 75s
+2026-09-01 03:22:22,129 run: G_unclip_nodp seed=42 rounds=50 q=0.0500 steps/round=20 local_epochs=1.00 opt=adam lr=0.01 C=1000000000.00 delta=1e-05 dp=False backend=ghost
+2026-09-01 03:23:02,935 [G_unclip_nodp seed=42] r25/50 eps_t=inf z=0.0000 acc=0.7911 mF1=0.7329 cumEps=0.000 clip%=0.00 n/s=0.00 dL2=3.5747 loss=0.4187
+2026-09-01 03:23:39,411 [G_unclip_nodp seed=42] r50/50 eps_t=inf z=0.0000 acc=0.8337 mF1=0.7694 cumEps=0.000 clip%=0.00 n/s=0.00 dL2=3.5527 loss=0.3374
+2026-09-01 03:23:39,442 [done] G_unclip_nodp seed=42 acc=0.8337 mF1=0.7694 77s
+2026-09-01 03:23:39,446 run: G_unclip_nodp seed=123 rounds=50 q=0.0500 steps/round=20 local_epochs=1.00 opt=adam lr=0.01 C=1000000000.00 delta=1e-05 dp=False backend=ghost
+2026-09-01 03:24:17,669 [G_unclip_nodp seed=123] r25/50 eps_t=inf z=0.0000 acc=0.7729 mF1=0.7212 cumEps=0.000 clip%=0.00 n/s=0.00 dL2=3.5968 loss=0.4086
+2026-09-01 03:24:53,938 [G_unclip_nodp seed=123] r50/50 eps_t=inf z=0.0000 acc=0.8362 mF1=0.7726 cumEps=0.000 clip%=0.00 n/s=0.00 dL2=3.4916 loss=0.3407
+2026-09-01 03:24:53,969 [done] G_unclip_nodp seed=123 acc=0.8362 mF1=0.7726 74s
+2026-09-01 03:24:53,972 run: G_unclip_nodp seed=456 rounds=50 q=0.0500 steps/round=20 local_epochs=1.00 opt=adam lr=0.01 C=1000000000.00 delta=1e-05 dp=False backend=ghost
+2026-09-01 03:25:31,374 [G_unclip_nodp seed=456] r25/50 eps_t=inf z=0.0000 acc=0.7844 mF1=0.7262 cumEps=0.000 clip%=0.00 n/s=0.00 dL2=3.8008 loss=0.3995
+2026-09-01 03:26:12,694 [G_unclip_nodp seed=456] r50/50 eps_t=inf z=0.0000 acc=0.8456 mF1=0.7774 cumEps=0.000 clip%=0.00 n/s=0.00 dL2=3.4938 loss=0.3541
+2026-09-01 03:26:12,738 [done] G_unclip_nodp seed=456 acc=0.8456 mF1=0.7774 79s
+2026-09-01 03:26:12,746 run: G_C1.0_eps1.0 seed=42 rounds=50 q=0.0500 steps/round=20 local_epochs=1.00 opt=adam lr=0.01 C=1.00 delta=1e-05 dp=True backend=ghost
+2026-09-01 03:27:12,124 [G_C1.0_eps1.0 seed=42] r25/50 eps_t=1 z=1.5202 acc=0.7002 mF1=0.6389 cumEps=4.078 clip%=0.36 n/s=17.22 dL2=4.1299 loss=0.7782
+2026-09-01 03:28:08,557 [G_C1.0_eps1.0 seed=42] r50/50 eps_t=1 z=1.5202 acc=0.7229 mF1=0.6528 cumEps=5.966 clip%=0.34 n/s=19.24 dL2=4.1453 loss=0.7208
+2026-09-01 03:28:08,598 [done] G_C1.0_eps1.0 seed=42 acc=0.7229 mF1=0.6528 116s
+2026-09-01 03:28:08,605 run: G_C1.0_eps1.0 seed=123 rounds=50 q=0.0500 steps/round=20 local_epochs=1.00 opt=adam lr=0.01 C=1.00 delta=1e-05 dp=True backend=ghost
+2026-09-01 03:29:06,830 [G_C1.0_eps1.0 seed=123] r25/50 eps_t=1 z=1.5202 acc=0.6991 mF1=0.6290 cumEps=4.078 clip%=0.37 n/s=17.48 dL2=4.1591 loss=0.7414
+2026-09-01 03:29:56,605 [G_C1.0_eps1.0 seed=123] r50/50 eps_t=1 z=1.5202 acc=0.7247 mF1=0.6527 cumEps=5.966 clip%=0.34 n/s=18.66 dL2=4.1408 loss=0.7285
+2026-09-01 03:29:56,640 [done] G_C1.0_eps1.0 seed=123 acc=0.7247 mF1=0.6527 108s
+2026-09-01 03:29:56,643 run: G_C1.0_eps1.0 seed=456 rounds=50 q=0.0500 steps/round=20 local_epochs=1.00 opt=adam lr=0.01 C=1.00 delta=1e-05 dp=True backend=ghost
+2026-09-01 03:30:53,201 [G_C1.0_eps1.0 seed=456] r25/50 eps_t=1 z=1.5202 acc=0.7051 mF1=0.6405 cumEps=4.078 clip%=0.36 n/s=17.24 dL2=4.1584 loss=0.7693
+2026-09-01 03:31:46,102 [G_C1.0_eps1.0 seed=456] r50/50 eps_t=1 z=1.5202 acc=0.7482 mF1=0.6732 cumEps=5.966 clip%=0.34 n/s=19.36 dL2=4.1615 loss=0.6991
+2026-09-01 03:31:46,134 [done] G_C1.0_eps1.0 seed=456 acc=0.7482 mF1=0.6732 109s
+
+--- G_C1.0_nodp : per-example gradient norm distribution ---
+ round    median      mean       p90       p99         max   %>C=1   %>C=4   %>C=8
+     1    1.5550    8.8978   28.5988   80.8886       854.1   57.7%   35.1%   26.1%
+     5    0.2076    4.9936   17.7534   39.9645      2079.9   39.0%   28.6%   21.1%
+    10    0.1472    5.3323   19.2556   43.6830      1727.5   35.5%   28.0%   22.6%
+    25    0.0991    6.6137   24.8783   60.2308      2436.9   33.2%   26.8%   23.0%
+    40    0.0810    7.0834   27.0820   66.5425      5614.5   32.1%   26.1%   22.5%
+    50    0.0770    7.2033   27.3898   71.1347      4440.6   31.9%   25.6%   22.0%
+
+--- G_unclip_nodp : per-example gradient norm distribution ---
+ round    median      mean       p90       p99         max   %>C=1   %>C=4   %>C=8
+     1    2.7456    3.8891    8.6613   18.2527       332.6   79.1%   36.7%   11.9%
+     5    2.0903    3.2554    8.1254   17.2068       815.1   63.4%   30.2%   10.3%
+    10    1.6504    3.1985    8.6278   17.9833       980.9   58.2%   28.9%   11.6%
+    25    1.3226    3.5984   10.0482   25.7697      1222.5   53.7%   29.2%   14.1%
+    40    1.0791    3.9307   10.8752   33.6680      4809.3   50.9%   28.5%   14.8%
+    50    0.8277    4.0158   10.9880   39.2764      1310.6   48.0%   27.5%   14.8%
+
+--- G_C1.0_eps1.0 : per-example gradient norm distribution ---
+ round    median      mean       p90       p99         max   %>C=1   %>C=4   %>C=8
+     1    1.8078    6.0035   16.5451   50.7040       868.6   66.6%   32.4%   19.2%
+     5    0.5189    5.0476   15.6762   34.2253      1422.7   45.0%   33.1%   22.3%
+    10    0.2948    5.7763   18.7282   40.3571      1590.5   41.4%   31.9%   25.4%
+    25    0.1567    7.1315   24.9541   54.1018      4500.1   36.8%   29.6%   25.7%
+    40    0.1033    7.7782   29.0023   61.6434      2629.2   35.3%   28.2%   25.0%
+    50    0.0926    7.8627   29.3003   62.3421      3875.4   34.5%   27.8%   24.4%
+
+==============================================================================
+READING
+==============================================================================
+At C=1.0 (NoDP), final captured round 50: median=0.0770, mean=7.2033, p90=27.3898, p99=71.1347, max=4440.6
+  -> the mean sits at the 68.1th percentile region only because the tail is heavy; 31.9% of examples exceed C=1.0
+  -> C sited at the median would be ~0.08; at p90 ~27.39
+
+wrote D:\HONORS_MANO\HONS_M\Honors\project\results\tables\v3\p2_5_gradient_norm_distribution.csv
+wrote D:\HONORS_MANO\HONS_M\Honors\project\results\tables\v3\p2_5_grad_norms_raw.json

@@ -1,0 +1,76 @@
+% Compact single-COLUMN pipeline diagram for the short submission.
+%
+% The long version of this paper spent a full-width figure* on this diagram.
+% Here it is redrawn to sit inside one 3.33in column at its natural size, so no
+% \resizebox is needed and the template's type sizes are left alone. Everything
+% is placed in explicit centimetre coordinates and the widest row is 8.0cm,
+% comfortably inside \columnwidth.
+\begin{tikzpicture}[
+  x=1cm, y=1cm, font=\tiny,
+  box/.style={draw, rounded corners=1pt, align=center, inner sep=1.7pt,
+              line width=0.35pt},
+  client/.style={box, fill=black!4, minimum width=1.35cm, minimum height=0.34cm},
+  % NB: do NOT name this style `step' -- /tikz/step is the built-in grid key
+  % and reusing the name makes every \node[step] demand a value.
+  pstep/.style={box, fill=blue!6, minimum width=2.15cm, minimum height=0.34cm},
+  server/.style={box, fill=black!8, minimum width=1.95cm, minimum height=0.34cm},
+  acct/.style={box, fill=red!6, minimum width=1.95cm, minimum height=0.34cm},
+  eval/.style={box, fill=green!7, minimum width=1.95cm, minimum height=0.34cm},
+  ar/.style={-latex, line width=0.35pt},
+  dim/.style={-latex, line width=0.35pt, densely dashed, black!55},
+]
+
+% ---------- the swept axis, called out above everything
+\node[draw, rounded corners=1pt, fill=yellow!14, align=center, inner sep=2pt,
+      line width=0.4pt] (callout) at (3.6,0.42)
+     {$\sigma = zC$: one constant sets \emph{both} the clipping
+      bias and the noise scale};
+
+% ---------- clients
+\node[client] (c1) at (0.75,-0.40) {client $1$};
+\node[client] (c2) at (0.75,-0.85) {client $2$};
+\node             at (0.75,-1.22) {$\vdots$};
+\node[client] (cn) at (0.75,-1.60) {client $10$};
+\node[align=center, black!65] at (0.75,-2.12)
+     {disjoint shards\\ Dirichlet $\alpha{=}0.5$};
+
+% ---------- local round
+\node[pstep] (samp)  at (3.35,-0.35) {Poisson sample, $q{=}0.05$};
+\node[pstep] (ghost) at (3.35,-0.85) {per-example norms (exact)};
+\node[pstep] (clip)  at (3.35,-1.35) {clip to $C$ \emph{(swept here)}};
+\node[pstep] (noise) at (3.35,-1.85) {add $\mathcal{N}(0,z^2C^2I)$};
+\node[pstep] (opt)   at (3.35,-2.35) {optimizer step ($T{=}20$)};
+\node[draw, dashed, rounded corners=1.5pt, black!45, line width=0.35pt,
+      fit=(samp)(opt), inner sep=3pt] (localbox) {};
+\node[anchor=south west, black!65] at (localbox.north west) {local round};
+
+% ---------- server
+\node[server] (agg)  at (6.55,-0.35) {weighted \textsc{FedAvg}};
+\node[server] (glob) at (6.55,-0.95) {global model $\theta^{t}$};
+\node[acct]   (cal)  at (6.55,-1.60) {calibrate $z$: cost $=\epsilon_t$};
+\node[acct]   (acc)  at (6.55,-2.20) {R\'enyi acct., max over clients};
+\node[eval]   (ev)   at (6.55,-2.85) {evaluate: val $18{,}912$ rows,\\
+                                      test $31{,}563$ rows};
+\node[align=center, black!65] at (6.55,-3.30) {selection uses validation only};
+
+% ---------- arrows
+\draw[ar] (c1.east) -- (localbox.west |- c1.east);
+\draw[ar] (c2.east) -- (localbox.west |- c2.east);
+\draw[ar] (cn.east) -- (localbox.west |- cn.east);
+\draw[ar] (samp)  -- (ghost);
+\draw[ar] (ghost) -- (clip);
+\draw[ar] (clip)  -- (noise);
+\draw[ar] (noise) -- (opt);
+\draw[ar] (localbox.east) -- (agg.west);
+\draw[ar] (agg)  -- (glob);
+\draw[ar] (cal.north) -- (glob.south);
+\draw[ar] (cal)  -- (acc);
+\draw[ar] (glob.east) -- ++(0.35,0) |- (ev.east);
+\draw[ar, black!70] (callout.south) -- (localbox.north -| callout.south);
+
+% feedback: broadcast, routed under the whole figure
+\draw[dim] (glob.west) ++(-0.02,0) .. controls (4.9,-3.95) and (2.0,-3.95)
+     .. (localbox.south);
+\node[black!60] at (3.5,-4.05) {broadcast $\theta^{t}$, $R{=}50$ rounds};
+
+\end{tikzpicture}

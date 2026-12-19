@@ -1,0 +1,33 @@
+2026-04-19 19:56:21,540 - reinforcement.train_rl - INFO - ============================================================
+2026-04-19 19:56:21,540 - reinforcement.train_rl - INFO - Starting RL Agent Training
+2026-04-19 19:56:21,540 - reinforcement.train_rl - INFO - ============================================================
+2026-04-19 19:56:21,540 - reinforcement.train_rl - INFO - Configuration:
+2026-04-19 19:56:21,540 - reinforcement.train_rl - INFO -   Episodes: 100
+2026-04-19 19:56:21,540 - reinforcement.train_rl - INFO -   Max rounds per episode: 50
+2026-04-19 19:56:21,540 - reinforcement.train_rl - INFO -   Learning rate: 0.003
+2026-04-19 19:56:21,541 - reinforcement.train_rl - INFO -   Gamma: 0.95
+2026-04-19 19:56:21,541 - reinforcement.train_rl - INFO -   Batch size: 32
+2026-04-19 19:56:21,541 - reinforcement.train_rl - INFO -   Save directory: results\models\phase2_convergence_check
+2026-04-19 19:56:21,541 - reinforcement.train_rl - INFO -   Log directory: D:\Honors\project\logs\rl_training
+2026-04-19 19:56:23,336 - reinforcement.train_rl - INFO - Environment and agent initialized
+2026-04-19 19:56:23,337 - reinforcement.train_rl - INFO - Agent backend: pytorch
+2026-04-19 19:56:23,381 - reinforcement.train_rl - INFO - New best model saved (avg reward: 114.69)
+2026-04-19 19:56:23,921 - reinforcement.train_rl - INFO - Checkpoint saved: results\models\phase2_convergence_check\checkpoint_episode_20.pth
+2026-04-19 19:56:24,514 - reinforcement.train_rl - INFO - Checkpoint saved: results\models\phase2_convergence_check\checkpoint_episode_40.pth
+2026-04-19 19:56:24,839 - reinforcement.train_rl - INFO - New best model saved (avg reward: 115.48)
+2026-04-19 19:56:24,928 - reinforcement.train_rl - INFO - New best model saved (avg reward: 116.26)
+2026-04-19 19:56:24,959 - reinforcement.train_rl - INFO - New best model saved (avg reward: 116.41)
+2026-04-19 19:56:25,129 - reinforcement.train_rl - INFO - Checkpoint saved: results\models\phase2_convergence_check\checkpoint_episode_60.pth
+2026-04-19 19:56:25,757 - reinforcement.train_rl - INFO - Checkpoint saved: results\models\phase2_convergence_check\checkpoint_episode_80.pth
+2026-04-19 19:56:26,442 - reinforcement.train_rl - INFO - Checkpoint saved: results\models\phase2_convergence_check\checkpoint_episode_100.pth
+2026-04-19 19:56:26,446 - reinforcement.train_rl - INFO - Final model saved: results\models\phase2_convergence_check\final_model.pth
+2026-04-19 19:56:26,466 - reinforcement.train_rl - INFO - Training history saved: results\models\phase2_convergence_check\training_history.json
+2026-04-19 19:56:26,468 - reinforcement.train_rl - INFO - Generating training curves...
+2026-04-19 19:56:29,688 - reinforcement.train_rl - INFO - Training curves saved: D:\Honors\project\results\figures\training_curves_20260419_195626.png
+2026-04-19 19:56:32,068 - reinforcement.train_rl - INFO - Training curves saved (PDF): D:\Honors\project\results\figures\training_curves_20260419_195626.pdf
+2026-04-19 19:56:32,068 - reinforcement.train_rl - INFO - ============================================================
+2026-04-19 19:56:32,070 - reinforcement.train_rl - INFO - Training completed successfully!
+2026-04-19 19:56:32,070 - reinforcement.train_rl - INFO - Best average reward: 116.41
+2026-04-19 19:56:32,071 - reinforcement.train_rl - INFO - Final epsilon: 0.448
+2026-04-19 19:56:32,071 - reinforcement.train_rl - INFO - Total training steps: 1131
+2026-04-19 19:56:32,072 - reinforcement.train_rl - INFO - ============================================================
